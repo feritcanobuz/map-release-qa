@@ -38,6 +38,83 @@ ESIK_TOPLU_PAY = 0.5            # anomali hücresinde eklenenlerin yarısı topl
 # Haritada gösterilecek kurallar (sayısı az, önemi yüksek, tek tek bakılabilir)
 HARITA_KURALLARI = ["T01", "U03", "K02"]
 
+VURGU = "#1d4e89"
+GRI = "#b8bcc2"
+
+AYLAR = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz",
+         "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"]
+
+ANA_KATEGORI = {
+    "amenity": "hizmet ve tesis", "shop": "dükkan", "office": "ofis",
+    "tourism": "turizm", "craft": "zanaat", "healthcare": "sağlık",
+}
+
+KATEGORI = {
+    "atm": "ATM", "bakery": "fırın", "bank": "banka", "bus_station": "otobüs hareket noktası",
+    "cafe": "kafe", "car": "otomobil galerisi", "car_parts": "oto yedek parça", "clothes": "giyim",
+    "convenience": "bakkal", "diplomatic": "büyükelçilik", "electrical": "elektrik malzemesi",
+    "engineer": "mühendislik bürosu", "estate_agent": "emlakçı", "fast_food": "fast food",
+    "fuel": "akaryakıt istasyonu", "furniture": "mobilya", "government": "kamu kurumu",
+    "guest_house": "pansiyon", "hairdresser": "kuaför", "hardware": "hırdavat",
+    "hospital": "hastane", "kiosk": "büfe", "pharmacy": "eczane",
+    "place_of_worship": "ibadethane", "post_box": "posta kutusu", "pub": "bar",
+    "publisher": "yayınevi", "restaurant": "restoran", "school": "okul",
+    "supermarket": "süpermarket", "taxi": "taksi durağı", "truck_parts": "kamyon yedek parça",
+    "waste_disposal": "çöp konteyneri", "artwork": "sanat eseri", "beauty": "güzellik salonu",
+    "bicycle": "bisikletçi", "cosmetics": "kozmetik", "doityourself": "yapı market",
+    "driver_training": "sürücü kursu", "electronics": "elektronik", "grocery": "manav",
+    "ice_cream": "dondurmacı", "information": "bilgi noktası", "lawyer": "avukat",
+    "lighting": "aydınlatma", "museum": "müze", "notary": "noter", "pastry": "pastane",
+    "spices": "baharatçı", "university": "üniversite", "company": "şirket",
+    "mobile_phone": "cep telefonu", "butcher": "kasap", "jewelry": "kuyumcu",
+    "shoes": "ayakkabı", "optician": "optik", "dentist": "diş hekimi", "doctors": "muayenehane",
+    "clinic": "klinik", "kindergarten": "anaokulu", "car_repair": "oto tamir",
+    "hotel": "otel", "insurance": "sigorta", "accountant": "mali müşavir",
+    "stationery": "kırtasiye", "books": "kitapçı", "gift": "hediyelik eşya", "florist": "çiçekçi",
+    "greengrocer": "manav", "police": "karakol", "post_office": "postane", "library": "kütüphane",
+    "townhall": "belediye", "marketplace": "pazar yeri", "community_centre": "toplum merkezi",
+    "mall": "alışveriş merkezi", "attraction": "gezi noktası", "viewpoint": "seyir noktası",
+    "fire_station": "itfaiye", "dry_cleaning": "kuru temizleme", "laundry": "çamaşırhane",
+    "car_wash": "oto yıkama", "tyres": "lastikçi", "pet": "pet shop", "chemist": "kozmetik ve kişisel bakım",
+    "toys": "oyuncakçı", "sports": "spor malzemesi", "computer": "bilgisayar", "tailor": "terzi",
+    "variety_store": "züccaciye", "confectionery": "şekerci", "parking_entrance": "otopark girişi",
+}
+
+ONEM = {"yuksek": "yüksek", "orta": "orta", "dusuk": "düşük"}
+
+ADRES_SORUNU = {
+    "E02": "kapı numarası girilmiş ama sokak adı boş",
+    "U01": "kapı numarası standart dışı yazılmış",
+    "T02": "aynı adres iki kez girilmiş",
+    "K02": "adreste yazan ilçe yanlış",
+}
+
+
+# ---------- biçimlendirme ----------
+
+def sayi(x):
+    return f"{int(round(x)):,}".replace(",", ".")
+
+
+def ondalik(x, n=1):
+    return f"{x:,.{n}f}".replace(",", "X").replace(".", ",").replace("X", ".")
+
+
+def tarih(d):
+    return f"{d.day} {AYLAR[d.month - 1]} {d.year}"
+
+
+def yuzde_degisim(eski, yeni):
+    if eski == 0:
+        return None
+    return (yeni - eski) / eski
+
+
+def kategori_tr(kod):
+    return KATEGORI.get(kod)
+
+
+# ---------- veri ----------
 
 def sorgu(engine, sql, **parametreler):
     return pd.read_sql(text(sql), engine, params=parametreler)
@@ -49,24 +126,6 @@ def onceki_surum(surum):
     if i == 0:
         raise SystemExit(f"{surum} ilk sürüm, karşılaştırılacak önceki sürüm yok.")
     return kodlar[i - 1]
-
-
-def yuzde_degisim(eski, yeni):
-    if eski == 0:
-        return None
-    return (yeni - eski) / eski
-
-
-def tr(metin):
-    """Ondalık noktayı Türkçedeki gibi virgüle çevirir."""
-    return metin.replace(".", ",")
-
-
-def grafik_base64(fig):
-    tampon = io.BytesIO()
-    fig.savefig(tampon, format="png", dpi=150, bbox_inches="tight")
-    plt.close(fig)
-    return base64.b64encode(tampon.getvalue()).decode()
 
 
 def kayit_sayilari(engine, eski, yeni):
@@ -82,12 +141,7 @@ def kayit_sayilari(engine, eski, yeni):
 
 
 def degisim_ozeti(engine, gecis):
-    sql = """
-    SELECT degisim, count(*) AS n
-    FROM fark.poi_degisim
-    WHERE gecis = :gecis
-    GROUP BY degisim
-    """
+    sql = "SELECT degisim, count(*) AS n FROM fark.poi_degisim WHERE gecis = :gecis GROUP BY degisim"
     df = sorgu(engine, sql, gecis=gecis)
     return dict(zip(df.degisim, df.n))
 
@@ -103,14 +157,12 @@ def kural_tablosu(engine, eski, yeni, kayitlar):
     ORDER BY k.kural_kodu
     """
     df = sorgu(engine, sql, eski=eski, yeni=yeni)
-    df["fark"] = df.yeni - df.eski
-    df["degisim"] = [yuzde_degisim(e, y) for e, y in zip(df.eski, df.yeni)]
     # Her kuralın hatası kendi tablosunun kayıt sayısına bölünür:
     # POI kuralları POI sayısına, adres kuralları adres sayısına, yol kuralları yol sayısına.
-    df["payda_eski"] = df.tablo.map(lambda t: kayitlar.loc[t, eski])
-    df["payda_yeni"] = df.tablo.map(lambda t: kayitlar.loc[t, yeni])
-    df["oran_eski"] = df.eski / df.payda_eski * 1000
-    df["oran_yeni"] = df.yeni / df.payda_yeni * 1000
+    df["oran_eski"] = df.eski / df.tablo.map(lambda t: kayitlar.loc[t, eski]) * 1000
+    df["oran_yeni"] = df.yeni / df.tablo.map(lambda t: kayitlar.loc[t, yeni]) * 1000
+    df["kotulesti"] = df.oran_yeni.round(1) > df.oran_eski.round(1)
+    df["iyilesti"] = df.oran_yeni.round(1) < df.oran_eski.round(1)
     return df
 
 
@@ -153,44 +205,67 @@ def kategori_degisimleri(engine, gecis, tur, n=8):
     WHERE gecis = :gecis AND degisim = :tur
     GROUP BY {kolon}
     ORDER BY n DESC
-    LIMIT :n
+    LIMIT 30
     """
-    return sorgu(engine, sql, gecis=gecis, tur=tur, n=n)
+    df = sorgu(engine, sql, gecis=gecis, tur=tur)
+    # Türkçe karşılığı olmayan anlamsız kodlar (ör. "yes") listeden çıkarılır.
+    df["ad"] = df.kategori.map(kategori_tr)
+    return df.dropna(subset=["ad"]).head(n)
 
 
 def ad_degisiklikleri(engine, gecis, n=10):
+    # Aynı zincirin birden fazla şubesi aynı şekilde değiştiyse tek satırda gösterilir.
     sql = """
-    SELECT d.eski_ad, d.yeni_ad, d.yeni_kategori AS kategori, i.ilce
+    SELECT d.eski_ad, d.yeni_ad, min(d.yeni_kategori) AS kategori,
+           count(*) AS adet, min(i.ilce) AS ilce, count(DISTINCT i.ilce) AS ilce_sayisi
     FROM fark.poi_degisim d
     JOIN ref.ilce i ON ST_Within(d.geom, i.geom)
     WHERE d.gecis = :gecis AND d.ad_degisti
       AND d.eski_ad IS NOT NULL AND d.yeni_ad IS NOT NULL
-    ORDER BY d.osm_id DESC
+      AND lower(d.eski_ad) <> lower(d.yeni_ad)
+    GROUP BY d.eski_ad, d.yeni_ad
+    ORDER BY count(*) DESC, max(d.osm_id) DESC
     LIMIT :n
     """
-    return sorgu(engine, sql, gecis=gecis, n=n)
+    df = sorgu(engine, sql, gecis=gecis, n=n)
+    df["kategori_ad"] = df.kategori.map(kategori_tr).fillna("")
+    df["yer"] = [f"{ilce}" if k == 1 else f"{k} ilçe" for ilce, k in zip(df.ilce, df.ilce_sayisi)]
+    return df
 
 
 def anomaliler(engine, gecis):
     sql = """
-    SELECT ilce, ana_kategori, eski, yeni, round(beklenen::numeric, 0) AS beklenen,
-           round(z::numeric, 1) AS z, yon, eklenen, toplu_gunlerde, toplu_pay
+    SELECT ilce, ana_kategori, eski, yeni, beklenen, z, yon, eklenen, toplu_gunlerde, toplu_pay
     FROM fark.anomali_skor
     WHERE gecis = :gecis AND yon <> 'normal'
-    ORDER BY abs(z) DESC
+    ORDER BY z DESC
     """
-    return sorgu(engine, sql, gecis=gecis)
+    df = sorgu(engine, sql, gecis=gecis)
+    df["kategori_ad"] = df.ana_kategori.map(ANA_KATEGORI)
+    df["incelenmeli"] = (df.yon == "beklenenden fazla") & (df.toplu_pay >= ESIK_TOPLU_PAY)
+    return df
 
 
 def toplu_girisler(engine, gecis):
     sql = """
-    SELECT ilce, gun, eklenen
-    FROM fark.anomali_toplu_giris
-    WHERE gecis = :gecis
-    ORDER BY eklenen DESC
-    LIMIT 10
+    SELECT ilce, gun, eklenen FROM fark.anomali_toplu_giris
+    WHERE gecis = :gecis ORDER BY eklenen DESC LIMIT 8
     """
-    return sorgu(engine, sql, gecis=gecis)
+    df = sorgu(engine, sql, gecis=gecis)
+    df["gun_ad"] = pd.to_datetime(df.gun).dt.date.map(tarih)
+    return df
+
+
+def baskin_adres_sorunu(engine, yeni, ilce):
+    sql = """
+    SELECT h.kural_kodu, count(*) AS n
+    FROM qc.hata h JOIN ref.ilce i ON ST_Within(h.geom, i.geom)
+    WHERE h.surum = :yeni AND h.tablo = 'adres' AND i.ilce = :ilce
+    GROUP BY h.kural_kodu ORDER BY n DESC
+    """
+    df = sorgu(engine, sql, yeni=yeni, ilce=ilce)
+    ilk = df.iloc[0]
+    return ADRES_SORUNU.get(ilk.kural_kodu, ilk.kural_kodu), round(ilk.n / df.n.sum() * 100)
 
 
 def harita_hatalari(engine, yeni):
@@ -203,58 +278,94 @@ def harita_hatalari(engine, yeni):
                             params={"yeni": yeni, "kurallar": HARITA_KURALLARI})
 
 
+# ---------- metin ----------
+
+def one_cikan_bulgu(anomali, kayitlar, eski, yeni, ay):
+    """Raporun başına konacak bulguyu ve açıklamasını üretir."""
+    fazla = anomali[anomali.yon == "beklenenden fazla"]
+    if len(fazla):
+        a = fazla.iloc[0]
+        baslik = f"{a.ilce} ilçesinde {a.kategori_ad} sayısı beklenenin çok üstünde arttı"
+        metin = (f"Sayı {ay} ayda {sayi(a.eski)} iken {sayi(a.yeni)} oldu. "
+                 f"Diğer ilçelerin büyüme hızına göre beklenen değer {sayi(a.beklenen)} civarındaydı.")
+        if pd.notna(a.toplu_pay) and a.toplu_pay >= ESIK_TOPLU_PAY:
+            metin += (f" Eklenen {sayi(a.eklenen)} kaydın yüzde {round(a.toplu_pay * 100)} kadarı birkaç güne "
+                      f"toplanmış. Artışın çoğu yeni açılan işletmelerden değil, toplu bir veri girişinden geliyor.")
+        return baslik, metin
+
+    p0, p1 = kayitlar.loc["poi", eski], kayitlar.loc["poi", yeni]
+    return (f"POI sayısı {sayi(p0)} iken {sayi(p1)} oldu",
+            "Bu sürümde ilçeler arasında olağan dışı bir değişim görülmedi.")
+
+
 def yayin_karari(kayitlar, kurallar, anomali, eski, yeni):
-    kontroller = []
+    cumleler = []
+    durumlar = []
 
     poi_degisim = yuzde_degisim(kayitlar.loc["poi", eski], kayitlar.loc["poi", yeni])
-    kontroller.append({
-        "ad": "POI kaybı",
-        "kural": f"POI sayısı en fazla %{ESIK_POI_KAYBI * 100:.0f} azalabilir.",
-        "deger": tr(f"%{poi_degisim * 100:+.1f}"),
-        "durum": "kritik" if poi_degisim < -ESIK_POI_KAYBI else "gecti",
-    })
+    if poi_degisim < -ESIK_POI_KAYBI:
+        durumlar.append("kritik")
+        cumleler.append(f"POI sayısı yüzde {ondalik(-poi_degisim * 100)} azaldı. "
+                        f"Kabul edilen kayıp sınırı yüzde {ESIK_POI_KAYBI * 100:.0f} olduğu için bu ciddi bir veri kaybı sayılır.")
+    elif poi_degisim < 0:
+        cumleler.append(f"POI sayısı yüzde {ondalik(-poi_degisim * 100)} azaldı, kayıp sınırın altında kaldı.")
+    else:
+        cumleler.append(f"POI sayısı yüzde {ondalik(poi_degisim * 100)} arttı, veri kaybı yok.")
 
-    # Yüksek önemli hataların toplamı, bu kuralların baktığı tabloların kayıt toplamına bölünür.
     yuksek = kurallar[kurallar.onem == "yuksek"]
     tablolar = yuksek.tablo.dropna().unique()
     oran_eski = yuksek.eski.sum() / sum(kayitlar.loc[t, eski] for t in tablolar) * 1000
     oran_yeni = yuksek.yeni.sum() / sum(kayitlar.loc[t, yeni] for t in tablolar) * 1000
     oran_degisim = yuzde_degisim(oran_eski, oran_yeni)
-    kontroller.append({
-        "ad": "Yüksek önemli hata oranı",
-        "kural": f"1.000 kayıtta yüksek önemli hata en fazla %{ESIK_HATA_ORANI_ARTISI * 100:.0f} artabilir.",
-        "deger": tr(f"{oran_eski:.1f} → {oran_yeni:.1f} (%{oran_degisim * 100:+.1f})"),
-        "durum": "inceleme" if oran_degisim > ESIK_HATA_ORANI_ARTISI else "gecti",
-    })
+    yon = "düştü" if oran_yeni < oran_eski else "yükseldi"
+    cumle = (f"Yüksek önemli hataların oranı 1.000 kayıtta {ondalik(oran_eski)} iken "
+             f"{ondalik(oran_yeni)} oldu, yani {yon}.")
+    if oran_degisim > ESIK_HATA_ORANI_ARTISI:
+        durumlar.append("inceleme")
+        cumle += f" Artış yüzde {ESIK_HATA_ORANI_ARTISI * 100:.0f} sınırını aştığı için kalite gerilemiş sayılır."
+    cumleler.append(cumle)
 
-    toplu = anomali[(anomali.yon == "beklenenden fazla") & (anomali.toplu_pay >= ESIK_TOPLU_PAY)]
-    kontroller.append({
-        "ad": "Toplu girişli anomali",
-        "kural": f"Eklenenlerin en az %{ESIK_TOPLU_PAY * 100:.0f}'si toplu giriş günlerine düşen anomali hücresi olmamalı.",
-        "deger": f"{len(toplu)} hücre",
-        "durum": "inceleme" if len(toplu) > 0 else "gecti",
-    })
-
-    durumlar = [k["durum"] for k in kontroller]
-    if "kritik" in durumlar:
-        karar = ("kritik", "Yayına uygun değil")
-    elif "inceleme" in durumlar:
-        karar = ("inceleme", "İnceleme sonrası yayınlanabilir")
+    toplu = anomali[anomali.incelenmeli]
+    if len(toplu):
+        durumlar.append("inceleme")
+        cumleler.append(f"{len(toplu)} ilçe ve kategori ikilisinde eklenen kayıtların yarıdan fazlası "
+                        f"toplu giriş günlerine düşüyor. Bu kayıtlardan örneklem alınıp kontrol edilmeli.")
     else:
-        karar = ("gecti", "Yayına uygun")
-    return karar, kontroller, toplu
+        cumleler.append("Toplu girişe bağlı bir artış görülmedi.")
+
+    if "kritik" in durumlar:
+        karar = "Bu sürüm bu hâliyle yayınlanmamalı."
+    elif "inceleme" in durumlar:
+        karar = "Sürüm, aşağıda incelenmeli olarak işaretlenen kayıtlar kontrol edildikten sonra yayınlanabilir."
+    else:
+        karar = "Sürüm yayına hazır."
+    return karar, cumleler, oran_eski, oran_yeni
 
 
-def kural_grafigi(kurallar, eski, yeni):
-    df = kurallar.set_index("kural_kodu")
-    fig, ax = plt.subplots(figsize=(8, 3.2))
-    x = range(len(df))
-    ax.bar([i - 0.2 for i in x], df.oran_eski, width=0.4, label=eski.upper(), color="#A9B8C9")
-    ax.bar([i + 0.2 for i in x], df.oran_yeni, width=0.4, label=yeni.upper(), color="#2F5D8A")
-    ax.set_xticks(list(x), df.index)
-    ax.set_ylabel("1.000 kayıtta hata")
-    ax.spines[["top", "right"]].set_visible(False)
-    ax.legend(frameon=False)
+# ---------- görsel ----------
+
+def grafik_base64(fig):
+    tampon = io.BytesIO()
+    fig.savefig(tampon, format="png", dpi=160, bbox_inches="tight", facecolor="white")
+    plt.close(fig)
+    return base64.b64encode(tampon.getvalue()).decode()
+
+
+def kural_grafigi(kurallar):
+    df = kurallar.sort_values("oran_yeni")
+    plt.rcParams["font.family"] = "Helvetica"
+    fig, ax = plt.subplots(figsize=(7.2, 0.32 * len(df) + 0.4))
+    renk = [VURGU if k else GRI for k in df.kotulesti]
+    ax.barh(df.kural_kodu, df.oran_yeni, color=renk, height=0.62)
+    ust = df.oran_yeni.max()
+    for i, (y, e) in enumerate(zip(df.oran_yeni, df.oran_eski)):
+        ax.text(y + ust * 0.01, i, f"{ondalik(y)}  (önceki {ondalik(e)})",
+                va="center", fontsize=8.5, color="#333")
+    ax.set_xlim(0, ust * 1.35)
+    ax.set_xticks([])
+    for kenar in ["top", "right", "bottom", "left"]:
+        ax.spines[kenar].set_visible(False)
+    ax.tick_params(axis="y", length=0, labelsize=9, colors="#333")
     return grafik_base64(fig)
 
 
@@ -263,7 +374,7 @@ def harita_olustur(ilceler, ilce_df, hatalar):
     harita = folium.Map(location=[39.93, 32.85], zoom_start=9, tiles=None)
     folium.TileLayer(
         tiles="https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}",
-        attr="Esri, HERE, Garmin, OpenStreetMap katkıcıları",
+        attr="Esri, OpenStreetMap katkıcıları",
         name="Altlık",
         control=False,
     ).add_to(harita)
@@ -275,44 +386,48 @@ def harita_olustur(ilceler, ilce_df, hatalar):
         data=veri,
         columns=["ilce", "poi_hata_1000"],
         key_on="feature.properties.ilce",
-        fill_color="OrRd",
-        fill_opacity=0.55,
-        line_opacity=0.4,
-        legend_name="1.000 POI başına POI hatası",
-        name="İlçe hata yoğunluğu",
+        fill_color="Greys",
+        fill_opacity=0.45,
+        line_color="#888",
+        line_opacity=0.5,
+        line_weight=0.6,
+        legend_name="1.000 POI'de POI hatası",
+        name="İlçelerde hata yoğunluğu",
     ).add_to(harita)
 
     folium.GeoJson(
         veri.to_json(),
         style_function=lambda _: {"fillOpacity": 0, "weight": 0},
         tooltip=folium.GeoJsonTooltip(fields=["ilce", "poi", "poi_hata_1000"],
-                                      aliases=["İlçe", "POI", "POI hatası / 1.000 POI"],
+                                      aliases=["İlçe", "POI", "1.000 POI'de hata"],
                                       localize=True),
         control=False,
     ).add_to(harita)
 
-    sinir = veri.total_bounds
-    harita.fit_bounds([[sinir[1], sinir[0]], [sinir[3], sinir[2]]])
-
-    renkler = {"T01": "#8E44AD", "U03": "#D35400", "K02": "#C0392B"}
     for kod, grup in hatalar.groupby("kural_kodu"):
-        katman = folium.FeatureGroup(name=f"{kod}: {grup.aciklama.iloc[0]}")
+        katman = folium.FeatureGroup(name=grup.aciklama.iloc[0])
         for _, r in grup.iterrows():
-            osm_link = f"https://www.openstreetmap.org/{ {'N': 'node', 'W': 'way'}.get(r.osm_type, 'node') }/{r.osm_id}"
+            tur = {"N": "node", "W": "way"}.get(r.osm_type, "node")
+            link = f"https://www.openstreetmap.org/{tur}/{r.osm_id}"
             folium.CircleMarker(
                 location=[r.geom.y, r.geom.x],
-                radius=4,
-                color=renkler.get(kod, "#333"),
+                radius=3.5,
+                color=VURGU,
+                weight=1,
                 fill=True,
-                fill_opacity=0.9,
-                popup=folium.Popup(f"<b>{kod}</b><br>{r.detay}<br><a href='{osm_link}' target='_blank'>OSM'de aç</a>",
-                                   max_width=300),
+                fill_opacity=0.85,
+                popup=folium.Popup(f"{r.detay}<br><a href='{link}' target='_blank'>OpenStreetMap'te aç</a>",
+                                   max_width=280),
             ).add_to(katman)
         katman.add_to(harita)
 
-    folium.LayerControl(collapsed=False).add_to(harita)
+    sinir = veri.total_bounds
+    harita.fit_bounds([[sinir[1], sinir[0]], [sinir[3], sinir[2]]])
+    folium.LayerControl(collapsed=True).add_to(harita)
     return harita.get_root().render()
 
+
+# ---------- ana akış ----------
 
 def main():
     parser = argparse.ArgumentParser(description="Harita sürümü için HTML sürüm notu üretir.")
@@ -323,6 +438,7 @@ def main():
     yeni = args.surum
     eski = onceki_surum(yeni)
     gecis = f"{eski}>{yeni}"
+    ay = (SURUMLER[yeni].year - SURUMLER[eski].year) * 12 + SURUMLER[yeni].month - SURUMLER[eski].month
     engine = create_engine(args.db)
 
     kayitlar = kayit_sayilari(engine, eski, yeni)
@@ -330,41 +446,49 @@ def main():
     kurallar = kural_tablosu(engine, eski, yeni, kayitlar)
     ilce_df = ilce_tablosu(engine, yeni)
     anomali = anomaliler(engine, gecis)
-    karar, kontroller, inceleme_listesi = yayin_karari(kayitlar, kurallar, anomali, eski, yeni)
+    toplu = toplu_girisler(engine, gecis)
+
+    bulgu_baslik, bulgu_metin = one_cikan_bulgu(anomali, kayitlar, eski, yeni, ay)
+    karar, karar_cumleleri, oran_eski, oran_yeni = yayin_karari(kayitlar, kurallar, anomali, eski, yeni)
+
+    iyilesen = int(kurallar.iyilesti.sum())
+    adres_ilce = ilce_df[ilce_df.adres >= 500].sort_values("adres_hata_1000", ascending=False).iloc[0]
+    adres_sorunu, adres_sorun_pay = baskin_adres_sorunu(engine, yeni, adres_ilce.ilce)
 
     ilceler = gpd.read_file(PROJE / "data" / "boundary" / "ankara_ilceler.geojson")
     harita_html = harita_olustur(ilceler, ilce_df, harita_hatalari(engine, yeni))
 
     ortam = Environment(loader=FileSystemLoader(PROJE / "src" / "sablon"), autoescape=True)
-    ortam.filters["sayi"] = lambda x: f"{int(x):,}".replace(",", ".")
-    ortam.filters["ondalik"] = lambda x, n=1: f"{x:.{n}f}".replace(".", ",")
-    ortam.filters["yuzde"] = lambda x: "-" if x is None or pd.isna(x) else f"%{x * 100:+.1f}".replace(".", ",")
+    ortam.filters["sayi"] = sayi
+    ortam.filters["ondalik"] = ondalik
+    ortam.globals["ONEM"] = ONEM
 
     html = ortam.get_template("surum_notu.html").render(
-        eski=eski, yeni=yeni,
-        eski_tarih=SURUMLER[eski], yeni_tarih=SURUMLER[yeni],
-        ay=(SURUMLER[yeni].year - SURUMLER[eski].year) * 12 + SURUMLER[yeni].month - SURUMLER[eski].month,
-        uretim=date.today(),
-        kayitlar=kayitlar, degisim=degisim,
-        toplam_hata_eski=int(kurallar.eski.sum()), toplam_hata_yeni=int(kurallar.yeni.sum()),
-        kurallar=kurallar.to_dict("records"),
-        kural_grafik=kural_grafigi(kurallar, eski, yeni),
-        ilceler=ilce_df.to_dict("records"),
+        eski=eski.upper(), yeni=yeni.upper(),
+        eski_tarih=tarih(SURUMLER[eski]), yeni_tarih=tarih(SURUMLER[yeni]), ay=ay,
+        bulgu_baslik=bulgu_baslik, bulgu_metin=bulgu_metin,
+        karar=karar, karar_cumleleri=karar_cumleleri,
+        anomali_once=bool((anomali.yon == "beklenenden fazla").any()),
+        poi_eski=kayitlar.loc["poi", eski], poi_yeni=kayitlar.loc["poi", yeni],
+        adres_eski=kayitlar.loc["adres", eski], adres_yeni=kayitlar.loc["adres", yeni],
+        yol_eski=kayitlar.loc["yol", eski], yol_yeni=kayitlar.loc["yol", yeni],
+        degisim=degisim, oran_eski=oran_eski, oran_yeni=oran_yeni,
+        kurallar=kurallar.to_dict("records"), kural_sayisi=len(kurallar), iyilesen=iyilesen,
+        kural_grafik=kural_grafigi(kurallar),
+        ilceler=ilce_df.to_dict("records"), adres_ilce=adres_ilce,
+        adres_sorunu=adres_sorunu, adres_sorun_pay=adres_sorun_pay,
         eklenen=kategori_degisimleri(engine, gecis, "eklendi").to_dict("records"),
         silinen=kategori_degisimleri(engine, gecis, "silindi").to_dict("records"),
         ad_degisiklikleri=ad_degisiklikleri(engine, gecis).to_dict("records"),
         anomaliler=anomali.to_dict("records"),
-        toplu=toplu_girisler(engine, gecis).to_dict("records"),
-        karar=karar, kontroller=kontroller,
-        inceleme_listesi=inceleme_listesi.to_dict("records"),
+        toplu=toplu.to_dict("records"),
         harita_html=harita_html,
-        harita_kurallari=HARITA_KURALLARI,
     )
 
     cikti = PROJE / "reports" / f"surum_notu_{yeni}.html"
     cikti.write_text(html, encoding="utf-8")
     print(f"Rapor yazıldı: {cikti}")
-    print(f"Yayın kararı: {karar[1]}")
+    print(f"Karar: {karar}")
 
 
 if __name__ == "__main__":
