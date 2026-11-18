@@ -1,0 +1,11 @@
+data/raw/*
+data/processed/*
+*.pbf
+__pycache__/
+.ipynb_checkpoints/
+.env
+.claude/
+CLAUDE.md
+.DS_Store
+!data/raw/.gitkeep
+!data/processed/.gitkeep
