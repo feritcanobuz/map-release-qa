@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sürüm Notu {{ yeni|upper }}</title>
+<style>
+  :root {
+    --zemin: #f6f7f9; --kart: #ffffff; --metin: #1f2933; --soluk: #616e7c; --cizgi: #e4e7eb;
+    --ana: #2f5d8a; --iyi: #2e7d4f; --uyari: #b7791f; --kotu: #b83232;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--zemin); color: var(--metin);
+         font: 15px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 1080px; margin: 0 auto; padding: 32px 20px 64px; }
+  header { margin-bottom: 24px; }
+  h1 { font-size: 26px; margin: 0 0 4px; }
+  h2 { font-size: 19px; margin: 40px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--cizgi); }
+  .alt { color: var(--soluk); margin: 0; }
+  .kartlar { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
+  .kart { background: var(--kart); border: 1px solid var(--cizgi); border-radius: 8px; padding: 14px 16px; }
+  .kart .etiket { color: var(--soluk); font-size: 13px; }
+  .kart .deger { font-size: 24px; font-weight: 600; margin-top: 2px; }
+  .kart .not { font-size: 13px; color: var(--soluk); }
+  .karar { border-radius: 8px; padding: 18px 20px; margin: 20px 0 8px; border: 1px solid; }
+  .karar h3 { margin: 0 0 4px; font-size: 18px; }
+  .karar.gecti { background: #edf7f1; border-color: #b7dfc6; }
+  .karar.inceleme { background: #fdf6e7; border-color: #f0d9a6; }
+  .karar.kritik { background: #fbeeee; border-color: #ecc0c0; }
+  table { width: 100%; border-collapse: collapse; background: var(--kart);
+          border: 1px solid var(--cizgi); border-radius: 8px; overflow: hidden; font-size: 14px; }
+  th, td { padding: 7px 10px; text-align: left; border-bottom: 1px solid var(--cizgi); }
+  th { background: #eef1f5; font-weight: 600; font-size: 13px; color: var(--soluk); }
+  td.s, th.s { text-align: right; font-variant-numeric: tabular-nums; }
+  tr:last-child td { border-bottom: 0; }
+  .etiket-durum { display: inline-block; padding: 1px 8px; border-radius: 10px; font-size: 12px; font-weight: 600; }
+  .etiket-durum.gecti { background: #dcf1e4; color: var(--iyi); }
+  .etiket-durum.inceleme { background: #faecc8; color: var(--uyari); }
+  .etiket-durum.kritik { background: #f6d5d5; color: var(--kotu); }
+  .onem-yuksek { color: var(--kotu); font-weight: 600; }
+  .onem-orta { color: var(--uyari); }
+  .onem-dusuk { color: var(--soluk); }
+  .arti { color: var(--kotu); }
+  .eksi { color: var(--iyi); }
+  .iki-sutun { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 760px) { .iki-sutun { grid-template-columns: 1fr; } }
+  img.grafik { width: 100%; background: var(--kart); border: 1px solid var(--cizgi); border-radius: 8px; padding: 8px; }
+  iframe.harita { width: 100%; height: 560px; border: 1px solid var(--cizgi); border-radius: 8px; background: var(--kart); }
+  .aciklama { color: var(--soluk); font-size: 14px; margin: 4px 0 12px; }
+  footer { margin-top: 48px; color: var(--soluk); font-size: 13px; }
+</style>
+</head>
+<body>
+<main>
+
+<header>
+  <h1>Ankara harita sürümü {{ yeni|upper }}: Sürüm notu</h1>
+  <p class="alt">{{ yeni|upper }} ({{ yeni_tarih }}) sürümü {{ eski|upper }} ({{ eski_tarih }}) sürümüyle karşılaştırılmıştır. İki sürüm arasında {{ ay }} ay vardır.</p>
+</header>
+
+<div class="karar {{ karar[0] }}">
+  <h3>Yayın kararı: {{ karar[1] }}</h3>
+  <p class="alt">Karar aşağıdaki üç kontrolün sonucuna göre verilmiştir.</p>
+</div>
+<table>
+  <tr><th>Kontrol</th><th>Kural</th><th class="s">Değer</th><th>Durum</th></tr>
+  {% for k in kontroller %}
+  <tr>
+    <td>{{ k.ad }}</td><td>{{ k.kural }}</td><td class="s">{{ k.deger }}</td>
+    <td><span class="etiket-durum {{ k.durum }}">{{ {'gecti': 'Geçti', 'inceleme': 'İnceleme', 'kritik': 'Kritik'}[k.durum] }}</span></td>
+  </tr>
+  {% endfor %}
+</table>
+
+<h2>Özet</h2>
+<div class="kartlar">
+  <div class="kart"><div class="etiket">POI</div><div class="deger">{{ kayitlar.loc['poi', yeni]|sayi }}</div>
+    <div class="not">{{ eski|upper }}: {{ kayitlar.loc['poi', eski]|sayi }}</div></div>
+  <div class="kart"><div class="etiket">Adres</div><div class="deger">{{ kayitlar.loc['adres', yeni]|sayi }}</div>
+    <div class="not">{{ eski|upper }}: {{ kayitlar.loc['adres', eski]|sayi }}</div></div>
+  <div class="kart"><div class="etiket">Yol parçası</div><div class="deger">{{ kayitlar.loc['yol', yeni]|sayi }}</div>
+    <div class="not">{{ eski|upper }}: {{ kayitlar.loc['yol', eski]|sayi }}</div></div>
+  <div class="kart"><div class="etiket">Eklenen POI</div><div class="deger">{{ degisim.get('eklendi', 0)|sayi }}</div>
+    <div class="not">Silinen: {{ degisim.get('silindi', 0)|sayi }}</div></div>
+  <div class="kart"><div class="etiket">Değişen POI</div><div class="deger">{{ degisim.get('degisti', 0)|sayi }}</div>
+    <div class="not">Aynı kalan: {{ degisim.get('ayni', 0)|sayi }}</div></div>
+  <div class="kart"><div class="etiket">Kalite hatası</div><div class="deger">{{ toplam_hata_yeni|sayi }}</div>
+    <div class="not">{{ eski|upper }}: {{ toplam_hata_eski|sayi }}</div></div>
+</div>
+
+<h2>Kalite kontrol sonuçları</h2>
+<p class="aciklama">Her kuralın hata sayısı, kuralın baktığı tablonun kayıt sayısına bölünerek 1.000 kayıttaki orana çevrilmiştir. POI kuralları POI sayısına, adres kuralları adres sayısına, yol kuralları yol sayısına bölünür. Böylece veri büyüdüğü için artan hatalar ile gerçekten kötüleşen kalite birbirinden ayrılır.</p>
+<img class="grafik" src="data:image/png;base64,{{ kural_grafik }}" alt="Kural bazında hata oranı">
+<table style="margin-top:12px">
+  <tr><th>Kod</th><th>Kural</th><th>Önem</th><th class="s">{{ eski|upper }}</th><th class="s">{{ yeni|upper }}</th><th class="s">Değişim</th><th>Tablo</th><th class="s">Oran / 1.000 kayıt</th></tr>
+  {% for k in kurallar %}
+  <tr>
+    <td>{{ k.kural_kodu }}</td><td>{{ k.aciklama }}</td>
+    <td class="onem-{{ k.onem }}">{{ {'yuksek': 'Yüksek', 'orta': 'Orta', 'dusuk': 'Düşük'}[k.onem] }}</td>
+    <td class="s">{{ k.eski|sayi }}</td><td class="s">{{ k.yeni|sayi }}</td>
+    <td class="s {{ 'arti' if k.fark > 0 else 'eksi' if k.fark < 0 else '' }}">{{ k.degisim|yuzde }}</td>
+    <td>{{ k.tablo or "-" }}</td><td class="s">{{ k.oran_eski|ondalik }} → {{ k.oran_yeni|ondalik }}</td>
+  </tr>
+  {% endfor %}
+</table>
+
+<h2>İlçe bazında kalite</h2>
+<p class="aciklama">Tablo POI sayısına göre sıralanmıştır. POI hataları POI sayısına, adres hataları adres sayısına bölünmüştür. Haritadaki renkler POI hata yoğunluğunu gösterir.</p>
+<table>
+  <tr><th>İlçe</th><th class="s">POI</th><th class="s">POI hatası</th><th class="s">POI hatası / 1.000 POI</th><th class="s">Adres</th><th class="s">Adres hatası</th><th class="s">Adres hatası / 1.000 adres</th></tr>
+  {% for i in ilceler %}
+  <tr><td>{{ i.ilce }}</td><td class="s">{{ i.poi|sayi }}</td><td class="s">{{ i.poi_hata|sayi }}</td>
+      <td class="s">{{ i.poi_hata_1000|ondalik if i.poi_hata_1000 == i.poi_hata_1000 else '-' }}</td>
+      <td class="s">{{ i.adres|sayi }}</td><td class="s">{{ i.adres_hata|sayi }}</td>
+      <td class="s">{{ i.adres_hata_1000|ondalik if i.adres_hata_1000 == i.adres_hata_1000 else '-' }}</td></tr>
+  {% endfor %}
+</table>
+
+<h2>Harita</h2>
+<p class="aciklama">İlçeler 1.000 POI başına düşen POI hatasına göre renklendirilmiştir. Noktalar {{ harita_kurallari|join(', ') }} kurallarına takılan kayıtları gösterir. Bir noktaya tıklanınca kayıt OpenStreetMap'te açılabilir.</p>
+<iframe class="harita" srcdoc="{{ harita_html }}"></iframe>
+
+<h2>Sürümde neler değişti</h2>
+<div class="iki-sutun">
+  <div>
+    <p class="aciklama">En çok eklenen kategoriler aşağıda yer alır.</p>
+    <table>
+      <tr><th>Kategori</th><th class="s">Eklenen</th></tr>
+      {% for r in eklenen %}<tr><td>{{ r.kategori }}</td><td class="s">{{ r.n|sayi }}</td></tr>{% endfor %}
+    </table>
+  </div>
+  <div>
+    <p class="aciklama">En çok silinen kategoriler aşağıda yer alır.</p>
+    <table>
+      <tr><th>Kategori</th><th class="s">Silinen</th></tr>
+      {% for r in silinen %}<tr><td>{{ r.kategori }}</td><td class="s">{{ r.n|sayi }}</td></tr>{% endfor %}
+    </table>
+  </div>
+</div>
+<p class="aciklama" style="margin-top:16px">Adı değişen POI'lerden örnekler aşağıda yer alır.</p>
+<table>
+  <tr><th>Eski ad</th><th>Yeni ad</th><th>Kategori</th><th>İlçe</th></tr>
+  {% for r in ad_degisiklikleri %}<tr><td>{{ r.eski_ad }}</td><td>{{ r.yeni_ad }}</td><td>{{ r.kategori }}</td><td>{{ r.ilce }}</td></tr>{% endfor %}
+</table>
+
+<h2>Anomaliler</h2>
+<p class="aciklama">Her ilçe ve kategori için beklenen değer, ilçelerin medyan büyüme oranıyla hesaplanmıştır. Sapma Poisson standart artığı (z) ile ölçülmüş, eşik Tukey kuralıyla belirlenmiştir. "Toplu pay" sütunu eklenen kayıtların ne kadarının toplu giriş günlerine düştüğünü gösterir.</p>
+{% if anomaliler %}
+<table>
+  <tr><th>İlçe</th><th>Kategori</th><th class="s">{{ eski|upper }}</th><th class="s">{{ yeni|upper }}</th><th class="s">Beklenen</th><th class="s">z</th><th class="s">Eklenen</th><th class="s">Toplu pay</th></tr>
+  {% for a in anomaliler %}
+  <tr><td>{{ a.ilce }}</td><td>{{ a.ana_kategori }}</td><td class="s">{{ a.eski|sayi }}</td><td class="s">{{ a.yeni|sayi }}</td>
+      <td class="s">{{ a.beklenen|sayi }}</td><td class="s">{{ a.z|ondalik }}</td>
+      <td class="s">{{ a.eklenen|sayi if a.eklenen == a.eklenen else '-' }}</td>
+      <td class="s">{{ ('%' ~ (a.toplu_pay * 100)|round|int) if a.toplu_pay == a.toplu_pay else '-' }}</td></tr>
+  {% endfor %}
+</table>
+{% else %}
+<p>Bu geçişte anomali bulunmamıştır.</p>
+{% endif %}
+
+{% if toplu %}
+<p class="aciklama" style="margin-top:16px">En yoğun toplu giriş günleri aşağıda yer alır.</p>
+<table>
+  <tr><th>İlçe</th><th>Gün</th><th class="s">Eklenen kayıt</th></tr>
+  {% for t in toplu %}<tr><td>{{ t.ilce }}</td><td>{{ t.gun }}</td><td class="s">{{ t.eklenen|sayi }}</td></tr>{% endfor %}
+</table>
+{% endif %}
+
+{% if inceleme_listesi %}
+<h2>İnceleme listesi</h2>
+<p class="aciklama">Aşağıdaki ilçe ve kategorilerde artışın büyük kısmı toplu girişten gelmektedir. Bu kayıtların yayından önce örneklem alınarak kontrol edilmesi önerilir. Toplu girişlerde bir hata yapıldıysa aynı hata çok sayıda kayda yayılmış olabilir.</p>
+<table>
+  <tr><th>İlçe</th><th>Kategori</th><th class="s">Eklenen</th><th class="s">Toplu pay</th></tr>
+  {% for a in inceleme_listesi %}
+  <tr><td>{{ a.ilce }}</td><td>{{ a.ana_kategori }}</td><td class="s">{{ a.eklenen|sayi }}</td><td class="s">%{{ (a.toplu_pay * 100)|round|int }}</td></tr>
+  {% endfor %}
+</table>
+{% endif %}
+
+<footer>
+  Bu rapor {{ uretim }} tarihinde <code>src/surum_raporu.py</code> ile otomatik olarak üretilmiştir. Veri kaynağı OpenStreetMap katkıcılarıdır (ODbL).
+</footer>
+
+</main>
+</body>
+</html>
