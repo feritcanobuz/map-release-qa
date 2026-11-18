@@ -1,18 +1,18 @@
--- osm2pgsql ayar dosyası
--- OSM verisinden üç tablo üretir: poi, adres, yol.
+-- Bu dosya osm2pgsql için ayar dosyasıdır.
+-- OSM verisinden poi, adres ve yol olmak üzere üç tablo üretir.
 -- Tüm koordinatlar EPSG:4326 (enlem/boylam) olarak saklanır.
 
 local tables = {}
 
--- POI: eczane, market, banka gibi ilgi noktaları
+-- poi tablosu eczane, market ve banka gibi ilgi noktalarını tutar.
 tables.poi = osm2pgsql.define_table({
     name = 'poi',
     ids = { type = 'any', type_column = 'osm_type', id_column = 'osm_id' },
     columns = {
         { column = 'version', type = 'int' },
         { column = 'ts', sql_type = 'timestamptz' },
-        { column = 'ana_kategori', type = 'text' },  -- amenity, shop, tourism...
-        { column = 'kategori', type = 'text' },      -- pharmacy, supermarket...
+        { column = 'ana_kategori', type = 'text' },  -- amenity, shop, tourism gibi değerler alır.
+        { column = 'kategori', type = 'text' },      -- pharmacy, supermarket gibi değerler alır.
         { column = 'name', type = 'text' },
         { column = 'brand', type = 'text' },
         { column = 'addr_street', type = 'text' },
@@ -26,7 +26,7 @@ tables.poi = osm2pgsql.define_table({
     }
 })
 
--- Adres: kapı numarası olan kayıtlar (bina, giriş, nokta)
+-- adres tablosu kapı numarası olan kayıtları (bina, giriş, nokta) tutar.
 tables.adres = osm2pgsql.define_table({
     name = 'adres',
     ids = { type = 'any', type_column = 'osm_type', id_column = 'osm_id' },
@@ -42,7 +42,7 @@ tables.adres = osm2pgsql.define_table({
     }
 })
 
--- Yol: highway etiketi olan çizgiler
+-- yol tablosu highway etiketi olan çizgileri tutar.
 tables.yol = osm2pgsql.define_table({
     name = 'yol',
     ids = { type = 'way', id_column = 'osm_id' },
@@ -58,11 +58,11 @@ tables.yol = osm2pgsql.define_table({
     }
 })
 
--- POI sayılacak ana kategoriler, öncelik sırasıyla
--- leisure alınmadı: çoğu park, saha ve bahçe, işletme değil
+-- Bu liste POI sayılacak ana kategorileri öncelik sırasıyla belirtir.
+-- leisure listeye alınmadı, çünkü kayıtların çoğu park, saha ve bahçedir.
 local POI_ANAHTARLARI = { 'amenity', 'shop', 'healthcare', 'tourism', 'office', 'craft' }
 
--- POI olarak saymadığımız amenity değerleri (nokta ilgi alanı değiller)
+-- Bu amenity değerleri işletme olmadığı için POI sayılmaz.
 local POI_DISI = {
     parking = true, parking_space = true, bench = true, waste_basket = true,
     shelter = true, bicycle_parking = true, motorcycle_parking = true,
@@ -133,7 +133,7 @@ end
 function osm2pgsql.process_way(object)
     local tags = object.tags
 
-    -- area=yes olan highway kayıtları meydan gibi alanlardır, yol sayılmaz
+    -- area=yes olan highway kayıtları meydan gibi alanlardır ve yol sayılmaz.
     if tags.highway and tags.area ~= 'yes' then
         tables.yol:insert({
             version = object.version,
@@ -147,7 +147,7 @@ function osm2pgsql.process_way(object)
         })
     end
 
-    -- Bina veya alan olarak çizilmiş POI ve adresleri merkez noktasıyla al
+    -- Bina veya alan olarak çizilmiş POI ve adresler merkez noktalarıyla kaydedilir.
     if object.is_closed then
         kaydet(object, object:as_polygon():centroid())
     end

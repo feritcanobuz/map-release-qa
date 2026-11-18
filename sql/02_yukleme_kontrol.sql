@@ -1,5 +1,6 @@
 -- 02_yukleme_kontrol.sql
--- Her sürümde kaç poi, adres ve yol kaydı var?
+-- Her sürümdeki POI, adres ve yol kayıtlarını sayar.
+-- Yüklemenin eksiksiz yapıldığını doğrular.
 SELECT 'r0' AS surum,
        (SELECT count(*) FROM r0.poi)   AS poi,
        (SELECT count(*) FROM r0.adres) AS adres,
@@ -11,7 +12,7 @@ SELECT 'r2', (SELECT count(*) FROM r2.poi), (SELECT count(*) FROM r2.adres), (SE
 UNION ALL
 SELECT 'r3', (SELECT count(*) FROM r3.poi), (SELECT count(*) FROM r3.adres), (SELECT count(*) FROM r3.yol);
 
--- Son sürümden birkaç eczane
+-- Son sürümden örnek eczaneleri getirir.
 SELECT osm_type, osm_id, version, ts, name, addr_street, geom
 FROM r3.poi
 WHERE kategori = 'pharmacy'

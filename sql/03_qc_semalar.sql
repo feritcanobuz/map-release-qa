@@ -1,10 +1,10 @@
 -- 03_qc_semalar.sql
--- ref: sürüme göre değişmeyen referans veriler (ilçe sınırları)
--- qc : kalite kontrol kuralları ve bulunan hatalar
+-- ref şeması sürüme göre değişmeyen referans verileri (ilçe sınırları) tutar.
+-- qc şeması kalite kontrol kurallarını ve bulunan hataları tutar.
 CREATE SCHEMA IF NOT EXISTS ref;
 CREATE SCHEMA IF NOT EXISTS qc;
 
--- Kural listesi: her kuralın kodu, grubu, açıklaması ve önemi
+-- Bu tablo her kuralın kodunu, grubunu, açıklamasını ve önemini saklar.
 CREATE TABLE IF NOT EXISTS qc.kural (
     kural_kodu  text PRIMARY KEY,
     grup        text NOT NULL,   -- eksiklik, tekrar, tutarsizlik, konum
@@ -12,7 +12,7 @@ CREATE TABLE IF NOT EXISTS qc.kural (
     onem        text NOT NULL    -- yuksek, orta, dusuk
 );
 
--- Bulunan hatalar: hangi sürümde, hangi kural, hangi kayıt, nerede
+-- Bu tablo bulunan her hatanın sürümünü, kuralını, kaydını ve konumunu saklar.
 CREATE TABLE IF NOT EXISTS qc.hata (
     id          bigserial PRIMARY KEY,
     surum       text NOT NULL,

@@ -1,5 +1,5 @@
 -- 08_qc_konum.sql
--- Konum kuralları: kaydın haritadaki yeri şüpheli.
+-- Haritadaki yeri şüpheli olan kayıtları bulur.
 
 INSERT INTO qc.kural VALUES
  ('K01', 'konum', 'POI en yakın yoldan 150 m uzakta', 'orta'),
@@ -9,7 +9,8 @@ ON CONFLICT (kural_kodu) DO UPDATE
 
 DELETE FROM qc.hata WHERE kural_kodu IN ('K01', 'K02');
 
--- K01: her POI için en yakın yolu bul (KNN araması), 150 m'den uzaksa hata
+-- K01: Her POI için en yakın yolu bulur (KNN araması).
+-- Yol 150 metreden uzaksa kayıt hata olarak yazılır.
 INSERT INTO qc.hata (surum, kural_kodu, tablo, osm_type, osm_id, detay, geom)
 SELECT p.surum, 'K01', 'poi', p.osm_type, p.osm_id,
        coalesce(p.name, p.kategori) || ' | en yakın yol: ' || round(y.mesafe) || ' m',
@@ -24,7 +25,7 @@ CROSS JOIN LATERAL (
 ) y
 WHERE y.mesafe > 150;
 
--- K02: noktanın düştüğü ilçeyi bul, adreste yazan ilçeyle karşılaştır
+-- K02: Noktanın düştüğü ilçeyi bulur ve adreste yazan ilçeyle karşılaştırır.
 INSERT INTO qc.hata (surum, kural_kodu, tablo, osm_type, osm_id, detay, geom)
 SELECT x.surum, 'K02', x.tablo, x.osm_type, x.osm_id,
        'adreste: ' || x.ilce_adres || ' | konumda: ' || i.ilce,
@@ -39,7 +40,7 @@ FROM (
 JOIN ref.ilce i ON ST_Within(x.geom, i.geom)
 WHERE lower(translate(x.ilce_adres, 'İIı', 'iii')) <> lower(translate(i.ilce, 'İIı', 'iii'));
 
--- Özet
+-- Her kural için sürüm sürüm hata sayısını gösterir.
 SELECT kural_kodu,
        count(*) FILTER (WHERE surum = 'r0') AS r0,
        count(*) FILTER (WHERE surum = 'r1') AS r1,
@@ -50,7 +51,7 @@ WHERE kural_kodu IN ('K01', 'K02')
 GROUP BY kural_kodu
 ORDER BY kural_kodu;
 
--- Örnekler
+-- Son sürümden örnek hataları getirir.
 SELECT kural_kodu, detay, geom
 FROM qc.hata
 WHERE kural_kodu IN ('K01', 'K02') AND surum = 'r3'

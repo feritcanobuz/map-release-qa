@@ -1,5 +1,5 @@
 -- 06_qc_tekrar.sql
--- Tekrar kuralları: aynı kaydın iki kez girilmesi.
+-- İki kez girilmiş POI ve adresleri bulur.
 
 INSERT INTO qc.kural VALUES
  ('T01', 'tekrar', 'Aynı ad ve kategoride, 25 m içinde ikinci POI', 'yuksek'),
@@ -9,7 +9,7 @@ ON CONFLICT (kural_kodu) DO UPDATE
 
 DELETE FROM qc.hata WHERE kural_kodu IN ('T01', 'T02');
 
--- T01: tabloyu kendisiyle birleştir (self join), aynı sürümde eşleşen çiftleri bul
+-- T01: Tabloyu kendisiyle birleştirir (self join) ve aynı sürümde eşleşen POI çiftlerini bulur.
 INSERT INTO qc.hata (surum, kural_kodu, tablo, osm_type, osm_id, detay, geom)
 SELECT a.surum, 'T01', 'poi', b.osm_type, b.osm_id,
        b.name || ' | eşi: ' || a.osm_type || a.osm_id || ' | '
@@ -23,7 +23,7 @@ JOIN tum.poi b
   AND (a.osm_type, a.osm_id) < (b.osm_type, b.osm_id)
   AND ST_DWithin(a.geom::geography, b.geom::geography, 25);
 
--- T02: aynı mantık, adres tablosunda
+-- T02: Aynı mantığı adres tablosuna uygular.
 INSERT INTO qc.hata (surum, kural_kodu, tablo, osm_type, osm_id, detay, geom)
 SELECT a.surum, 'T02', 'adres', b.osm_type, b.osm_id,
        b.street || ' No:' || b.housenumber || ' | eşi: ' || a.osm_type || a.osm_id || ' | '
@@ -37,7 +37,7 @@ JOIN tum.adres b
   AND (a.osm_type, a.osm_id) < (b.osm_type, b.osm_id)
   AND ST_DWithin(a.geom::geography, b.geom::geography, 30);
 
--- Özet
+-- Her kural için sürüm sürüm hata sayısını gösterir.
 SELECT kural_kodu,
        count(*) FILTER (WHERE surum = 'r0') AS r0,
        count(*) FILTER (WHERE surum = 'r1') AS r1,
@@ -48,7 +48,7 @@ WHERE kural_kodu IN ('T01', 'T02')
 GROUP BY kural_kodu
 ORDER BY kural_kodu;
 
--- Örnekler
+-- Son sürümden örnek hataları getirir.
 SELECT kural_kodu, detay, geom
 FROM qc.hata
 WHERE kural_kodu IN ('T01', 'T02') AND surum = 'r3'

@@ -1,5 +1,6 @@
 -- 04_birlesik_gorunumler.sql
--- 4 sürümü tek görünümde birleştirir, her satıra surum etiketi ekler.
+-- Dört sürümü tek bir görünümde birleştirir.
+-- Her satıra hangi sürümden geldiğini gösteren surum etiketi ekler.
 CREATE SCHEMA IF NOT EXISTS tum;
 
 CREATE OR REPLACE VIEW tum.poi AS
@@ -20,5 +21,5 @@ CREATE OR REPLACE VIEW tum.yol AS
     SELECT 'r2', * FROM r2.yol UNION ALL
     SELECT 'r3', * FROM r3.yol;
 
--- Kontrol
+-- Birleşik görünümdeki kayıt sayılarını kontrol eder.
 SELECT surum, count(*) FROM tum.poi GROUP BY surum ORDER BY surum;
