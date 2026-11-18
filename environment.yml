@@ -6,6 +6,7 @@ dependencies:
   - geopandas
   - pandas
   - sqlalchemy
+  - geoalchemy2
   - psycopg2
   - jupyterlab
   - matplotlib
