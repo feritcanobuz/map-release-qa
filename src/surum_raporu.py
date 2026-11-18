@@ -259,7 +259,14 @@ def kural_grafigi(kurallar, eski, yeni):
 
 
 def harita_olustur(ilceler, ilce_df, hatalar):
-    harita = folium.Map(location=[39.93, 32.85], zoom_start=10, tiles="OpenStreetMap")
+    # OSM karo sunucuları yerel dosyadan gelen istekleri engellediği için Esri altlığı kullanılır.
+    harita = folium.Map(location=[39.93, 32.85], zoom_start=9, tiles=None)
+    folium.TileLayer(
+        tiles="https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}",
+        attr="Esri, HERE, Garmin, OpenStreetMap katkıcıları",
+        name="Altlık",
+        control=False,
+    ).add_to(harita)
 
     veri = ilceler.merge(ilce_df[["ilce", "poi", "poi_hata_1000"]], on="ilce", how="left")
     veri["poi_hata_1000"] = veri.poi_hata_1000.round(1)
@@ -281,7 +288,11 @@ def harita_olustur(ilceler, ilce_df, hatalar):
         tooltip=folium.GeoJsonTooltip(fields=["ilce", "poi", "poi_hata_1000"],
                                       aliases=["İlçe", "POI", "POI hatası / 1.000 POI"],
                                       localize=True),
+        control=False,
     ).add_to(harita)
+
+    sinir = veri.total_bounds
+    harita.fit_bounds([[sinir[1], sinir[0]], [sinir[3], sinir[2]]])
 
     renkler = {"T01": "#8E44AD", "U03": "#D35400", "K02": "#C0392B"}
     for kod, grup in hatalar.groupby("kural_kodu"):
