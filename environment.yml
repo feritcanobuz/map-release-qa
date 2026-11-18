@@ -1,0 +1,15 @@
+name: mapqa
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - geopandas
+  - pandas
+  - sqlalchemy
+  - psycopg2
+  - jupyterlab
+  - matplotlib
+  - folium
+  - scikit-learn
+  - pyarrow
+  - requests
