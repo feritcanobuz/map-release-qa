@@ -242,4 +242,117 @@ R3 seçildiğinde yayın kararı "Sürüm, işaretli kayıtlar kontrol edildikte
 
 ## 8. Dosya
 
-Pano `powerbi/map_release_qa.pbix` olarak kaydedilir.
+Pano `.pbix` yerine Power BI Project biçiminde, `powerbi/map_release_qa.pbip` olarak kaydedilir. Bu biçim modeli ve raporu metin dosyaları olarak saklar:
+
+- `powerbi/map_release_qa.SemanticModel/definition/` klasöründe tablolar, ilişkiler ve ölçüler TMDL dosyalarında durur.
+- `powerbi/map_release_qa.Report/` klasöründe sayfalar ve görseller durur.
+
+Böylece Git'te hangi ölçünün ya da ilişkinin değiştiği satır satır görünür ve model dosyalar okunarak kontrol edilebilir. Power BI proje klasörüne kendi `.gitignore` dosyasını ekler, önbellek dosyası (`cache.abf`) ve yerel ayarlar repoya girmez.
+
+Kaydetme seçeneği görünmezse **File → Options → Preview features** altında **Power BI Project (.pbip) save option** ve **Store semantic model using TMDL format** açılır, Power BI yeniden başlatılır.
+
+## 9. Kurulum sırası ve kontroller
+
+Adımlar aşağıdaki sırayla yapılır. Bir adımın kontrolü geçmeden sonraki adıma geçilmez.
+
+### Adım 0: Veritabanı hazır mı
+
+Mac tarafında `sql/10_bi_gorunumler.sql` çalıştırılmış olmalıdır. Bu adım tamamlandı, kontrol sorgusu şu sayıları verdi: surum 4, gecis 3, ilce 25, kural 12, kayit_sayisi 296, hata 67.034, poi_degisim 58.775, anomali 209, toplu_giris 66.
+
+Mac'te Docker açık olmalıdır ve `mrq-postgis` konteyneri çalışmalıdır.
+
+### Adım 1: Ağ bağlantısı
+
+PowerShell'de çalıştırılır:
+
+```powershell
+Test-NetConnection 192.168.1.6 -Port 5432
+```
+
+**Kontrol:** `TcpTestSucceeded : True`. `False` çıkarsa Mac'te `ipconfig getifaddr en0` ile güncel IP alınır ve bu belgedeki adresler güncellenir.
+
+### Adım 2: Dosyayı oluşturma
+
+Power BI Desktop açılır, boş rapor `powerbi/map_release_qa.pbip` olarak kaydedilir (8. bölüm). **File → Options → Current file → Data load** altında **Auto date/time** kapatılır.
+
+**Kontrol:** `powerbi/` altında `map_release_qa.pbip`, `map_release_qa.SemanticModel` ve `map_release_qa.Report` oluşmuştur.
+
+### Adım 3: Tabloları alma
+
+**Get Data → PostgreSQL database**, sunucu `192.168.1.6:5432`, veritabanı `mapqa`, mod **Import**. Kimlik bilgisi **Database** sekmesinden `bi_okur` / `bi_okur` girilir. Navigator'da `bi` şemasındaki 9 görünüm seçilir ve **Load** denir.
+
+Power BI tabloları `bi surum`, `bi hata` gibi adlandırır. Ölçüler kısa adları kullandığı için tablolar `surum`, `gecis`, `ilce`, `kural`, `kayit_sayisi`, `hata`, `poi_degisim`, `anomali`, `toplu_giris` olarak yeniden adlandırılır.
+
+Veri türleri kontrol edilir:
+
+| Sütun | Tür | Veri kategorisi |
+|---|---|---|
+| `lat` (hata, poi_degisim, ilce) | Decimal number | Latitude |
+| `lon` (hata, poi_degisim, ilce) | Decimal number | Longitude |
+| `surum[tarih]`, `toplu_giris[gun]` | Date | |
+| `anomali[z]`, `anomali[toplu_pay]`, `anomali[beklenen]` | Decimal number | |
+| `osm_link` | Text | Web URL |
+| `ilce[ilce]` | Text | County |
+
+**Kontrol:** Kaydedildikten sonra `definition/tables/` klasöründe bu 9 adla birer `.tmdl` dosyası vardır. Model görünümünde satır sayıları Adım 0'daki sayılarla aynıdır.
+
+### Adım 4: İlişkiler
+
+Power BI'ın kendi oluşturduğu ilişkiler silinir, 3. bölümdeki 12 ilişki elle kurulur. Hepsi çoktan bire ve tek yönlüdür.
+
+**Kontrol:** `definition/relationships.tmdl` dosyasında tam 12 ilişki vardır ve hiçbirinde `crossFilteringBehavior: bothDirections` yazmaz.
+
+### Adım 5: Sıralama ve gizleme
+
+- `surum[etiket]` sütunu `surum[sira]` sütununa göre, `gecis[etiket]` sütunu `gecis[sira]` sütununa göre sıralanır.
+- Olgu tablolarındaki `surum`, `gecis`, `ilce`, `kural_kodu` sütunları gizlenir.
+
+**Kontrol:** `surum.tmdl` ve `gecis.tmdl` içinde `etiket` sütununda `sortByColumn` vardır.
+
+### Adım 6: Ölçüler
+
+**Home → Enter data** ile boş bir tablo oluşturulur ve adı `_Olcumler` olur. 4. bölümdeki ölçüler bu tabloya sırayla eklenir. Oranlar bir ondalıkla, yüzdeler yüzde biçiminde gösterilir.
+
+**Kontrol:** `_Olcumler.tmdl` dosyasında 21 ölçü vardır. Adları 4. bölümdekilerle birebir aynıdır.
+
+### Adım 7: Sayıları doğrulama
+
+**DAX query view** açılır ve şu sorgular çalıştırılır:
+
+```dax
+EVALUATE
+SUMMARIZECOLUMNS (
+    surum[etiket],
+    "POI", [POI Sayısı],
+    "Adres", [Adres Sayısı],
+    "Hata", [Hata Sayısı],
+    "Yuksek oran", ROUND ( [Yüksek Önemli Hata Oranı], 1 )
+)
+```
+
+```dax
+EVALUATE
+SUMMARIZECOLUMNS (
+    gecis[etiket],
+    "Anomali", [Anomali Sayısı],
+    "Incelenmeli", [İncelenmesi Gereken],
+    "En yuksek sapma", ROUND ( [En Yüksek Sapma], 1 )
+)
+```
+
+```dax
+EVALUATE
+CALCULATETABLE ( ROW ( "Karar", [Yayın Kararı] ), surum[surum] = "r3" )
+```
+
+**Kontrol:** Sonuçlar 7. bölümdeki tablolarla aynıdır. Fark çıkarsa önce ilişkiler, sonra ilgili ölçü incelenir.
+
+### Adım 8: Tema ve sayfalar
+
+`powerbi/tema.json` yüklenir. 5. bölümdeki dört sayfa sırayla kurulur. Her sayfa bitince dosya kaydedilir.
+
+**Kontrol:** Her sayfanın ekran görüntüsü 6. bölümdeki kurallara göre gözden geçirilir. Tek vurgu rengi kullanılmıştır, başlıklar bulguyu söyler, kenarlık ve gölge yoktur. R3 seçildiğinde değişim ve anomali sayfaları R2 → R3 geçişini gösterir.
+
+### Adım 9: Commit
+
+Her büyük adımdan sonra (tablolar, model ve ölçüler, her sayfa) ayrı commit atılır. Commit öncesinde `git status` ile `cache.abf` ve `localSettings.json` dosyalarının listede olmadığı kontrol edilir.
