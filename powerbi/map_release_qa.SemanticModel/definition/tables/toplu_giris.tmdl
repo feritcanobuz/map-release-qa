@@ -3,17 +3,23 @@ table toplu_giris
 
 	column gecis
 		dataType: string
+		isHidden
 		lineageTag: e25fe999-0a32-4115-86c8-6fd8ef292cfa
 		summarizeBy: none
 		sourceColumn: gecis
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
 	column ilce
 		dataType: string
+		isHidden
 		lineageTag: dc7573ff-89a7-45fd-9f0f-c4b1e559f30d
 		summarizeBy: none
 		sourceColumn: ilce
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 

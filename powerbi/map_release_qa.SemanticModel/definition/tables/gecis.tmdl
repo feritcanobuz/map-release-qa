@@ -48,6 +48,9 @@ table gecis
 		lineageTag: 23ac6528-e68f-4604-9da5-ff9ac530e5fc
 		summarizeBy: none
 		sourceColumn: etiket
+		sortByColumn: sira
+
+		changedProperty = SortByColumn
 
 		annotation SummarizationSetBy = Automatic
 

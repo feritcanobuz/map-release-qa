@@ -38,6 +38,9 @@ table kural
 		lineageTag: ea780173-40db-4d1e-ba97-a5ebba70b147
 		summarizeBy: none
 		sourceColumn: onem
+		sortByColumn: onem_sira
+
+		changedProperty = SortByColumn
 
 		annotation SummarizationSetBy = Automatic
 

@@ -11,7 +11,7 @@ table surum
 
 	column tarih
 		dataType: dateTime
-		formatString: Long Date
+		formatString: Short Date
 		lineageTag: 296d8efa-f893-4f5c-a63d-81bf175d43a0
 		summarizeBy: none
 		sourceColumn: tarih
@@ -34,6 +34,9 @@ table surum
 		lineageTag: 00a4bf50-4615-46b3-ab98-7f1889d1414d
 		summarizeBy: none
 		sourceColumn: etiket
+		sortByColumn: sira
+
+		changedProperty = SortByColumn
 
 		annotation SummarizationSetBy = Automatic
 

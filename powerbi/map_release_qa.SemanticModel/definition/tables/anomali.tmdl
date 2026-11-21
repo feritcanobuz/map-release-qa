@@ -3,9 +3,12 @@ table anomali
 
 	column gecis
 		dataType: string
+		isHidden
 		lineageTag: f55e41b0-8dfc-4e0c-849c-b7f5ec025f56
 		summarizeBy: none
 		sourceColumn: gecis
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
@@ -20,9 +23,12 @@ table anomali
 
 	column ilce
 		dataType: string
+		isHidden
 		lineageTag: 1745bbdd-d7e5-4913-a3fb-ae31d510b8e8
 		summarizeBy: none
 		sourceColumn: ilce
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 

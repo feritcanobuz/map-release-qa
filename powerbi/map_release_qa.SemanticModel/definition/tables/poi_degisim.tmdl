@@ -3,17 +3,23 @@ table poi_degisim
 
 	column gecis
 		dataType: string
+		isHidden
 		lineageTag: 7113f93c-6250-40bf-b9d4-f3b661a2cd82
 		summarizeBy: none
 		sourceColumn: gecis
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
 	column ilce
 		dataType: string
+		isHidden
 		lineageTag: 7e580520-fd35-4cf7-83b3-2e67d69f007e
 		summarizeBy: none
 		sourceColumn: ilce
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 

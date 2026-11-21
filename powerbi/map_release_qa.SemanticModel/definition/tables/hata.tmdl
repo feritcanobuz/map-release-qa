@@ -12,17 +12,23 @@ table hata
 
 	column surum
 		dataType: string
+		isHidden
 		lineageTag: 03c42e20-fd1b-4671-808c-7df2f02399b9
 		summarizeBy: none
 		sourceColumn: surum
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
 	column kural_kodu
 		dataType: string
+		isHidden
 		lineageTag: da5b4d6b-453f-4f08-9bba-95210583272b
 		summarizeBy: none
 		sourceColumn: kural_kodu
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
@@ -36,9 +42,12 @@ table hata
 
 	column ilce
 		dataType: string
+		isHidden
 		lineageTag: 8e4e9ebd-249a-4f74-a206-296dc426e6cb
 		summarizeBy: none
 		sourceColumn: ilce
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 

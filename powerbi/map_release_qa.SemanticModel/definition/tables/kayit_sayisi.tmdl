@@ -3,17 +3,23 @@ table kayit_sayisi
 
 	column surum
 		dataType: string
+		isHidden
 		lineageTag: 2cb4a736-e18f-4297-9657-4c86ea476e2d
 		summarizeBy: none
 		sourceColumn: surum
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
 	column ilce
 		dataType: string
+		isHidden
 		lineageTag: 4821ea17-dcb0-4f77-9f93-de9234f1b210
 		summarizeBy: none
 		sourceColumn: ilce
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
