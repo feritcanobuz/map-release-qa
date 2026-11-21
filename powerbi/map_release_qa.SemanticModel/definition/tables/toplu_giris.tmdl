@@ -1,0 +1,52 @@
+table toplu_giris
+	lineageTag: 75be9276-5e58-4f76-96f3-fe843a3a1fad
+
+	column gecis
+		dataType: string
+		lineageTag: e25fe999-0a32-4115-86c8-6fd8ef292cfa
+		summarizeBy: none
+		sourceColumn: gecis
+
+		annotation SummarizationSetBy = Automatic
+
+	column ilce
+		dataType: string
+		lineageTag: dc7573ff-89a7-45fd-9f0f-c4b1e559f30d
+		summarizeBy: none
+		sourceColumn: ilce
+
+		annotation SummarizationSetBy = Automatic
+
+	column gun
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 3c1e1687-4639-446b-a88e-265e51034c79
+		summarizeBy: none
+		sourceColumn: gun
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column eklenen
+		dataType: int64
+		formatString: 0
+		lineageTag: 455536b5-b9b1-46da-9ded-8deaefcc0d5d
+		summarizeBy: sum
+		sourceColumn: eklenen
+
+		annotation SummarizationSetBy = Automatic
+
+	partition toplu_giris = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("192.168.1.6:5432", "mapqa"),
+				    bi_toplu_giris = Source{[Schema="bi",Item="toplu_giris"]}[Data]
+				in
+				    bi_toplu_giris
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

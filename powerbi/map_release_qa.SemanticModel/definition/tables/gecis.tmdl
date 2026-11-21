@@ -1,0 +1,66 @@
+table gecis
+	lineageTag: f3d5a573-550e-43bc-b2cb-b767efd8a87e
+
+	column gecis
+		dataType: string
+		lineageTag: 9eca1f13-2857-44bb-ac39-564fb4aac1dd
+		summarizeBy: none
+		sourceColumn: gecis
+
+		annotation SummarizationSetBy = Automatic
+
+	column eski_surum
+		dataType: string
+		lineageTag: bc57b49e-d8a5-4aac-8634-70ef2ceed169
+		summarizeBy: none
+		sourceColumn: eski_surum
+
+		annotation SummarizationSetBy = Automatic
+
+	column yeni_surum
+		dataType: string
+		lineageTag: d40b577b-891f-4fb2-a189-e115707ba687
+		summarizeBy: none
+		sourceColumn: yeni_surum
+
+		annotation SummarizationSetBy = Automatic
+
+	column ay
+		dataType: int64
+		formatString: 0
+		lineageTag: f705ecdc-3f09-425e-81ae-69202395f21c
+		summarizeBy: sum
+		sourceColumn: ay
+
+		annotation SummarizationSetBy = Automatic
+
+	column sira
+		dataType: int64
+		formatString: 0
+		lineageTag: 618582ec-fed1-4d30-a1d1-32ad8d286ef0
+		summarizeBy: none
+		sourceColumn: sira
+
+		annotation SummarizationSetBy = Automatic
+
+	column etiket
+		dataType: string
+		lineageTag: 23ac6528-e68f-4604-9da5-ff9ac530e5fc
+		summarizeBy: none
+		sourceColumn: etiket
+
+		annotation SummarizationSetBy = Automatic
+
+	partition gecis = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("192.168.1.6:5432", "mapqa"),
+				    bi_gecis = Source{[Schema="bi",Item="gecis"]}[Data]
+				in
+				    bi_gecis
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

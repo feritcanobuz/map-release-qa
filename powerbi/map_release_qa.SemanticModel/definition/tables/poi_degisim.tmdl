@@ -1,0 +1,137 @@
+table poi_degisim
+	lineageTag: 8d35def7-5077-443f-980d-ae1facdc5660
+
+	column gecis
+		dataType: string
+		lineageTag: 7113f93c-6250-40bf-b9d4-f3b661a2cd82
+		summarizeBy: none
+		sourceColumn: gecis
+
+		annotation SummarizationSetBy = Automatic
+
+	column ilce
+		dataType: string
+		lineageTag: 7e580520-fd35-4cf7-83b3-2e67d69f007e
+		summarizeBy: none
+		sourceColumn: ilce
+
+		annotation SummarizationSetBy = Automatic
+
+	column osm_type
+		dataType: string
+		lineageTag: 84a06523-d99f-4561-a94f-df92d541c6ed
+		summarizeBy: none
+		sourceColumn: osm_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column osm_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 6df84dcd-7921-4060-a3d1-e0cc5436ae58
+		summarizeBy: sum
+		sourceColumn: osm_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column degisim
+		dataType: string
+		lineageTag: 330647ed-f51f-4b39-8efe-14bbaef543e6
+		summarizeBy: none
+		sourceColumn: degisim
+
+		annotation SummarizationSetBy = Automatic
+
+	column ana_kategori
+		dataType: string
+		lineageTag: 88572873-746c-4ccf-8fcd-3e21c52a643d
+		summarizeBy: none
+		sourceColumn: ana_kategori
+
+		annotation SummarizationSetBy = Automatic
+
+	column kategori
+		dataType: string
+		lineageTag: cab87085-8d6a-4048-b69c-17d344ef345c
+		summarizeBy: none
+		sourceColumn: kategori
+
+		annotation SummarizationSetBy = Automatic
+
+	column ad_degisti
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 979fcd57-fb96-4850-8dad-5c7d3a9d562d
+		summarizeBy: none
+		sourceColumn: ad_degisti
+
+		annotation SummarizationSetBy = Automatic
+
+	column kategori_degisti
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 7d2635d4-f50b-4f14-85f9-6e5dedd2e53e
+		summarizeBy: none
+		sourceColumn: kategori_degisti
+
+		annotation SummarizationSetBy = Automatic
+
+	column konum_kaydi_m
+		dataType: double
+		lineageTag: db297377-7262-4a03-94aa-ddae105b1d2a
+		summarizeBy: sum
+		sourceColumn: konum_kaydi_m
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column eski_ad
+		dataType: string
+		lineageTag: 7d43776c-30f9-4863-82e2-8553404c3ff8
+		summarizeBy: none
+		sourceColumn: eski_ad
+
+		annotation SummarizationSetBy = Automatic
+
+	column yeni_ad
+		dataType: string
+		lineageTag: a668ecc8-32a9-4114-a60d-17f006ef22c7
+		summarizeBy: none
+		sourceColumn: yeni_ad
+
+		annotation SummarizationSetBy = Automatic
+
+	column lon
+		dataType: double
+		lineageTag: b4b0ad7b-ae51-46d5-9771-cf317b613e08
+		summarizeBy: sum
+		sourceColumn: lon
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column lat
+		dataType: double
+		lineageTag: afda88d0-71a0-4520-92fe-309b09fe5b87
+		summarizeBy: sum
+		sourceColumn: lat
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition poi_degisim = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("192.168.1.6:5432", "mapqa"),
+				    bi_poi_degisim = Source{[Schema="bi",Item="poi_degisim"]}[Data]
+				in
+				    bi_poi_degisim
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,73 @@
+table kural
+	lineageTag: c163100f-8887-49e3-86c2-fcf7c754a7b9
+
+	column kural_kodu
+		dataType: string
+		lineageTag: 7967b6af-da05-405e-84c0-068e83878958
+		summarizeBy: none
+		sourceColumn: kural_kodu
+
+		annotation SummarizationSetBy = Automatic
+
+	column grup
+		dataType: string
+		lineageTag: aade8bd9-e712-4798-aae8-c516c5a80cbc
+		summarizeBy: none
+		sourceColumn: grup
+
+		annotation SummarizationSetBy = Automatic
+
+	column grup_ad
+		dataType: string
+		lineageTag: 73734986-3dc3-491b-8ab9-9e338bd69987
+		summarizeBy: none
+		sourceColumn: grup_ad
+
+		annotation SummarizationSetBy = Automatic
+
+	column aciklama
+		dataType: string
+		lineageTag: de119fd3-8446-444f-ae0d-f534f955b311
+		summarizeBy: none
+		sourceColumn: aciklama
+
+		annotation SummarizationSetBy = Automatic
+
+	column onem
+		dataType: string
+		lineageTag: ea780173-40db-4d1e-ba97-a5ebba70b147
+		summarizeBy: none
+		sourceColumn: onem
+
+		annotation SummarizationSetBy = Automatic
+
+	column onem_sira
+		dataType: int64
+		formatString: 0
+		lineageTag: ab1124d1-f382-4f40-9fde-6dd5fc9b12b2
+		summarizeBy: none
+		sourceColumn: onem_sira
+
+		annotation SummarizationSetBy = Automatic
+
+	column tablo
+		dataType: string
+		lineageTag: 5a70ceda-3690-45fc-8326-74b9764d204a
+		summarizeBy: none
+		sourceColumn: tablo
+
+		annotation SummarizationSetBy = Automatic
+
+	partition kural = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("192.168.1.6:5432", "mapqa"),
+				    bi_kural = Source{[Schema="bi",Item="kural"]}[Data]
+				in
+				    bi_kural
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

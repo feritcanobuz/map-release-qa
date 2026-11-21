@@ -1,0 +1,153 @@
+table anomali
+	lineageTag: 8159fcaa-a1fd-48c6-942b-741fec9fecd4
+
+	column gecis
+		dataType: string
+		lineageTag: f55e41b0-8dfc-4e0c-849c-b7f5ec025f56
+		summarizeBy: none
+		sourceColumn: gecis
+
+		annotation SummarizationSetBy = Automatic
+
+	column ay
+		dataType: int64
+		formatString: 0
+		lineageTag: 076c6b85-a6e4-4cf7-9437-4be03f469fdf
+		summarizeBy: sum
+		sourceColumn: ay
+
+		annotation SummarizationSetBy = Automatic
+
+	column ilce
+		dataType: string
+		lineageTag: 1745bbdd-d7e5-4913-a3fb-ae31d510b8e8
+		summarizeBy: none
+		sourceColumn: ilce
+
+		annotation SummarizationSetBy = Automatic
+
+	column ana_kategori
+		dataType: string
+		lineageTag: 1a21f90d-b8c7-4fe8-9000-de3ca619350f
+		summarizeBy: none
+		sourceColumn: ana_kategori
+
+		annotation SummarizationSetBy = Automatic
+
+	column eski
+		dataType: double
+		lineageTag: 216cbb1f-1e49-42c6-8e32-29a21003419d
+		summarizeBy: sum
+		sourceColumn: eski
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column yeni
+		dataType: double
+		lineageTag: 404b8d75-1771-470c-a394-77a313cd1692
+		summarizeBy: sum
+		sourceColumn: yeni
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column beklenen_oran
+		dataType: double
+		lineageTag: facb4bc8-2f29-4383-ad5b-07d3077e0754
+		summarizeBy: sum
+		sourceColumn: beklenen_oran
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column beklenen
+		dataType: double
+		lineageTag: bfb8bb89-3dd2-4b29-af59-cbf2611793a2
+		summarizeBy: sum
+		sourceColumn: beklenen
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column z
+		dataType: double
+		lineageTag: 6a79fff9-ec9f-4422-8a24-08a850d9b741
+		summarizeBy: sum
+		sourceColumn: z
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column yon
+		dataType: string
+		lineageTag: 3c845234-f1ff-48f5-9b65-df794dc79a58
+		summarizeBy: none
+		sourceColumn: yon
+
+		annotation SummarizationSetBy = Automatic
+
+	column aylik_net_degisim
+		dataType: double
+		lineageTag: 9fa9cd0a-fae9-4246-ae6d-63148b072ca3
+		summarizeBy: sum
+		sourceColumn: aylik_net_degisim
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column eklenen
+		dataType: double
+		lineageTag: 8ee155c5-0777-4416-9293-f94f7d8f3b95
+		summarizeBy: sum
+		sourceColumn: eklenen
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column toplu_gunlerde
+		dataType: string
+		lineageTag: 1d97e992-b22b-4bac-9d92-11beaa1c5f47
+		summarizeBy: none
+		sourceColumn: toplu_gunlerde
+
+		annotation SummarizationSetBy = Automatic
+
+	column toplu_pay
+		dataType: double
+		lineageTag: 0c8fe069-6db3-482b-a917-18db996c6634
+		summarizeBy: sum
+		sourceColumn: toplu_pay
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column kategori_ad
+		dataType: string
+		lineageTag: 4a816d4e-4643-4c28-a905-f3a03a26a948
+		summarizeBy: none
+		sourceColumn: kategori_ad
+
+		annotation SummarizationSetBy = Automatic
+
+	partition anomali = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("192.168.1.6:5432", "mapqa"),
+				    bi_anomali = Source{[Schema="bi",Item="anomali"]}[Data]
+				in
+				    bi_anomali
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

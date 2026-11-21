@@ -1,0 +1,139 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 378,
+        "y": 100
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 223.787315294265,
+            "y": 799.65645224271577
+          },
+          "nodeIndex": "anomali",
+          "nodeLineageTag": "8159fcaa-a1fd-48c6-942b-741fec9fecd4",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 336.57490815757251,
+            "y": 522.36774568743385
+          },
+          "nodeIndex": "gecis",
+          "nodeLineageTag": "f3d5a573-550e-43bc-b2cb-b767efd8a87e",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1301.7343260760808,
+            "y": 249.76547292266287
+          },
+          "nodeIndex": "hata",
+          "nodeLineageTag": "49a15be0-e420-4e26-b2bd-e843a73de29a",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 749.860357896383,
+            "y": 152.21375718791569
+          },
+          "nodeIndex": "ilce",
+          "nodeLineageTag": "1799c800-7a45-4dcc-ae39-899ca25030a1",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 202.98067210148974,
+            "y": 264.28781567022259
+          },
+          "nodeIndex": "kayit_sayisi",
+          "nodeLineageTag": "f3628cc3-c5fb-489e-a6a2-d2e5b821cb7c",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1034.3466158885246,
+            "y": -50
+          },
+          "nodeIndex": "kural",
+          "nodeLineageTag": "c163100f-8887-49e3-86c2-fcf7c754a7b9",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1148.3119495226729,
+            "y": 603.65039941698456
+          },
+          "nodeIndex": "poi_degisim",
+          "nodeLineageTag": "8d35def7-5077-443f-980d-ae1facdc5660",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 622.09362747192336,
+            "y": 379.8286874103535
+          },
+          "nodeIndex": "surum",
+          "nodeLineageTag": "f599fa02-33f1-4910-94d1-e1a26702d906",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 573.01342145568015
+          },
+          "nodeIndex": "toplu_giris",
+          "nodeLineageTag": "75be9276-5e58-4f76-96f3-fe843a3a1fad",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

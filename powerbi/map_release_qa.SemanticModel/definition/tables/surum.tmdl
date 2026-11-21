@@ -1,0 +1,52 @@
+table surum
+	lineageTag: f599fa02-33f1-4910-94d1-e1a26702d906
+
+	column surum
+		dataType: string
+		lineageTag: aed3ee12-d2be-4014-8072-451b50d5aac2
+		summarizeBy: none
+		sourceColumn: surum
+
+		annotation SummarizationSetBy = Automatic
+
+	column tarih
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 296d8efa-f893-4f5c-a63d-81bf175d43a0
+		summarizeBy: none
+		sourceColumn: tarih
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column sira
+		dataType: int64
+		formatString: 0
+		lineageTag: d3d0d230-0384-4f63-b844-2fcf9aedc178
+		summarizeBy: none
+		sourceColumn: sira
+
+		annotation SummarizationSetBy = Automatic
+
+	column etiket
+		dataType: string
+		lineageTag: 00a4bf50-4615-46b3-ab98-7f1889d1414d
+		summarizeBy: none
+		sourceColumn: etiket
+
+		annotation SummarizationSetBy = Automatic
+
+	partition surum = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("192.168.1.6:5432", "mapqa"),
+				    bi_surum = Source{[Schema="bi",Item="surum"]}[Data]
+				in
+				    bi_surum
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

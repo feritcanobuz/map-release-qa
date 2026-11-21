@@ -1,0 +1,49 @@
+table kayit_sayisi
+	lineageTag: f3628cc3-c5fb-489e-a6a2-d2e5b821cb7c
+
+	column surum
+		dataType: string
+		lineageTag: 2cb4a736-e18f-4297-9657-4c86ea476e2d
+		summarizeBy: none
+		sourceColumn: surum
+
+		annotation SummarizationSetBy = Automatic
+
+	column ilce
+		dataType: string
+		lineageTag: 4821ea17-dcb0-4f77-9f93-de9234f1b210
+		summarizeBy: none
+		sourceColumn: ilce
+
+		annotation SummarizationSetBy = Automatic
+
+	column tablo
+		dataType: string
+		lineageTag: 29894c78-b4f4-482c-b580-8eb7de78c359
+		summarizeBy: none
+		sourceColumn: tablo
+
+		annotation SummarizationSetBy = Automatic
+
+	column n
+		dataType: int64
+		formatString: 0
+		lineageTag: 5b77a969-2889-4d47-a985-44a708ec88d2
+		summarizeBy: sum
+		sourceColumn: n
+
+		annotation SummarizationSetBy = Automatic
+
+	partition kayit_sayisi = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("192.168.1.6:5432", "mapqa"),
+				    bi_kayit_sayisi = Source{[Schema="bi",Item="kayit_sayisi"]}[Data]
+				in
+				    bi_kayit_sayisi
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

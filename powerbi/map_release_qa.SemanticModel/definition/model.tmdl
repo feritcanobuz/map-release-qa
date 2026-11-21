@@ -1,0 +1,27 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: tr-TR
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_ProTooling = ["DevMode"]
+
+annotation PBI_QueryOrder = ["toplu_giris","surum","poi_degisim","kural","kayit_sayisi","hata","ilce","gecis","anomali"]
+
+ref table toplu_giris
+ref table surum
+ref table poi_degisim
+ref table kural
+ref table kayit_sayisi
+ref table hata
+ref table ilce
+ref table gecis
+ref table anomali
+
+ref cultureInfo en-US
+

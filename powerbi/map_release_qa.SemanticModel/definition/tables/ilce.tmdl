@@ -1,0 +1,54 @@
+table ilce
+	lineageTag: 1799c800-7a45-4dcc-ae39-899ca25030a1
+
+	column ilce
+		dataType: string
+		lineageTag: fb679588-d113-436c-b19b-9f059cf5e528
+		summarizeBy: none
+		sourceColumn: ilce
+
+		annotation SummarizationSetBy = Automatic
+
+	column alan_km2
+		dataType: double
+		lineageTag: a1631750-ee7b-4272-8dd1-3b05cd05387d
+		summarizeBy: sum
+		sourceColumn: alan_km2
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column lon
+		dataType: double
+		lineageTag: 225c64ba-6351-43da-a575-dcc64e71b55f
+		summarizeBy: sum
+		sourceColumn: lon
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column lat
+		dataType: double
+		lineageTag: fe926561-13bf-49f0-8704-4963a394154a
+		summarizeBy: sum
+		sourceColumn: lat
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition ilce = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("192.168.1.6:5432", "mapqa"),
+				    bi_ilce = Source{[Schema="bi",Item="ilce"]}[Data]
+				in
+				    bi_ilce
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

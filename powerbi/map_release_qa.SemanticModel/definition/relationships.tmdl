@@ -1,0 +1,50 @@
+relationship AutoDetected_439bfe4f-135e-42fc-88dc-8cbfb4d7f14b
+	fromColumn: toplu_giris.gecis
+	toColumn: gecis.gecis
+
+relationship AutoDetected_5f8252f0-80b1-42fd-bf79-ba958cf6cb07
+	fromColumn: poi_degisim.gecis
+	toColumn: gecis.gecis
+
+relationship AutoDetected_a5b9b685-52f9-4658-ac40-3ce485313892
+	fromColumn: anomali.gecis
+	toColumn: gecis.gecis
+
+relationship AutoDetected_052724ed-16b3-4f51-9a8c-affa6f9c13ab
+	fromColumn: toplu_giris.ilce
+	toColumn: ilce.ilce
+
+relationship AutoDetected_4ed12c22-f9f7-4bcf-8d33-461df3cc91bb
+	fromColumn: poi_degisim.ilce
+	toColumn: ilce.ilce
+
+relationship AutoDetected_3c0bb766-2480-4cb2-8b26-ae15cae6b7d8
+	fromColumn: kayit_sayisi.ilce
+	toColumn: ilce.ilce
+
+relationship AutoDetected_04df9072-81ef-404a-a859-d20d2ef4cd09
+	fromColumn: hata.ilce
+	toColumn: ilce.ilce
+
+relationship AutoDetected_96b00205-4cb5-4b64-811b-6a5c6bd5bba2
+	fromColumn: anomali.ilce
+	toColumn: ilce.ilce
+
+relationship AutoDetected_03b195c0-c9c5-4828-ae09-a9f4950d9df4
+	fromColumn: kayit_sayisi.surum
+	toColumn: surum.surum
+
+relationship AutoDetected_f6986088-1956-41da-a34c-1a469e75e67f
+	fromColumn: hata.surum
+	toColumn: surum.surum
+
+relationship AutoDetected_07cb7171-b981-4aee-801d-b5d023a6d3f6
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: gecis.sira
+	toColumn: surum.sira
+
+relationship AutoDetected_58b87720-3c14-4498-a2a8-dd8950d34652
+	fromColumn: hata.kural_kodu
+	toColumn: kural.kural_kodu
+

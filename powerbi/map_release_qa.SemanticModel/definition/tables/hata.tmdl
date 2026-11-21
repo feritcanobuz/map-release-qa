@@ -1,0 +1,110 @@
+table hata
+	lineageTag: 49a15be0-e420-4e26-b2bd-e843a73de29a
+
+	column id
+		dataType: int64
+		formatString: 0
+		lineageTag: 93299b01-3ed7-4468-b075-65f98efc361e
+		summarizeBy: sum
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column surum
+		dataType: string
+		lineageTag: 03c42e20-fd1b-4671-808c-7df2f02399b9
+		summarizeBy: none
+		sourceColumn: surum
+
+		annotation SummarizationSetBy = Automatic
+
+	column kural_kodu
+		dataType: string
+		lineageTag: da5b4d6b-453f-4f08-9bba-95210583272b
+		summarizeBy: none
+		sourceColumn: kural_kodu
+
+		annotation SummarizationSetBy = Automatic
+
+	column tablo
+		dataType: string
+		lineageTag: 0cb1dbae-5dd0-469a-8f0f-9049a12274fe
+		summarizeBy: none
+		sourceColumn: tablo
+
+		annotation SummarizationSetBy = Automatic
+
+	column ilce
+		dataType: string
+		lineageTag: 8e4e9ebd-249a-4f74-a206-296dc426e6cb
+		summarizeBy: none
+		sourceColumn: ilce
+
+		annotation SummarizationSetBy = Automatic
+
+	column osm_type
+		dataType: string
+		lineageTag: 965700c1-6ccb-41cf-8977-cba1594bf3ee
+		summarizeBy: none
+		sourceColumn: osm_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column osm_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 0cc9a13a-c1a4-406f-b757-cdacf549a80a
+		summarizeBy: sum
+		sourceColumn: osm_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column detay
+		dataType: string
+		lineageTag: a7433d81-826c-47df-9e82-9588f5e23b70
+		summarizeBy: none
+		sourceColumn: detay
+
+		annotation SummarizationSetBy = Automatic
+
+	column lon
+		dataType: double
+		lineageTag: 7ab9e689-9a0c-437c-af16-5c4348a382cb
+		summarizeBy: sum
+		sourceColumn: lon
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column lat
+		dataType: double
+		lineageTag: 51454e62-774b-46ab-814d-2cccf92b6fc7
+		summarizeBy: sum
+		sourceColumn: lat
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column osm_link
+		dataType: string
+		lineageTag: bfbb2420-bbdf-4f15-9934-db431ea4a657
+		summarizeBy: none
+		sourceColumn: osm_link
+
+		annotation SummarizationSetBy = Automatic
+
+	partition hata = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("192.168.1.6:5432", "mapqa"),
+				    bi_hata = Source{[Schema="bi",Item="hata"]}[Data]
+				in
+				    bi_hata
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
