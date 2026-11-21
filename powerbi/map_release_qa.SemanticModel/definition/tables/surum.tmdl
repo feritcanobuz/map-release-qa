@@ -24,7 +24,7 @@ table surum
 		dataType: int64
 		formatString: 0
 		lineageTag: d3d0d230-0384-4f63-b844-2fcf9aedc178
-		summarizeBy: none
+		summarizeBy: sum
 		sourceColumn: sira
 
 		annotation SummarizationSetBy = Automatic

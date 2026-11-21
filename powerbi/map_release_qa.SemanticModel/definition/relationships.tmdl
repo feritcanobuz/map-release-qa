@@ -38,13 +38,11 @@ relationship AutoDetected_f6986088-1956-41da-a34c-1a469e75e67f
 	fromColumn: hata.surum
 	toColumn: surum.surum
 
-relationship AutoDetected_07cb7171-b981-4aee-801d-b5d023a6d3f6
-	crossFilteringBehavior: bothDirections
-	fromCardinality: one
-	fromColumn: gecis.sira
-	toColumn: surum.sira
-
 relationship AutoDetected_58b87720-3c14-4498-a2a8-dd8950d34652
 	fromColumn: hata.kural_kodu
 	toColumn: kural.kural_kodu
+
+relationship 34dae858-d0ba-6151-d03e-b64b4d8aa4ae
+	fromColumn: gecis.yeni_surum
+	toColumn: surum.surum
 
