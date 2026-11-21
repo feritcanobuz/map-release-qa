@@ -4,6 +4,7 @@ table ilce
 	column ilce
 		dataType: string
 		lineageTag: fb679588-d113-436c-b19b-9f059cf5e528
+		dataCategory: County
 		summarizeBy: none
 		sourceColumn: ilce
 
@@ -22,20 +23,22 @@ table ilce
 	column lon
 		dataType: double
 		lineageTag: 225c64ba-6351-43da-a575-dcc64e71b55f
-		summarizeBy: sum
+		dataCategory: Longitude
+		summarizeBy: none
 		sourceColumn: lon
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	column lat
 		dataType: double
 		lineageTag: fe926561-13bf-49f0-8704-4963a394154a
-		summarizeBy: sum
+		dataCategory: Latitude
+		summarizeBy: none
 		sourceColumn: lat
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 

@@ -29,10 +29,10 @@ table poi_degisim
 		dataType: int64
 		formatString: 0
 		lineageTag: 6df84dcd-7921-4060-a3d1-e0cc5436ae58
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: osm_id
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
 	column degisim
 		dataType: string
@@ -105,20 +105,22 @@ table poi_degisim
 	column lon
 		dataType: double
 		lineageTag: b4b0ad7b-ae51-46d5-9771-cf317b613e08
-		summarizeBy: sum
+		dataCategory: Longitude
+		summarizeBy: none
 		sourceColumn: lon
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	column lat
 		dataType: double
 		lineageTag: afda88d0-71a0-4520-92fe-309b09fe5b87
-		summarizeBy: sum
+		dataCategory: Latitude
+		summarizeBy: none
 		sourceColumn: lat
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 

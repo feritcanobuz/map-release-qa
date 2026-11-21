@@ -5,10 +5,10 @@ table hata
 		dataType: int64
 		formatString: 0
 		lineageTag: 93299b01-3ed7-4468-b075-65f98efc361e
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: id
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
 	column surum
 		dataType: string
@@ -54,10 +54,10 @@ table hata
 		dataType: int64
 		formatString: 0
 		lineageTag: 0cc9a13a-c1a4-406f-b757-cdacf549a80a
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: osm_id
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
 	column detay
 		dataType: string
@@ -70,26 +70,29 @@ table hata
 	column lon
 		dataType: double
 		lineageTag: 7ab9e689-9a0c-437c-af16-5c4348a382cb
-		summarizeBy: sum
+		dataCategory: Longitude
+		summarizeBy: none
 		sourceColumn: lon
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	column lat
 		dataType: double
 		lineageTag: 51454e62-774b-46ab-814d-2cccf92b6fc7
-		summarizeBy: sum
+		dataCategory: Latitude
+		summarizeBy: none
 		sourceColumn: lat
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	column osm_link
 		dataType: string
 		lineageTag: bfbb2420-bbdf-4f15-9934-db431ea4a657
+		dataCategory: WebUrl
 		summarizeBy: none
 		sourceColumn: osm_link
 

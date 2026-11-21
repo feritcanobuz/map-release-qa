@@ -19,7 +19,7 @@ table toplu_giris
 
 	column gun
 		dataType: dateTime
-		formatString: Long Date
+		formatString: Short Date
 		lineageTag: 3c1e1687-4639-446b-a88e-265e51034c79
 		summarizeBy: none
 		sourceColumn: gun
