@@ -60,6 +60,21 @@
           "name": "ozet9712909495231045.png",
           "path": "ozet9712909495231045.png",
           "type": "Image"
+        },
+        {
+          "name": "kalite_arka_plan.png",
+          "path": "kalite_arka_plan.png",
+          "type": "Image"
+        },
+        {
+          "name": "degisim_arka_plan.png",
+          "path": "degisim_arka_plan.png",
+          "type": "Image"
+        },
+        {
+          "name": "anomali_arka_plan.png",
+          "path": "anomali_arka_plan.png",
+          "type": "Image"
         }
       ]
     }
