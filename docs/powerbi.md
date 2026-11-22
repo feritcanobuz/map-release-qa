@@ -218,7 +218,9 @@ Sayfaların hepsinde üstte tek seçimli bir sürüm dilimleyicisi (`surum[etike
 
 - Tema dosyası `powerbi/tema.json` olarak repoda bulunur. **View → Themes → Browse for themes** yoluyla yüklenir.
 - Tek bir vurgu rengi (`#1D4E89`) kullanılır, diğer her şey gri tonlarındadır.
-- Gölge, gradyan ve ikon kullanılmaz. Kenarlıklar ince ve gridir.
+- Her sayfanın arka planı `powerbi/arka_plan/` klasöründeki 1280x720 görseldir (`python src/arka_plan.py` ile üretilir). Görselde koyu yan menü, üst başlık alanı ve her görsel için başlıklı beyaz kartlar bulunur.
+- Görsellerin kendi arka planı temada kapalıdır, görseller kartların içine oturur. Yerleşim değerleri `powerbi/arka_plan/yerlesim.md` dosyasındadır.
+- Kartlarda çok hafif gölge ve ince gri kenarlık vardır. Gradyan ve ikon kullanılmaz.
 - Kartlarda önemli sayı büyük, ikincil bilgi küçük ve gri yazılır.
 
 ## 7. Kontrol değerleri

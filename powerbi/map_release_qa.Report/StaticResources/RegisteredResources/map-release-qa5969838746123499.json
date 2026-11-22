@@ -532,12 +532,7 @@
         ],
         "background": [
           {
-            "show": true,
-            "color": {
-              "solid": {
-                "color": "#FFFFFF"
-              }
-            }
+            "show": false
           }
         ],
         "visualHeader": [
@@ -553,7 +548,7 @@
           {
             "color": {
               "solid": {
-                "color": "#FFFFFF"
+                "color": "#F5F7FA"
               }
             },
             "transparency": 0

@@ -25,13 +25,13 @@
       "*": {
         "border": [{ "show": false }],
         "dropShadow": [{ "show": false }],
-        "background": [{ "show": true, "color": { "solid": { "color": "#FFFFFF" } } }],
+        "background": [{ "show": false }],
         "visualHeader": [{ "show": false }]
       }
     },
     "page": {
       "*": {
-        "background": [{ "color": { "solid": { "color": "#FFFFFF" } }, "transparency": 0 }]
+        "background": [{ "color": { "solid": { "color": "#F5F7FA" } }, "transparency": 0 }]
       }
     }
   }
