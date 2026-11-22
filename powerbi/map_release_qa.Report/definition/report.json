@@ -65,6 +65,11 @@
       "type": "RegisteredResources",
       "items": [
         {
+          "name": "ankara_ilceler.topojson",
+          "path": "ankara_ilceler.topojson",
+          "type": "ShapeMap"
+        },
+        {
           "name": "anomali_arka_plan.png",
           "path": "anomali_arka_plan.png",
           "type": "Image"

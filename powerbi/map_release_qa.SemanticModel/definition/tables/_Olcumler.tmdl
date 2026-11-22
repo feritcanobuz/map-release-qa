@@ -263,59 +263,73 @@ table _Olcumler
 
 	measure 'Alt Eşik' = -2.44
 		formatString: 0.00
+		lineageTag: b86f67f6-e4e0-420e-a5e1-8ab31ac03829
 
 	measure 'Eşik Dışı' =
 			VAR z = MAX ( anomali[z] )
 			RETURN IF ( z > [Z Esigi Değer] || z < [Alt Eşik], 1, 0 )
 		formatString: 0
+		lineageTag: accc1062-8202-4112-b050-8d9f0b5e3eab
 
-	measure 'Anomali (Eşiğe Göre)' =
-			COUNTROWS ( FILTER ( anomali, anomali[z] > [Z Esigi Değer] || anomali[z] < [Alt Eşik] ) )
+	measure 'Anomali (Eşiğe Göre)' = COUNTROWS ( FILTER ( anomali, anomali[z] > [Z Esigi Değer] || anomali[z] < [Alt Eşik] ) )
 		formatString: #,0
+		lineageTag: cdf92d3d-bc60-4051-8b20-ee5896aeaa1c
 
 	measure 'Nokta Rengi' = IF ( [Eşik Dışı] = 1, "#C0392B", "#9AA5B1" )
+		lineageTag: 1f45652b-c96d-4702-b494-8ec22271c49b
 
 	measure 'İlçe Hata Oranı' =
 			VAR n = [POI Sayısı]
-			RETURN IF ( n >= 50, DIVIDE ( CALCULATE ( [Hata Sayısı], kural[tablo] = "poi" ), n ) * 1000 )
+			RETURN IF ( n >= 50, DIVIDE ( CALCULATE ( [Hata Sayısı], kural[tablo] = "poi" ) + 0, n ) * 1000 )
 		formatString: #,0.0
+		lineageTag: 122fd278-1489-48a9-a10f-4a1f8ab578fd
 
-	measure 'Kural Rengi' =
-			IF ( ROUND ( [Hata Oranı (1.000 Kayıtta)], 1 ) > ROUND ( [Hata Oranı (Önceki Sürüm)], 1 ), "#C0392B", "#9AA5B1" )
+	measure 'Kural Rengi' = IF ( ROUND ( [Hata Oranı (1.000 Kayıtta)], 1 ) > ROUND ( [Hata Oranı (Önceki Sürüm)], 1 ), "#C0392B", "#9AA5B1" )
+		lineageTag: 65899283-e7fd-4613-a63b-587d41511f15
 
-	measure 'Kontrol POI Değer' = FORMAT ( [POI Değişimi %], "+0.0%;-0.0%" )
+	measure 'Kontrol POI Değer' = FORMAT ( [POI Değişimi %], "+0.0%;-0.0%", "tr-TR" )
+		lineageTag: 5cb1ab13-1d99-4ecd-aad6-4ac81d26f3dc
 
 	measure 'Kontrol POI Durum' =
 			IF ( ISBLANK ( [POI Sayısı (Önceki Sürüm)] ), "Karşılaştırma yok",
 			     IF ( [POI Değişimi %] < -0.02, "Eşik aşıldı", "Geçti" ) )
+		lineageTag: f85d0228-85c7-4e35-9ac2-7d9c43a27907
 
-	measure 'Kontrol Hata Değer' = FORMAT ( [Hata Oranı Değişimi %], "+0.0%;-0.0%" )
+	measure 'Kontrol Hata Değer' = FORMAT ( [Hata Oranı Değişimi %], "+0.0%;-0.0%", "tr-TR" )
+		lineageTag: 9c8bb066-f6c9-412e-bb1e-837c4b8b9ea1
 
 	measure 'Kontrol Hata Durum' =
 			IF ( ISBLANK ( [POI Sayısı (Önceki Sürüm)] ), "Karşılaştırma yok",
 			     IF ( [Hata Oranı Değişimi %] > 0.05, "Eşik aşıldı", "Geçti" ) )
+		lineageTag: e61d4565-848f-41b2-910b-153e7e739c03
 
 	measure 'Kontrol Toplu Değer' = FORMAT ( [İncelenmesi Gereken] + 0, "0" )
+		lineageTag: f34fe845-a691-4a0a-98b9-4e550d9cc725
 
 	measure 'Kontrol Toplu Durum' =
 			IF ( ISBLANK ( [POI Sayısı (Önceki Sürüm)] ), "Karşılaştırma yok",
 			     IF ( [İncelenmesi Gereken] > 0, "İncelenmeli", "Geçti" ) )
+		lineageTag: f51cedca-b16b-4366-aa9e-cb9371b4af11
 
 	measure 'Durum Rengi POI' = IF ( [Kontrol POI Durum] = "Eşik aşıldı", "#C0392B", "#1D4E89" )
+		lineageTag: c1d78463-05ae-47b6-a872-0facc0d6eaf4
 
 	measure 'Durum Rengi Hata' = IF ( [Kontrol Hata Durum] = "Eşik aşıldı", "#C0392B", "#1D4E89" )
+		lineageTag: 1d01f4ee-8229-4cc4-9a24-d307c9a0091e
 
 	measure 'Durum Rengi Toplu' = IF ( [Kontrol Toplu Durum] = "İncelenmeli", "#C0392B", "#1D4E89" )
+		lineageTag: d6ac0bda-1244-41e0-842b-bb260ca2ffa8
 
 	measure 'Başlık Kalite' =
 			VAR t = TOPN ( 1, FILTER ( ALL ( ilce[ilce] ), NOT ISBLANK ( [İlçe Hata Oranı] ) ), [İlçe Hata Oranı], DESC )
 			RETURN "POI hata oranı en yüksek " & MAXX ( t, ilce[ilce] ) & " ilçesinde"
+		lineageTag: 0bf24510-4390-4dfb-826f-0b1096f73a78
 
-	measure 'Başlık Değişim' =
-			SELECTEDVALUE ( gecis[etiket] ) & " geçişinde ayda " & FORMAT ( [Aylık Eklenen POI], "#,0" ) & " POI eklendi"
+	measure 'Başlık Değişim' = SELECTEDVALUE ( gecis[etiket] ) & " geçişinde ayda " & FORMAT ( [Aylık Eklenen POI], "#,0" ) & " POI eklendi"
+		lineageTag: 90da634c-a2da-4cb4-a92c-cab5132e69c8
 
-	measure 'Başlık Anomali' =
-			FORMAT ( [Anomali (Eşiğe Göre)], "0" ) & " ilçe ve kategori ikilisi beklenenden farklı değişti"
+	measure 'Başlık Anomali' = FORMAT ( [Anomali (Eşiğe Göre)], "0" ) & " ilçe ve kategori ikilisi beklenenden farklı değişti"
+		lineageTag: f2e34365-c273-4f04-8118-f60192c82a2f
 
 	partition _Olcumler = m
 		mode: import

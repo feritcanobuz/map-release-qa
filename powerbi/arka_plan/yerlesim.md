@@ -19,10 +19,9 @@ Değerler Power BI'da Format → General → Properties alanına girilir. Önce 
 | Görsel | Height | Width | Horizontal | Vertical |
 |---|---|---|---|---|
 | Sürüm | 60 | 636 | 1248 | 36 |
-| Kurallara göre hata oranı (1.000 kayıtta) | 372 | 744 | 348 | 198 |
-| Kural ve sürüme göre hata oranı | 372 | 744 | 1140 | 198 |
-| İlçelere göre POI hata oranı | 372 | 744 | 348 | 672 |
-| Hata konumları (T01, U03, K02) | 372 | 744 | 1140 | 672 |
+| İlçelere göre POI hata oranı | 900 | 744 | 348 | 144 |
+| Hata konumları | 426 | 744 | 1140 | 144 |
+| Kurallara göre hata oranı | 426 | 744 | 1140 | 618 |
 
 ## Değişim (`degisim.png`)
 

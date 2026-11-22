@@ -75,19 +75,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "Yüksek Önemli Hata Oranı"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "Yüksek önemli hatalar": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "table_olcumler.hata_oranı_1_000_kayıtta": {
 			      "Definition": {
@@ -98,16 +86,6 @@ cultureInfo en-US
 			      },
 			      "State": "Generated",
 			      "Terms": [
-			        {
-			          "Tüm hatalar": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        },
 			        {
 			          "Hata oranı": {
 			            "State": "Suggested",
@@ -127,19 +105,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "Hata Oranı Düşüşü"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "İyileşme": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "table_olcumler.hata_oranı_artışı": {
 			      "Definition": {
@@ -148,19 +114,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "Hata Oranı Artışı"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "Kötüleşme": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "table_olcumler.poi_net_değişim": {
 			      "Definition": {
@@ -169,19 +123,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "POI Net Değişim"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "POI": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "table_olcumler.poi_hata_oranı_i̇lk_10_i̇lçe": {
 			      "Definition": {
@@ -190,19 +132,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "POI Hata Oranı (İlk 10 İlçe)"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "POI hata oranı": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "table_olcumler.adı_değişen": {
 			      "Definition": {
@@ -593,6 +523,69 @@ cultureInfo en-US
 			      "Terms": [
 			        {
 			          "Yön": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_olcumler.i̇lçe_hata_oranı": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Olcumler",
+			          "ConceptualProperty": "İlçe Hata Oranı"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "POI hata oranı": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_olcumler.poi_sayısı": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Olcumler",
+			          "ConceptualProperty": "POI Sayısı"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "POI sayısı": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_olcumler.hata_oranı_önceki_sürüm": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Olcumler",
+			          "ConceptualProperty": "Hata Oranı (Önceki Sürüm)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Önceki sürüm": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",

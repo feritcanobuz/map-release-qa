@@ -3,36 +3,38 @@
   "name": "6ca3797963a53fd7f03a",
   "position": {
     "x": 1140,
-    "y": 618,
-    "z": 3001,
+    "y": 144,
+    "z": 702,
     "height": 426,
     "width": 744,
-    "tabOrder": 3001
+    "tabOrder": 702
   },
   "visual": {
     "visualType": "azureMap",
     "query": {
       "queryState": {
-        "Series": {
+        "Tooltips": {
           "projections": [
             {
               "field": {
-                "Column": {
+                "Aggregation": {
                   "Expression": {
-                    "SourceRef": {
-                      "Entity": "kural"
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "kural"
+                        }
+                      },
+                      "Property": "kural_kodu"
                     }
                   },
-                  "Property": "kural_kodu"
+                  "Function": 3
                 }
               },
-              "queryRef": "kural.kural_kodu",
-              "nativeQueryRef": "kural_kodu"
-            }
-          ]
-        },
-        "Tooltips": {
-          "projections": [
+              "queryRef": "Min(kural.kural_kodu)",
+              "nativeQueryRef": "kural_kodu",
+              "displayName": "Kural"
+            },
             {
               "field": {
                 "Aggregation": {
@@ -50,7 +52,8 @@
                 }
               },
               "queryRef": "Min(hata.detay)",
-              "nativeQueryRef": "detay"
+              "nativeQueryRef": "detay",
+              "displayName": "Detay"
             },
             {
               "field": {
@@ -69,7 +72,8 @@
                 }
               },
               "queryRef": "Min(hata.osm_link)",
-              "nativeQueryRef": "First osm_link"
+              "nativeQueryRef": "osm_link",
+              "displayName": "OSM linki"
             }
           ]
         },
@@ -115,24 +119,31 @@
       "mapControls": [
         {
           "properties": {
+            "autoZoom": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
             "zoom": {
               "expr": {
                 "Literal": {
-                  "Value": "7.6D"
+                  "Value": "6.22D"
                 }
               }
             },
             "centerLatitude": {
               "expr": {
                 "Literal": {
-                  "Value": "39.85D"
+                  "Value": "39.739909376777035D"
                 }
               }
             },
             "centerLongitude": {
               "expr": {
                 "Literal": {
-                  "Value": "32.75D"
+                  "Value": "32.335285D"
                 }
               }
             }
@@ -148,6 +159,50 @@
                   "Value": "false"
                 }
               }
+            },
+            "bubbleRadius": {
+              "expr": {
+                "Literal": {
+                  "Value": "4L"
+                }
+              }
+            },
+            "mapTransparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "40D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dataPoint": [
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1D4E89'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "legend": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
             }
           }
         }
@@ -157,6 +212,13 @@
       "title": [
         {
           "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
             "text": {
               "expr": {
                 "Literal": {
@@ -171,10 +233,21 @@
                 }
               }
             },
-            "show": {
+            "fontFamily": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "'''Segoe UI Semibold'', wf_segoe-ui_semibold, helvetica, arial, sans-serif'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1F2933'"
+                    }
+                  }
                 }
               }
             }
@@ -184,17 +257,35 @@
       "subTitle": [
         {
           "properties": {
-            "text": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Kuralı sağ üstteki listeden seç. Noktanın üstüne gelince OSM linki görünür.'"
-                }
-              }
-            },
             "show": {
               "expr": {
                 "Literal": {
                   "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Kural çubuğuna ya da ilçeye tıklayınca harita filtrelenir. Noktanın üstüne gelince OSM linki görünür.'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#616E7C'"
+                    }
+                  }
                 }
               }
             }
@@ -265,6 +356,25 @@
                   }
                 },
                 "Property": "osm_link"
+              }
+            },
+            "Function": 3
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "7b5e7c8a8989809811ab",
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "kural"
+                  }
+                },
+                "Property": "kural_kodu"
               }
             },
             "Function": 3

@@ -1,13 +1,13 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
-  "name": "a6a8bdd933807abbed9b",
+  "name": "f00c246e7496c29c362b",
   "position": {
-    "x": 348,
+    "x": 1140,
     "y": 618,
-    "z": 507,
+    "z": 703,
     "height": 426,
     "width": 744,
-    "tabOrder": 507
+    "tabOrder": 703
   },
   "visual": {
     "visualType": "clusteredBarChart",
@@ -20,15 +20,55 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "ilce"
+                      "Entity": "kural"
                     }
                   },
-                  "Property": "ilce"
+                  "Property": "kural_kodu"
                 }
               },
-              "queryRef": "ilce.ilce",
-              "nativeQueryRef": "ilce",
-              "active": true
+              "queryRef": "kural.kural_kodu",
+              "nativeQueryRef": "kural_kodu",
+              "active": true,
+              "displayName": "Kural"
+            }
+          ]
+        },
+        "Tooltips": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "kural"
+                        }
+                      },
+                      "Property": "aciklama"
+                    }
+                  },
+                  "Function": 3
+                }
+              },
+              "queryRef": "Min(kural.aciklama)",
+              "nativeQueryRef": "aciklama",
+              "displayName": "Kural açıklaması"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Olcumler"
+                    }
+                  },
+                  "Property": "Hata Oranı (Önceki Sürüm)"
+                }
+              },
+              "queryRef": "_Olcumler.Hata Oranı (Önceki Sürüm)",
+              "nativeQueryRef": "Hata Oranı (Önceki Sürüm)",
+              "displayName": "Önceki sürüm"
             }
           ]
         },
@@ -42,12 +82,12 @@
                       "Entity": "_Olcumler"
                     }
                   },
-                  "Property": "POI Hata Oranı (İlk 10 İlçe)"
+                  "Property": "Hata Oranı (1.000 Kayıtta)"
                 }
               },
-              "queryRef": "_Olcumler.POI Hata Oranı (İlk 10 İlçe)",
-              "nativeQueryRef": "POI Hata Oranı (İlk 10 İlçe)",
-              "displayName": "POI hata oranı"
+              "queryRef": "_Olcumler.Hata Oranı (1.000 Kayıtta)",
+              "nativeQueryRef": "Hata Oranı (1.000 Kayıtta)",
+              "displayName": "Hata oranı"
             }
           ]
         }
@@ -62,7 +102,7 @@
                     "Entity": "_Olcumler"
                   }
                 },
-                "Property": "POI Hata Oranı (İlk 10 İlçe)"
+                "Property": "Hata Oranı (1.000 Kayıtta)"
               }
             },
             "direction": "Descending"
@@ -95,27 +135,6 @@
         {
           "properties": {
             "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "11D"
-                }
-              }
-            },
-            "labelDisplayUnits": {
-              "expr": {
-                "Literal": {
-                  "Value": "1D"
-                }
-              }
-            },
-            "showAxisTitle": {
               "expr": {
                 "Literal": {
                   "Value": "false"
@@ -164,6 +183,37 @@
             }
           }
         }
+      ],
+      "dataPoint": [
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Olcumler"
+                        }
+                      },
+                      "Property": "Kural Rengi"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 1
+                }
+              }
+            ]
+          }
+        }
       ]
     },
     "visualContainerObjects": {
@@ -180,7 +230,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'POI hata oranı en yüksek 10 ilçe'"
+                  "Value": "'Kurallara göre hata oranı (1.000 kayıtta)'"
                 }
               }
             },
@@ -225,7 +275,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'1.000 POI kaydı başına hata.'"
+                  "Value": "'Kırmızı: önceki sürüme göre artan kural. Çubuğa tıklayınca harita o kurala göre filtrelenir.'"
                 }
               }
             },

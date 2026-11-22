@@ -70,10 +70,9 @@ SAYFALAR = {
         "ust": "KALİTE",
         "kartlar": [
             SURUM_DILIM,
-            ("Kurallara göre hata oranı (1.000 kayıtta)", 224, 88, 512, 300, "kart"),
-            ("Kural ve sürüme göre hata oranı", 752, 88, 512, 300, "kart"),
-            ("İlçelere göre POI hata oranı", 224, 404, 512, 300, "kart"),
-            ("Hata konumları (T01, U03, K02)", 752, 404, 512, 300, "kart"),
+            ("İlçelere göre POI hata oranı", 224, 88, 512, 616, "grafik"),
+            ("Hata konumları", 752, 88, 512, 300, "grafik"),
+            ("Kurallara göre hata oranı", 752, 404, 512, 300, "grafik"),
         ],
     },
     "degisim": {
