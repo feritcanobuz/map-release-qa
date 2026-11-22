@@ -1,13 +1,13 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
-  "name": "8c88316739c3b0dead82",
+  "name": "26a88b068eebe821c5e2",
   "position": {
-    "x": 744,
-    "y": 264,
-    "z": 101,
-    "height": 144,
-    "width": 348,
-    "tabOrder": 101
+    "x": 1404,
+    "y": 416,
+    "width": 480,
+    "height": 64,
+    "z": 606,
+    "tabOrder": 606
   },
   "visual": {
     "visualType": "cardVisual",
@@ -23,11 +23,11 @@
                       "Entity": "_Olcumler"
                     }
                   },
-                  "Property": "Eklenen POI"
+                  "Property": "Kontrol Toplu Durum"
                 }
               },
-              "queryRef": "_Olcumler.Eklenen POI",
-              "nativeQueryRef": "Eklenen POI"
+              "queryRef": "_Olcumler.Kontrol Toplu Durum",
+              "nativeQueryRef": "Kontrol Toplu Durum"
             }
           ]
         }
@@ -47,7 +47,23 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "28D"
+                  "Value": "16D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Olcumler"
+                        }
+                      },
+                      "Property": "Durum Rengi Toplu"
+                    }
+                  }
                 }
               }
             }
@@ -67,23 +83,23 @@
             }
           },
           "selector": {
-            "metadata": "_Olcumler.Eklenen POI"
+            "metadata": "_Olcumler.Kontrol Toplu Durum"
           }
         }
       ],
       "label": [
         {
           "properties": {
-            "fontSize": {
+            "show": {
               "expr": {
                 "Literal": {
-                  "Value": "14D"
+                  "Value": "false"
                 }
               }
             }
           },
           "selector": {
-            "metadata": "_Olcumler.Eklenen POI"
+            "metadata": "_Olcumler.Kontrol Toplu Durum"
           }
         }
       ],
@@ -112,7 +128,7 @@
             }
           },
           "selector": {
-            "metadata": "_Olcumler.Eklenen POI"
+            "metadata": "_Olcumler.Kontrol Toplu Durum"
           }
         }
       ]

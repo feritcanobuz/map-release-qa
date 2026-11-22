@@ -5,8 +5,8 @@
     "x": 366,
     "y": 144,
     "z": 104,
-    "height": 72,
-    "width": 1512,
+    "height": 84,
+    "width": 1500,
     "tabOrder": 104
   },
   "visual": {
@@ -47,7 +47,18 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "18D"
+                  "Value": "22D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1F2933'"
+                    }
+                  }
                 }
               }
             }
@@ -74,10 +85,10 @@
       "label": [
         {
           "properties": {
-            "fontSize": {
+            "show": {
               "expr": {
                 "Literal": {
-                  "Value": "11D"
+                  "Value": "false"
                 }
               }
             }

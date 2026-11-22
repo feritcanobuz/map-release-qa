@@ -261,6 +261,62 @@ table _Olcumler
 		formatString: #,0
 		lineageTag: 105dd9fb-6397-418e-964e-55ba8a136c8a
 
+	measure 'Alt Eşik' = -2.44
+		formatString: 0.00
+
+	measure 'Eşik Dışı' =
+			VAR z = MAX ( anomali[z] )
+			RETURN IF ( z > [Z Esigi Değer] || z < [Alt Eşik], 1, 0 )
+		formatString: 0
+
+	measure 'Anomali (Eşiğe Göre)' =
+			COUNTROWS ( FILTER ( anomali, anomali[z] > [Z Esigi Değer] || anomali[z] < [Alt Eşik] ) )
+		formatString: #,0
+
+	measure 'Nokta Rengi' = IF ( [Eşik Dışı] = 1, "#C0392B", "#9AA5B1" )
+
+	measure 'İlçe Hata Oranı' =
+			VAR n = [POI Sayısı]
+			RETURN IF ( n >= 50, DIVIDE ( CALCULATE ( [Hata Sayısı], kural[tablo] = "poi" ), n ) * 1000 )
+		formatString: #,0.0
+
+	measure 'Kural Rengi' =
+			IF ( ROUND ( [Hata Oranı (1.000 Kayıtta)], 1 ) > ROUND ( [Hata Oranı (Önceki Sürüm)], 1 ), "#C0392B", "#9AA5B1" )
+
+	measure 'Kontrol POI Değer' = FORMAT ( [POI Değişimi %], "+0.0%;-0.0%" )
+
+	measure 'Kontrol POI Durum' =
+			IF ( ISBLANK ( [POI Sayısı (Önceki Sürüm)] ), "Karşılaştırma yok",
+			     IF ( [POI Değişimi %] < -0.02, "Eşik aşıldı", "Geçti" ) )
+
+	measure 'Kontrol Hata Değer' = FORMAT ( [Hata Oranı Değişimi %], "+0.0%;-0.0%" )
+
+	measure 'Kontrol Hata Durum' =
+			IF ( ISBLANK ( [POI Sayısı (Önceki Sürüm)] ), "Karşılaştırma yok",
+			     IF ( [Hata Oranı Değişimi %] > 0.05, "Eşik aşıldı", "Geçti" ) )
+
+	measure 'Kontrol Toplu Değer' = FORMAT ( [İncelenmesi Gereken] + 0, "0" )
+
+	measure 'Kontrol Toplu Durum' =
+			IF ( ISBLANK ( [POI Sayısı (Önceki Sürüm)] ), "Karşılaştırma yok",
+			     IF ( [İncelenmesi Gereken] > 0, "İncelenmeli", "Geçti" ) )
+
+	measure 'Durum Rengi POI' = IF ( [Kontrol POI Durum] = "Eşik aşıldı", "#C0392B", "#1D4E89" )
+
+	measure 'Durum Rengi Hata' = IF ( [Kontrol Hata Durum] = "Eşik aşıldı", "#C0392B", "#1D4E89" )
+
+	measure 'Durum Rengi Toplu' = IF ( [Kontrol Toplu Durum] = "İncelenmeli", "#C0392B", "#1D4E89" )
+
+	measure 'Başlık Kalite' =
+			VAR t = TOPN ( 1, FILTER ( ALL ( ilce[ilce] ), NOT ISBLANK ( [İlçe Hata Oranı] ) ), [İlçe Hata Oranı], DESC )
+			RETURN "POI hata oranı en yüksek " & MAXX ( t, ilce[ilce] ) & " ilçesinde"
+
+	measure 'Başlık Değişim' =
+			SELECTEDVALUE ( gecis[etiket] ) & " geçişinde ayda " & FORMAT ( [Aylık Eklenen POI], "#,0" ) & " POI eklendi"
+
+	measure 'Başlık Anomali' =
+			FORMAT ( [Anomali (Eşiğe Göre)], "0" ) & " ilçe ve kategori ikilisi beklenenden farklı değişti"
+
 	partition _Olcumler = m
 		mode: import
 		source =

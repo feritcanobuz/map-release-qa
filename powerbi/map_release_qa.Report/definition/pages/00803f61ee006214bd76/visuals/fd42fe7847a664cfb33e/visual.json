@@ -1,16 +1,16 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
-  "name": "6f3820f3e498c08bfc91",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "name": "fd42fe7847a664cfb33e",
   "position": {
-    "x": 348,
-    "y": 774,
-    "z": 503,
-    "height": 270,
+    "x": 1140,
+    "y": 528,
     "width": 744,
-    "tabOrder": 503
+    "height": 516,
+    "z": 608,
+    "tabOrder": 608
   },
   "visual": {
-    "visualType": "barChart",
+    "visualType": "lineChart",
     "query": {
       "queryState": {
         "Category": {
@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "kural"
+                      "Entity": "surum"
                     }
                   },
-                  "Property": "grup_ad"
+                  "Property": "tarih"
                 }
               },
-              "queryRef": "kural.grup_ad",
-              "nativeQueryRef": "grup_ad",
+              "queryRef": "surum.tarih",
+              "nativeQueryRef": "tarih",
               "active": true
             }
           ]
@@ -42,27 +42,11 @@
                       "Entity": "_Olcumler"
                     }
                   },
-                  "Property": "Hata Oranı Düşüşü"
+                  "Property": "Yüksek Önemli Hata Oranı"
                 }
               },
-              "queryRef": "_Olcumler.Hata Oranı Düşüşü",
-              "nativeQueryRef": "Hata Oranı Düşüşü",
-              "displayName": "İyileşme"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Olcumler"
-                    }
-                  },
-                  "Property": "Hata Oranı Artışı"
-                }
-              },
-              "queryRef": "_Olcumler.Hata Oranı Artışı",
-              "nativeQueryRef": "Hata Oranı Artışı",
-              "displayName": "Kötüleşme"
+              "queryRef": "_Olcumler.Yüksek Önemli Hata Oranı",
+              "nativeQueryRef": "Yüksek Önemli Hata Oranı"
             }
           ]
         }
@@ -74,10 +58,10 @@
               "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "kural"
+                    "Entity": "surum"
                   }
                 },
-                "Property": "grup_ad"
+                "Property": "tarih"
               }
             },
             "direction": "Ascending"
@@ -89,6 +73,13 @@
       "categoryAxis": [
         {
           "properties": {
+            "axisType": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Continuous'"
+                }
+              }
+            },
             "fontSize": {
               "expr": {
                 "Literal": {
@@ -116,21 +107,7 @@
                 }
               }
             },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "11D"
-                }
-              }
-            },
-            "labelDisplayUnits": {
-              "expr": {
-                "Literal": {
-                  "Value": "1D"
-                }
-              }
-            },
-            "showAxisTitle": {
+            "gridlineShow": {
               "expr": {
                 "Literal": {
                   "Value": "false"
@@ -153,7 +130,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "12D"
+                  "Value": "13D"
                 }
               }
             },
@@ -163,31 +140,42 @@
                   "Value": "1D"
                 }
               }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1D4E89'"
+                    }
+                  }
+                }
+              }
             }
           }
         }
       ],
-      "legend": [
+      "lineStyles": [
         {
           "properties": {
-            "show": {
+            "showMarker": {
               "expr": {
                 "Literal": {
                   "Value": "true"
                 }
               }
             },
-            "position": {
+            "strokeWidth": {
               "expr": {
                 "Literal": {
-                  "Value": "'Top'"
+                  "Value": "3D"
                 }
               }
             },
-            "fontSize": {
+            "markerSize": {
               "expr": {
                 "Literal": {
-                  "Value": "12D"
+                  "Value": "6D"
                 }
               }
             }
@@ -202,7 +190,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#5A8DC8'"
+                      "Value": "'#1D4E89'"
                     }
                   }
                 }
@@ -210,25 +198,20 @@
             }
           },
           "selector": {
-            "metadata": "_Olcumler.Hata Oranı Düşüşü"
+            "metadata": "_Olcumler.Yüksek Önemli Hata Oranı"
           }
-        },
+        }
+      ],
+      "legend": [
         {
           "properties": {
-            "fill": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#C0392B'"
-                    }
-                  }
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }
-          },
-          "selector": {
-            "metadata": "_Olcumler.Hata Oranı Artışı"
           }
         }
       ]
@@ -247,7 +230,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Kural grubuna göre hata oranı değişimi'"
+                  "Value": "'Sürümlere göre yüksek önemli hata oranı (1.000 kayıtta)'"
                 }
               }
             },
@@ -285,32 +268,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "text": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Önceki sürüme göre yüzde değişim. Mavi iyileşme, kırmızı kötüleşme.'"
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "11D"
-                }
-              }
-            },
-            "fontColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#616E7C'"
-                    }
-                  }
+                  "Value": "false"
                 }
               }
             }

@@ -1,16 +1,16 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
-  "name": "34aeed378cdeb3c3e795",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "name": "8b0f819ea87a96743048",
   "position": {
-    "x": 1140,
-    "y": 774,
-    "z": 504,
-    "height": 270,
+    "x": 348,
+    "y": 528,
     "width": 744,
-    "tabOrder": 504
+    "height": 516,
+    "z": 607,
+    "tabOrder": 607
   },
   "visual": {
-    "visualType": "barChart",
+    "visualType": "lineChart",
     "query": {
       "queryState": {
         "Category": {
@@ -20,34 +20,15 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "anomali"
+                      "Entity": "surum"
                     }
                   },
-                  "Property": "hucre"
+                  "Property": "tarih"
                 }
               },
-              "queryRef": "anomali.hucre",
-              "nativeQueryRef": "hucre",
+              "queryRef": "surum.tarih",
+              "nativeQueryRef": "tarih",
               "active": true
-            }
-          ]
-        },
-        "Tooltips": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Olcumler"
-                    }
-                  },
-                  "Property": "Mutlak Sapma (İlk 10)"
-                }
-              },
-              "queryRef": "_Olcumler.Mutlak Sapma (İlk 10)",
-              "nativeQueryRef": "Mutlak Sapma (İlk 10)",
-              "displayName": "Mutlak sapma"
             }
           ]
         },
@@ -61,27 +42,11 @@
                       "Entity": "_Olcumler"
                     }
                   },
-                  "Property": "Sapma (Eşik Üstü)"
+                  "Property": "POI Sayısı"
                 }
               },
-              "queryRef": "_Olcumler.Sapma (Eşik Üstü)",
-              "nativeQueryRef": "Sapma (Eşik Üstü)",
-              "displayName": "Eşiği aşan"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Olcumler"
-                    }
-                  },
-                  "Property": "Sapma (Normal)"
-                }
-              },
-              "queryRef": "_Olcumler.Sapma (Normal)",
-              "nativeQueryRef": "Sapma (Normal)",
-              "displayName": "Normal"
+              "queryRef": "_Olcumler.POI Sayısı",
+              "nativeQueryRef": "POI Sayısı"
             }
           ]
         }
@@ -90,16 +55,16 @@
         "sort": [
           {
             "field": {
-              "Measure": {
+              "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "_Olcumler"
+                    "Entity": "surum"
                   }
                 },
-                "Property": "Mutlak Sapma (İlk 10)"
+                "Property": "tarih"
               }
             },
-            "direction": "Descending"
+            "direction": "Ascending"
           }
         ]
       }
@@ -108,6 +73,13 @@
       "categoryAxis": [
         {
           "properties": {
+            "axisType": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Continuous'"
+                }
+              }
+            },
             "fontSize": {
               "expr": {
                 "Literal": {
@@ -119,13 +91,6 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
-                }
-              }
-            },
-            "maxMarginFactor": {
-              "expr": {
-                "Literal": {
-                  "Value": "45D"
                 }
               }
             }
@@ -142,21 +107,7 @@
                 }
               }
             },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "11D"
-                }
-              }
-            },
-            "labelDisplayUnits": {
-              "expr": {
-                "Literal": {
-                  "Value": "1D"
-                }
-              }
-            },
-            "showAxisTitle": {
+            "gridlineShow": {
               "expr": {
                 "Literal": {
                   "Value": "false"
@@ -179,7 +130,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "12D"
+                  "Value": "13D"
                 }
               }
             },
@@ -189,31 +140,42 @@
                   "Value": "1D"
                 }
               }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1D4E89'"
+                    }
+                  }
+                }
+              }
             }
           }
         }
       ],
-      "legend": [
+      "lineStyles": [
         {
           "properties": {
-            "show": {
+            "showMarker": {
               "expr": {
                 "Literal": {
                   "Value": "true"
                 }
               }
             },
-            "position": {
+            "strokeWidth": {
               "expr": {
                 "Literal": {
-                  "Value": "'Top'"
+                  "Value": "3D"
                 }
               }
             },
-            "fontSize": {
+            "markerSize": {
               "expr": {
                 "Literal": {
-                  "Value": "12D"
+                  "Value": "6D"
                 }
               }
             }
@@ -228,7 +190,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#C0392B'"
+                      "Value": "'#1D4E89'"
                     }
                   }
                 }
@@ -236,25 +198,20 @@
             }
           },
           "selector": {
-            "metadata": "_Olcumler.Sapma (Eşik Üstü)"
+            "metadata": "_Olcumler.POI Sayısı"
           }
-        },
+        }
+      ],
+      "legend": [
         {
           "properties": {
-            "fill": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#9AA5B1'"
-                    }
-                  }
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }
-          },
-          "selector": {
-            "metadata": "_Olcumler.Sapma (Normal)"
           }
         }
       ]
@@ -273,7 +230,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Beklenenden sapan ilçe ve kategoriler'"
+                  "Value": "'Sürümlere göre POI sayısı'"
                 }
               }
             },
@@ -311,32 +268,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "text": {
-              "expr": {
-                "Literal": {
-                  "Value": "'En büyük 10 sapma (z puanı). Kırmızı çubuklar 3 eşiğini aşıyor.'"
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "11D"
-                }
-              }
-            },
-            "fontColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#616E7C'"
-                    }
-                  }
+                  "Value": "false"
                 }
               }
             }

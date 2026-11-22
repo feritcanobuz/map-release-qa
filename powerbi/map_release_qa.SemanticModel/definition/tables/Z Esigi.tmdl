@@ -1,0 +1,26 @@
+table 'Z Esigi'
+	lineageTag: 0a038d8b-f20c-4f34-9cf7-c3658308b4ce
+
+	measure 'Z Esigi Değer' = SELECTEDVALUE ( 'Z Esigi'[Z Esigi], 2.95 )
+		formatString: 0.00
+		lineageTag: 6510e6da-76ba-485c-ad82-97b293d4c284
+
+	column 'Z Esigi'
+		formatString: 0.00
+		lineageTag: dca7aadf-0e1e-43a2-b4ec-268add39b37d
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+		annotation SummarizationSetBy = User
+
+	partition 'Z Esigi' = calculated
+		mode: import
+		source = GENERATESERIES ( 1.5, 8, 0.05 )
+
+	annotation PBI_Id = f62844fea3c54ed1b78f00f3dd77d22e
+

@@ -1,13 +1,13 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
-  "name": "3f94b4a04244429b015b",
+  "name": "2e7c5fb37f2242091b0e",
   "position": {
-    "x": 1140,
-    "y": 264,
-    "z": 102,
-    "height": 144,
-    "width": 348,
-    "tabOrder": 102
+    "x": 348,
+    "y": 416,
+    "width": 480,
+    "height": 64,
+    "z": 602,
+    "tabOrder": 602
   },
   "visual": {
     "visualType": "cardVisual",
@@ -23,11 +23,11 @@
                       "Entity": "_Olcumler"
                     }
                   },
-                  "Property": "Yüksek Önemli Hata Oranı"
+                  "Property": "Kontrol POI Durum"
                 }
               },
-              "queryRef": "_Olcumler.Yüksek Önemli Hata Oranı",
-              "nativeQueryRef": "Yüksek Önemli Hata Oranı"
+              "queryRef": "_Olcumler.Kontrol POI Durum",
+              "nativeQueryRef": "Kontrol POI Durum"
             }
           ]
         }
@@ -47,7 +47,23 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "28D"
+                  "Value": "16D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Olcumler"
+                        }
+                      },
+                      "Property": "Durum Rengi POI"
+                    }
+                  }
                 }
               }
             }
@@ -67,23 +83,23 @@
             }
           },
           "selector": {
-            "metadata": "_Olcumler.Yüksek Önemli Hata Oranı"
+            "metadata": "_Olcumler.Kontrol POI Durum"
           }
         }
       ],
       "label": [
         {
           "properties": {
-            "fontSize": {
+            "show": {
               "expr": {
                 "Literal": {
-                  "Value": "14D"
+                  "Value": "false"
                 }
               }
             }
           },
           "selector": {
-            "metadata": "_Olcumler.Yüksek Önemli Hata Oranı"
+            "metadata": "_Olcumler.Kontrol POI Durum"
           }
         }
       ],
@@ -112,7 +128,7 @@
             }
           },
           "selector": {
-            "metadata": "_Olcumler.Yüksek Önemli Hata Oranı"
+            "metadata": "_Olcumler.Kontrol POI Durum"
           }
         }
       ]

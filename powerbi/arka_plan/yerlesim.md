@@ -7,15 +7,12 @@ Değerler Power BI'da Format → General → Properties alanına girilir. Önce 
 | Görsel | Height | Width | Horizontal | Vertical |
 |---|---|---|---|---|
 | Sürüm | 60 | 636 | 1248 | 36 |
-| Yayın kararı | 72 | 1512 | 366 | 144 |
-| POI sayısı | 144 | 348 | 348 | 264 |
-| Eklenen POI | 144 | 348 | 744 | 264 |
-| Yüksek önemli hata oranı | 144 | 348 | 1140 | 264 |
-| İncelenmesi gereken anomali | 144 | 348 | 1536 | 264 |
-| Sürüm trendi | 270 | 744 | 348 | 456 |
-| Geçişlere göre POI değişimi | 270 | 744 | 1140 | 456 |
-| Kural grubuna göre hata oranı | 270 | 744 | 348 | 774 |
-| En çok POI eklenen 10 ilçe | 270 | 744 | 1140 | 774 |
+| Yayın kararı | 84 | 1512 | 366 | 144 |
+| POI değişimi | 204 | 480 | 348 | 276 |
+| Yüksek önemli hata oranı değişimi | 204 | 480 | 876 | 276 |
+| Toplu girişe bağlı anomali | 204 | 480 | 1404 | 276 |
+| POI sayısı | 516 | 744 | 348 | 528 |
+| Yüksek önemli hata oranı | 516 | 744 | 1140 | 528 |
 
 ## Kalite (`kalite.png`)
 

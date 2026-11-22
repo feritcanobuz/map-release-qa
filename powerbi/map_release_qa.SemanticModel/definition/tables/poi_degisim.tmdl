@@ -137,6 +137,14 @@ table poi_degisim
 
 		annotation SummarizationSetBy = Automatic
 
+	column osm_link = "https://www.openstreetmap.org/" & IF ( poi_degisim[osm_type] = "W", "way", "node" ) & "/" & poi_degisim[osm_id]
+		dataType: string
+		lineageTag: 113e3c28-3663-44bc-a1d6-09c17880e57a
+		dataCategory: WebUrl
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
 	partition poi_degisim = m
 		mode: import
 		source =

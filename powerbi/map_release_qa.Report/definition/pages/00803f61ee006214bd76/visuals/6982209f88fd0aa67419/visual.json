@@ -1,13 +1,13 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
-  "name": "502de3378ad63367bff4",
+  "name": "6982209f88fd0aa67419",
   "position": {
-    "x": 348,
-    "y": 264,
-    "z": 4,
-    "height": 144,
-    "width": 348,
-    "tabOrder": 3
+    "x": 876,
+    "y": 416,
+    "width": 480,
+    "height": 64,
+    "z": 604,
+    "tabOrder": 604
   },
   "visual": {
     "visualType": "cardVisual",
@@ -23,32 +23,14 @@
                       "Entity": "_Olcumler"
                     }
                   },
-                  "Property": "POI Sayısı"
+                  "Property": "Kontrol Hata Durum"
                 }
               },
-              "queryRef": "_Olcumler.POI Sayısı",
-              "nativeQueryRef": "POI Sayısı"
+              "queryRef": "_Olcumler.Kontrol Hata Durum",
+              "nativeQueryRef": "Kontrol Hata Durum"
             }
           ]
         }
-      },
-      "sortDefinition": {
-        "sort": [
-          {
-            "field": {
-              "Measure": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "_Olcumler"
-                  }
-                },
-                "Property": "POI Sayısı"
-              }
-            },
-            "direction": "Descending"
-          }
-        ],
-        "isDefaultSort": true
       }
     },
     "objects": {
@@ -65,7 +47,23 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "28D"
+                  "Value": "16D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Olcumler"
+                        }
+                      },
+                      "Property": "Durum Rengi Hata"
+                    }
+                  }
                 }
               }
             }
@@ -85,23 +83,23 @@
             }
           },
           "selector": {
-            "metadata": "_Olcumler.POI Sayısı"
+            "metadata": "_Olcumler.Kontrol Hata Durum"
           }
         }
       ],
       "label": [
         {
           "properties": {
-            "fontSize": {
+            "show": {
               "expr": {
                 "Literal": {
-                  "Value": "14D"
+                  "Value": "false"
                 }
               }
             }
           },
           "selector": {
-            "metadata": "_Olcumler.POI Sayısı"
+            "metadata": "_Olcumler.Kontrol Hata Durum"
           }
         }
       ],
@@ -130,29 +128,11 @@
             }
           },
           "selector": {
-            "metadata": "_Olcumler.POI Sayısı"
+            "metadata": "_Olcumler.Kontrol Hata Durum"
           }
         }
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "1fc51eb76bc967c9be3c",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Olcumler"
-              }
-            },
-            "Property": "POI Sayısı"
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
   }
 }

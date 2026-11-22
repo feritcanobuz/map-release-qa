@@ -23,6 +23,7 @@ ref table ilce
 ref table gecis
 ref table anomali
 ref table _Olcumler
+ref table 'Z Esigi'
 
 ref cultureInfo en-US
 
