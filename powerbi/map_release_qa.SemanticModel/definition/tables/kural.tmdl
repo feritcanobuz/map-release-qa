@@ -61,6 +61,13 @@ table kural
 
 		annotation SummarizationSetBy = Automatic
 
+	column kural_ad = kural[kural_kodu] & "  " & kural[aciklama]
+		dataType: string
+		lineageTag: 383a5df1-d233-4c25-9159-0aaf72f3ccea
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
 	partition kural = m
 		mode: import
 		source =

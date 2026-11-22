@@ -38,6 +38,41 @@
           }
         }
       }
+    ],
+    "outspacePane": [
+      {
+        "properties": {
+          "width": {
+            "expr": {
+              "Literal": {
+                "Value": "275L"
+              }
+            }
+          }
+        }
+      }
     ]
-  }
+  },
+  "visualInteractions": [
+    {
+      "source": "b59286813a4cac6fcc38",
+      "target": "9220cd38d39e4df4c780",
+      "type": "NoFilter"
+    },
+    {
+      "source": "3d791a1a2f138441e9eb",
+      "target": "f8134a1f21167800696b",
+      "type": "NoFilter"
+    },
+    {
+      "source": "3d791a1a2f138441e9eb",
+      "target": "9220cd38d39e4df4c780",
+      "type": "NoFilter"
+    },
+    {
+      "source": "3d791a1a2f138441e9eb",
+      "target": "a6a8bdd933807abbed9b",
+      "type": "NoFilter"
+    }
+  ]
 }

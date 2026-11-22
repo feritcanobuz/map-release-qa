@@ -130,6 +130,13 @@ table poi_degisim
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
+	column kategori_ad = SWITCH ( poi_degisim[ana_kategori], "amenity", "Hizmet ve tesis", "shop", "Dükkan", "office", "Ofis", "tourism", "Turizm", "craft", "Zanaat", "healthcare", "Sağlık", poi_degisim[ana_kategori] )
+		dataType: string
+		lineageTag: 3af7b92a-4714-4454-9d0d-7ed63763829c
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
 	partition poi_degisim = m
 		mode: import
 		source =

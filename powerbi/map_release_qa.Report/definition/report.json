@@ -33,6 +33,19 @@
           }
         }
       }
+    ],
+    "outspacePane": [
+      {
+        "properties": {
+          "expanded": {
+            "expr": {
+              "Literal": {
+                "Value": "true"
+              }
+            }
+          }
+        }
+      }
     ]
   },
   "resourcePackages": [
@@ -52,18 +65,8 @@
       "type": "RegisteredResources",
       "items": [
         {
-          "name": "map-release-qa5969838746123499.json",
-          "path": "map-release-qa5969838746123499.json",
-          "type": "CustomTheme"
-        },
-        {
-          "name": "ozet9712909495231045.png",
-          "path": "ozet9712909495231045.png",
-          "type": "Image"
-        },
-        {
-          "name": "kalite_arka_plan.png",
-          "path": "kalite_arka_plan.png",
+          "name": "anomali_arka_plan.png",
+          "path": "anomali_arka_plan.png",
           "type": "Image"
         },
         {
@@ -72,8 +75,18 @@
           "type": "Image"
         },
         {
-          "name": "anomali_arka_plan.png",
-          "path": "anomali_arka_plan.png",
+          "name": "kalite_arka_plan.png",
+          "path": "kalite_arka_plan.png",
+          "type": "Image"
+        },
+        {
+          "name": "map-release-qa5969838746123499.json",
+          "path": "map-release-qa5969838746123499.json",
+          "type": "CustomTheme"
+        },
+        {
+          "name": "ozet9712909495231045.png",
+          "path": "ozet9712909495231045.png",
           "type": "Image"
         }
       ]

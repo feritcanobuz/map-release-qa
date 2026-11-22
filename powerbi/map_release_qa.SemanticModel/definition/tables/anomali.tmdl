@@ -144,6 +144,13 @@ table anomali
 
 		annotation SummarizationSetBy = Automatic
 
+	column hucre = anomali[ilce] & " · " & anomali[kategori_ad]
+		dataType: string
+		lineageTag: 2e730715-52f0-4c29-9ab0-eac3b1231806
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
 	partition anomali = m
 		mode: import
 		source =

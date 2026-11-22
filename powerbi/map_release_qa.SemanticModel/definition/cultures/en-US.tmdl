@@ -1,2 +1,609 @@
 cultureInfo en-US
 
+	linguisticMetadata =
+			{
+			  "Version": "2.0.0",
+			  "Language": "en-US",
+			  "Entities": {
+			    "table_olcumler.sapma_eşik_üstü": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Olcumler",
+			          "ConceptualProperty": "Sapma (Eşik Üstü)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Eşiği aşan": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_olcumler.sapma_normal": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Olcumler",
+			          "ConceptualProperty": "Sapma (Normal)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Normal": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_olcumler.mutlak_sapma_i̇lk_10": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Olcumler",
+			          "ConceptualProperty": "Mutlak Sapma (İlk 10)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Mutlak sapma": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_olcumler.yüksek_önemli_hata_oranı": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Olcumler",
+			          "ConceptualProperty": "Yüksek Önemli Hata Oranı"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Yüksek önemli hatalar": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_olcumler.hata_oranı_1_000_kayıtta": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Olcumler",
+			          "ConceptualProperty": "Hata Oranı (1.000 Kayıtta)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Tüm hatalar": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Hata oranı": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_olcumler.hata_oranı_düşüşü": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Olcumler",
+			          "ConceptualProperty": "Hata Oranı Düşüşü"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "İyileşme": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_olcumler.hata_oranı_artışı": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Olcumler",
+			          "ConceptualProperty": "Hata Oranı Artışı"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Kötüleşme": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_olcumler.poi_net_değişim": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Olcumler",
+			          "ConceptualProperty": "POI Net Değişim"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "POI": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_olcumler.poi_hata_oranı_i̇lk_10_i̇lçe": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Olcumler",
+			          "ConceptualProperty": "POI Hata Oranı (İlk 10 İlçe)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "POI hata oranı": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_olcumler.adı_değişen": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Olcumler",
+			          "ConceptualProperty": "Adı Değişen"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Ad": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_olcumler.kategorisi_değişen": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Olcumler",
+			          "ConceptualProperty": "Kategorisi Değişen"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Kategori": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_olcumler.konumu_değişen_10_m_üstü": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Olcumler",
+			          "ConceptualProperty": "Konumu Değişen (10 m Üstü)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Konum (10 m üstü)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_olcumler.eklenen_poi": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Olcumler",
+			          "ConceptualProperty": "Eklenen POI"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Eklenen": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_olcumler.silinen_poi_negatif": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Olcumler",
+			          "ConceptualProperty": "Silinen POI (Negatif)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Silinen": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_olcumler.i̇lçede_eklenen": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Olcumler",
+			          "ConceptualProperty": "İlçede Eklenen"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Eklenen": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_olcumler.i̇lçede_silinen": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Olcumler",
+			          "ConceptualProperty": "İlçede Silinen"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Silinen": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_olcumler.en_yüksek_sapma_anomalili_i̇lçe": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Olcumler",
+			          "ConceptualProperty": "En Yüksek Sapma (Anomalili İlçe)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Sapma": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_olcumler.beklenen_poi": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Olcumler",
+			          "ConceptualProperty": "Beklenen POI"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Beklenen": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_olcumler.gerçekleşen_poi": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Olcumler",
+			          "ConceptualProperty": "Gerçekleşen POI"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Gerçekleşen": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_olcumler.en_yüksek_sapma": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Olcumler",
+			          "ConceptualProperty": "En Yüksek Sapma"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Sapma (z)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_olcumler.toplu_pay": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Olcumler",
+			          "ConceptualProperty": "Toplu Pay"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Toplu pay": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "kural.kural_kodu": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "kural",
+			          "ConceptualProperty": "kural_kodu"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Kural": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "poi_degisim.eski_ad": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "poi_degisim",
+			          "ConceptualProperty": "eski_ad"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Eski ad": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "poi_degisim.yeni_ad": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "poi_degisim",
+			          "ConceptualProperty": "yeni_ad"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Yeni ad": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "poi_degisim.kategori_ad": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "poi_degisim",
+			          "ConceptualProperty": "kategori_ad"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Kategori": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "ilce.ilce": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "ilce",
+			          "ConceptualProperty": "ilce"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "İlçe": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "anomali.kategori_ad": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "anomali",
+			          "ConceptualProperty": "kategori_ad"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Kategori": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "anomali.yon": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "anomali",
+			          "ConceptualProperty": "yon"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Yön": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    }
+			  }
+			}
+		contentType: json
+

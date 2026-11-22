@@ -57,13 +57,15 @@ SAYFALAR = {
         "ust": "SÜRÜM ÖZETİ",
         "kartlar": [
             SURUM_DILIM,
-            ("YAYIN KARARI", 224, 88, 1040, 72, "serit"),
-            ("POI sayısı", 224, 176, 248, 112, "kpi"),
-            ("Eklenen POI", 488, 176, 248, 112, "kpi"),
-            ("Yüksek önemli hata oranı", 752, 176, 248, 112, "kpi"),
-            ("Anomali sayısı", 1016, 176, 248, 112, "kpi"),
-            ("Sürümlere göre POI sayısı ve hata oranı", 224, 304, 680, 400, "kart"),
-            ("Yayın kontrolleri", 920, 304, 344, 400, "kontrol"),
+            ("Yayın kararı", 224, 88, 1040, 64, "serit"),
+            ("POI sayısı", 224, 168, 248, 112, "kpi"),
+            ("Eklenen POI", 488, 168, 248, 112, "kpi"),
+            ("Yüksek önemli hata oranı", 752, 168, 248, 112, "kpi"),
+            ("İncelenmesi gereken anomali", 1016, 168, 248, 112, "kpi"),
+            ("Sürüm trendi", 224, 296, 512, 196, "grafik"),
+            ("Geçişlere göre POI değişimi", 752, 296, 512, 196, "grafik"),
+            ("Kural grubuna göre hata oranı", 224, 508, 512, 196, "grafik"),
+            ("En çok POI eklenen 10 ilçe", 752, 508, 512, 196, "grafik"),
         ],
     },
     "kalite": {
@@ -86,10 +88,10 @@ SAYFALAR = {
             ("Silinen POI", 488, 88, 248, 96, "kpi"),
             ("Değişen POI", 752, 88, 248, 96, "kpi"),
             ("Aylık eklenen POI", 1016, 88, 248, 96, "kpi"),
-            ("Geçişlere göre POI değişimi", 224, 200, 512, 256, "kart"),
-            ("En çok eklenen kategoriler", 752, 200, 248, 256, "kart"),
-            ("En çok silinen kategoriler", 1016, 200, 248, 256, "kart"),
-            ("Adı değişen POI'ler", 224, 472, 1040, 232, "kart"),
+            ("İlçelere göre eklenen ve silinen POI", 224, 200, 512, 248, "grafik"),
+            ("Kategoriye göre eklenen ve silinen POI", 752, 200, 512, 248, "grafik"),
+            ("Değişen POI'lerde ne değişti", 224, 464, 512, 240, "grafik"),
+            ("Adı değişen POI'ler", 752, 464, 512, 240, "grafik"),
         ],
     },
     "anomali": {
@@ -164,10 +166,12 @@ def gorsel_yeri(baslik, x, y, g, y_, tur):
     """Kartın içinde Power BI görselinin konacağı alanı verir (Height, Width, Horizontal, Vertical)."""
     if tur == "kart":
         return y_ - 52, g - 16, x + 8, y + 44
+    if tur == "grafik":
+        return y_ - 16, g - 16, x + 8, y + 8
     if tur == "kpi":
-        return y_ - 44, g - 32, x + 16, y + 36
+        return y_ - 16, g - 16, x + 8, y + 8
     if tur == "serit":
-        return y_ - 34, g - 40, x + 24, y + 30
+        return y_ - 16, g - 32, x + 20, y + 8
     if tur == "dilim":
         return y_ - 16, g - 16, x + 8, y + 8
     if tur == "kontrol":

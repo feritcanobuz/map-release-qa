@@ -42,15 +42,18 @@ table _Olcumler
 			RETURN
 			    IF ( s > 0, CALCULATE ( [POI Sayısı], REMOVEFILTERS ( surum ), surum[sira] = s - 1 ) )
 		formatString: #,0
+		lineageTag: 33eccce9-151f-4acc-9768-24634df448bd
 
 	measure 'Yüksek Önemli Hata Oranı (Önceki Sürüm)' =
 			VAR s = SELECTEDVALUE ( surum[sira] )
 			RETURN
 			    IF ( s > 0, CALCULATE ( [Yüksek Önemli Hata Oranı], REMOVEFILTERS ( surum ), surum[sira] = s - 1 ) )
 		formatString: #,0.0
+		lineageTag: 737f5d7a-dad7-4a32-b70f-63189b948b55
 
 	measure 'POI Değişimi %' = DIVIDE ( [POI Sayısı] - [POI Sayısı (Önceki Sürüm)], [POI Sayısı (Önceki Sürüm)] )
 		formatString: 0.0%
+		lineageTag: 69c3c938-5231-4170-9aae-378cf0dc46c5
 
 	measure 'Hata Oranı Değişimi %' =
 			DIVIDE (
@@ -58,24 +61,31 @@ table _Olcumler
 			    [Yüksek Önemli Hata Oranı (Önceki Sürüm)]
 			)
 		formatString: 0.0%
+		lineageTag: e9cec428-28da-4c5a-b6d2-a39963a8930e
 
 	measure 'Eklenen POI' = CALCULATE ( COUNTROWS ( poi_degisim ), poi_degisim[degisim] = "eklendi" )
 		formatString: #,0
+		lineageTag: 3ba3d148-047f-4e97-b1b5-34af0f083db9
 
 	measure 'Silinen POI' = CALCULATE ( COUNTROWS ( poi_degisim ), poi_degisim[degisim] = "silindi" )
 		formatString: #,0
+		lineageTag: fbf04fe7-1686-41fc-ba90-f91406325946
 
 	measure 'Değişen POI' = CALCULATE ( COUNTROWS ( poi_degisim ), poi_degisim[degisim] = "degisti" )
 		formatString: #,0
+		lineageTag: 27c780e4-04a4-47d8-b2fe-31f88ff04a4d
 
 	measure 'Aynı Kalan POI' = CALCULATE ( COUNTROWS ( poi_degisim ), poi_degisim[degisim] = "ayni" )
 		formatString: #,0
+		lineageTag: 30eb3c33-5fcb-424e-a6c4-17e3e36802e9
 
 	measure 'Aylık Eklenen POI' = DIVIDE ( [Eklenen POI], MAX ( gecis[ay] ) )
 		formatString: #,0
+		lineageTag: 63c72ee8-99c6-4841-9dd0-40bad47342b4
 
-	measure 'Anomali Sayısı' = CALCULATE ( COUNTROWS ( anomali ), anomali[yon] <> "normal" )
+	measure 'Anomali Sayısı' = CALCULATE ( COUNTROWS ( anomali ), KEEPFILTERS ( anomali[yon] <> "normal" ) )
 		formatString: #,0
+		lineageTag: f2caed1e-3f71-4c46-98da-d3a394ec4571
 
 	measure 'İncelenmesi Gereken' =
 			CALCULATE (
@@ -84,12 +94,15 @@ table _Olcumler
 			    anomali[toplu_pay] >= 0.5
 			)
 		formatString: #,0
+		lineageTag: 1f788dd9-b4a8-4701-a549-c6c18c4741c6
 
 	measure 'En Yüksek Sapma' = MAX ( anomali[z] )
 		formatString: #,0.0
+		lineageTag: 7159642f-910f-4dce-9e2f-12a6503ebfe6
 
 	measure 'Toplu Girişle Eklenen' = SUM ( toplu_giris[eklenen] )
 		formatString: #,0
+		lineageTag: 73951703-4fe9-4e0b-bef0-a8408d0e2db6
 
 	measure 'Yayın Kararı' =
 			VAR poi_kaybi = [POI Değişimi %] < -0.02
@@ -103,6 +116,150 @@ table _Olcumler
 			        oran_artisi || toplu, "Sürüm, işaretli kayıtlar kontrol edildikten sonra yayınlanabilir.",
 			        "Sürüm yayına hazır."
 			    )
+		lineageTag: b149bdab-3b25-4a2f-8a1b-03a04a1130d6
+
+	measure 'Hata Oranı (Önceki Sürüm)' =
+			VAR s = SELECTEDVALUE ( surum[sira] )
+			RETURN
+			    IF ( s > 0, CALCULATE ( [Hata Oranı (1.000 Kayıtta)], REMOVEFILTERS ( surum ), surum[sira] = s - 1 ) )
+		formatString: #,0.0
+		lineageTag: 13941cb1-d2e1-4db8-a5e4-2e003ad29138
+
+	measure 'POI Hata Oranı' = CALCULATE ( [Hata Oranı (1.000 Kayıtta)], kural[tablo] = "poi" )
+		formatString: #,0.0
+		lineageTag: 378a76c9-a5fe-49e5-8149-12a2810a7edd
+
+	measure 'Eklenen POI (İlk 10 İlçe)' =
+			VAR i = SELECTEDVALUE ( ilce[ilce] )
+			VAR sira = RANKX ( FILTER ( ALLSELECTED ( ilce[ilce] ), NOT ISBLANK ( ilce[ilce] ) ), [Eklenen POI], , DESC, DENSE )
+			RETURN
+			    IF ( NOT ISBLANK ( i ) && sira <= 10, [Eklenen POI] )
+		formatString: #,0
+		lineageTag: b11864b9-68cf-4f40-875e-6e7db827e8d9
+
+	measure 'Eklenen POI (İlk 10 Kategori)' =
+			VAR k = SELECTEDVALUE ( poi_degisim[kategori] )
+			VAR sira = RANKX ( FILTER ( ALLSELECTED ( poi_degisim[kategori] ), NOT ISBLANK ( poi_degisim[kategori] ) ), [Eklenen POI], , DESC, DENSE )
+			RETURN
+			    IF ( NOT ISBLANK ( k ) && sira <= 10, [Eklenen POI] )
+		formatString: #,0
+		lineageTag: 02282d67-3243-4c6d-b33b-897990e64a62
+
+	measure 'Silinen POI (İlk 10 Kategori)' =
+			VAR k = SELECTEDVALUE ( poi_degisim[kategori] )
+			VAR sira = RANKX ( FILTER ( ALLSELECTED ( poi_degisim[kategori] ), NOT ISBLANK ( poi_degisim[kategori] ) ), [Silinen POI], , DESC, DENSE )
+			RETURN
+			    IF ( NOT ISBLANK ( k ) && sira <= 10, [Silinen POI] )
+		formatString: #,0
+		lineageTag: 13d30ba0-7e65-45ef-be97-8384095a2de2
+
+	measure 'Beklenen POI' = SUM ( anomali[beklenen] )
+		formatString: #,0
+		lineageTag: 5a023bd8-d2be-4ae4-a471-d4cd4116897e
+
+	measure 'Gerçekleşen POI' = SUM ( anomali[yeni] )
+		formatString: #,0
+		lineageTag: c0cd2961-e476-4424-9b1d-1f707b450a42
+
+	measure 'Toplu Pay' = MAX ( anomali[toplu_pay] )
+		formatString: 0%
+		lineageTag: 83314f69-d4f2-4eaa-b25d-182610d6c2c4
+
+	measure 'POI Net Değişim' = [POI Sayısı] - [POI Sayısı (Önceki Sürüm)]
+		formatString: #,0
+		lineageTag: 8b8a3502-ddd9-47e9-a456-4ce59e938518
+
+	measure 'Hata Oranı Değişimi (Genel)' = DIVIDE ( [Hata Oranı (1.000 Kayıtta)] - [Hata Oranı (Önceki Sürüm)], [Hata Oranı (Önceki Sürüm)] )
+		formatString: +0.0%;-0.0%;0.0%
+		lineageTag: f3c61e8f-eb32-4c49-b8fc-5aa5d9773a64
+
+	measure 'Silinen POI (İlk 5 Kategori)' =
+			VAR k = SELECTEDVALUE ( poi_degisim[kategori] )
+			VAR sira = RANKX ( FILTER ( ALLSELECTED ( poi_degisim[kategori] ), NOT ISBLANK ( poi_degisim[kategori] ) ), [Silinen POI], , DESC, DENSE )
+			RETURN
+			    IF ( NOT ISBLANK ( k ) && sira <= 5, [Silinen POI] )
+		formatString: #,0
+		lineageTag: c1f82618-d326-493d-a30e-ba9e4e5bc84b
+
+	measure 'İlçede Eklenen' =
+			VAR i = SELECTEDVALUE ( ilce[ilce] )
+			VAR sira = RANKX ( FILTER ( ALLSELECTED ( ilce[ilce] ), NOT ISBLANK ( ilce[ilce] ) ), [Eklenen POI] + [Silinen POI], , DESC, DENSE )
+			RETURN
+			    IF ( NOT ISBLANK ( i ) && sira <= 10, [Eklenen POI] )
+		formatString: #,0
+		lineageTag: a24aeb09-059a-415b-9790-4eb1bb8d3564
+
+	measure 'İlçede Silinen' =
+			VAR i = SELECTEDVALUE ( ilce[ilce] )
+			VAR sira = RANKX ( FILTER ( ALLSELECTED ( ilce[ilce] ), NOT ISBLANK ( ilce[ilce] ) ), [Eklenen POI] + [Silinen POI], , DESC, DENSE )
+			RETURN
+			    IF ( NOT ISBLANK ( i ) && sira <= 10, - [Silinen POI] )
+		formatString: #,0;#,0
+		lineageTag: 3017046b-bc03-46a0-8bf0-43dd70d3b02d
+
+	measure 'Hata Oranı Düşüşü' =
+			VAR d = [Hata Oranı Değişimi (Genel)]
+			RETURN IF ( d < 0, d )
+		formatString: +0.0%;-0.0%;0.0%
+		lineageTag: f3fa9d59-1608-46f8-8422-ff8238010dd7
+
+	measure 'Hata Oranı Artışı' =
+			VAR d = [Hata Oranı Değişimi (Genel)]
+			RETURN IF ( d > 0, d )
+		formatString: +0.0%;-0.0%;0.0%
+		lineageTag: 316cd410-c616-4943-9ae2-542cbc474850
+
+	measure 'Sapma (Eşik Üstü)' =
+			VAR z = [En Yüksek Sapma]
+			VAR sira = RANKX ( FILTER ( ALLSELECTED ( anomali[hucre] ), NOT ISBLANK ( anomali[hucre] ) ), ABS ( [En Yüksek Sapma] ), , DESC, DENSE )
+			RETURN IF ( NOT ISBLANK ( SELECTEDVALUE ( anomali[hucre] ) ) && sira <= 10 && ABS ( z ) >= 3, z )
+		formatString: #,0.0
+		lineageTag: e313ba0c-eb0f-4a7a-b638-b4533bac1227
+
+	measure 'Sapma (Normal)' =
+			VAR z = [En Yüksek Sapma]
+			VAR sira = RANKX ( FILTER ( ALLSELECTED ( anomali[hucre] ), NOT ISBLANK ( anomali[hucre] ) ), ABS ( [En Yüksek Sapma] ), , DESC, DENSE )
+			RETURN IF ( NOT ISBLANK ( SELECTEDVALUE ( anomali[hucre] ) ) && sira <= 10 && ABS ( z ) < 3, z )
+		formatString: #,0.0
+		lineageTag: 73dfeaf9-6f8d-436f-bd78-b3b2a6eb4796
+
+	measure 'Mutlak Sapma (İlk 10)' =
+			VAR z = [En Yüksek Sapma]
+			VAR sira = RANKX ( FILTER ( ALLSELECTED ( anomali[hucre] ), NOT ISBLANK ( anomali[hucre] ) ), ABS ( [En Yüksek Sapma] ), , DESC, DENSE )
+			RETURN IF ( NOT ISBLANK ( SELECTEDVALUE ( anomali[hucre] ) ) && sira <= 10, ABS ( z ) )
+		formatString: #,0.0
+		lineageTag: cdb24be0-f9a0-4326-a3c5-109a8cc29826
+
+	measure 'En Yüksek Sapma (Anomalili İlçe)' = IF ( CALCULATE ( [Anomali Sayısı], REMOVEFILTERS ( gecis ) ) > 0, [En Yüksek Sapma] )
+		formatString: #,0.0
+		lineageTag: 28375063-0fd0-4718-ab34-5f08d85f5b96
+
+	measure 'POI Hata Oranı (İlk 10 İlçe)' =
+			VAR i = SELECTEDVALUE ( ilce[ilce] )
+			VAR sira = RANKX ( FILTER ( ALLSELECTED ( ilce[ilce] ), NOT ISBLANK ( ilce[ilce] ) ), [POI Hata Oranı], , DESC, DENSE )
+			RETURN IF ( NOT ISBLANK ( i ) && sira <= 10, [POI Hata Oranı] )
+		formatString: #,0.0
+		lineageTag: b28fbbf3-f977-4fa8-a3d2-8824430cd662
+
+	measure 'Önem Sırası' = MIN ( kural[onem_sira] )
+		formatString: 0
+		lineageTag: ba018021-a286-48a8-b6b8-6f7d6d5e47fe
+
+	measure 'Silinen POI (Negatif)' = - [Silinen POI]
+		formatString: #,0;#,0
+		lineageTag: 697c25cc-63b7-4f60-8896-6ef09115ff1e
+
+	measure 'Adı Değişen' = CALCULATE ( COUNTROWS ( poi_degisim ), poi_degisim[degisim] = "degisti", poi_degisim[ad_degisti] = TRUE () )
+		formatString: #,0
+		lineageTag: aa376637-4347-4b6d-a494-6f946f700e77
+
+	measure 'Kategorisi Değişen' = CALCULATE ( COUNTROWS ( poi_degisim ), poi_degisim[degisim] = "degisti", poi_degisim[kategori_degisti] = TRUE () )
+		formatString: #,0
+		lineageTag: 2e63623b-f7cd-405a-b8a8-db947ccb9020
+
+	measure 'Konumu Değişen (10 m Üstü)' = CALCULATE ( COUNTROWS ( poi_degisim ), poi_degisim[degisim] = "degisti", poi_degisim[konum_kaydi_m] > 10 )
+		formatString: #,0
+		lineageTag: 105dd9fb-6397-418e-964e-55ba8a136c8a
 
 	partition _Olcumler = m
 		mode: import

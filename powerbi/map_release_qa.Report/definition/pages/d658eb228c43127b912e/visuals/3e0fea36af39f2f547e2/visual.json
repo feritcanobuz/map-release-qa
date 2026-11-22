@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
-  "name": "5921b8f3be7a9fd0944b",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "3e0fea36af39f2f547e2",
   "position": {
-    "x": 1668,
-    "y": 882,
-    "z": 111,
-    "height": 72,
-    "width": 204,
-    "tabOrder": 111
+    "x": 1392,
+    "y": 720,
+    "z": 112,
+    "height": 156,
+    "width": 492,
+    "tabOrder": 112
   },
   "visual": {
     "visualType": "cardVisual",
@@ -47,7 +47,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "22D"
+                  "Value": "28D"
                 }
               }
             }
@@ -74,10 +74,10 @@
       "label": [
         {
           "properties": {
-            "show": {
+            "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "14D"
                 }
               }
             }
@@ -118,5 +118,23 @@
       ]
     },
     "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "1f39386706d43a62046b",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Olcumler"
+              }
+            },
+            "Property": "İncelenmesi Gereken"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
   }
 }

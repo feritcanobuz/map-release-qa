@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
-  "name": "9206a3b7a81d05766ccb",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "bdb1f17a64089d7c7660",
   "position": {
-    "x": 1668,
-    "y": 714,
-    "z": 109,
-    "height": 72,
-    "width": 204,
-    "tabOrder": 109
+    "x": 1392,
+    "y": 888,
+    "z": 112,
+    "height": 156,
+    "width": 492,
+    "tabOrder": 112
   },
   "visual": {
     "visualType": "cardVisual",
@@ -23,11 +23,11 @@
                       "Entity": "_Olcumler"
                     }
                   },
-                  "Property": "Hata Oranı Değişimi %"
+                  "Property": "Toplu Girişle Eklenen"
                 }
               },
-              "queryRef": "_Olcumler.Hata Oranı Değişimi %",
-              "nativeQueryRef": "Hata Oranı Değişimi %"
+              "queryRef": "_Olcumler.Toplu Girişle Eklenen",
+              "nativeQueryRef": "Toplu Girişle Eklenen"
             }
           ]
         }
@@ -47,7 +47,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "22D"
+                  "Value": "28D"
                 }
               }
             }
@@ -67,23 +67,23 @@
             }
           },
           "selector": {
-            "metadata": "_Olcumler.Hata Oranı Değişimi %"
+            "metadata": "_Olcumler.Toplu Girişle Eklenen"
           }
         }
       ],
       "label": [
         {
           "properties": {
-            "show": {
+            "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "14D"
                 }
               }
             }
           },
           "selector": {
-            "metadata": "_Olcumler.Hata Oranı Değişimi %"
+            "metadata": "_Olcumler.Toplu Girişle Eklenen"
           }
         }
       ],
@@ -112,11 +112,29 @@
             }
           },
           "selector": {
-            "metadata": "_Olcumler.Hata Oranı Değişimi %"
+            "metadata": "_Olcumler.Toplu Girişle Eklenen"
           }
         }
       ]
     },
     "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "8df44ac086639f51285b",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Olcumler"
+              }
+            },
+            "Property": "Toplu Girişle Eklenen"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
   }
 }

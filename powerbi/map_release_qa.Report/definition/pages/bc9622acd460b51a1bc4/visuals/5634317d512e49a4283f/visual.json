@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "5634317d512e49a4283f",
   "position": {
     "x": 1248,
@@ -20,13 +20,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "surum"
+                      "Entity": "gecis"
                     }
                   },
                   "Property": "etiket"
                 }
               },
-              "queryRef": "surum.etiket",
+              "queryRef": "gecis.etiket",
               "nativeQueryRef": "etiket",
               "active": true
             }
@@ -63,8 +63,8 @@
                 "Version": 2,
                 "From": [
                   {
-                    "Name": "s",
-                    "Entity": "surum",
+                    "Name": "g",
+                    "Entity": "gecis",
                     "Type": 0
                   }
                 ],
@@ -77,7 +77,7 @@
                             "Column": {
                               "Expression": {
                                 "SourceRef": {
-                                  "Source": "s"
+                                  "Source": "g"
                                 }
                               },
                               "Property": "etiket"
@@ -88,7 +88,7 @@
                           [
                             {
                               "Literal": {
-                                "Value": "'R3 · Kas 2026'"
+                                "Value": "'R1 → R2'"
                               }
                             }
                           ]
@@ -167,11 +167,29 @@
         }
       ]
     },
-    "drillFilterOtherVisuals": true,
     "syncGroup": {
-      "groupName": "etiket",
+      "groupName": "gecis",
       "fieldChanges": true,
       "filterChanges": true
-    }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "6a13dc79dbabd2a0a767",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "gecis"
+              }
+            },
+            "Property": "etiket"
+          }
+        },
+        "type": "Categorical"
+      }
+    ]
   }
 }

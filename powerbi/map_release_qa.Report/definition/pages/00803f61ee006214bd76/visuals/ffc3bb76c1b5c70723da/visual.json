@@ -3,7 +3,7 @@
   "name": "ffc3bb76c1b5c70723da",
   "position": {
     "x": 1536,
-    "y": 276,
+    "y": 264,
     "z": 103,
     "height": 144,
     "width": 348,
@@ -23,11 +23,11 @@
                       "Entity": "_Olcumler"
                     }
                   },
-                  "Property": "Anomali Sayısı"
+                  "Property": "İncelenmesi Gereken"
                 }
               },
-              "queryRef": "_Olcumler.Anomali Sayısı",
-              "nativeQueryRef": "Anomali Sayısı"
+              "queryRef": "_Olcumler.İncelenmesi Gereken",
+              "nativeQueryRef": "İncelenmesi Gereken"
             }
           ]
         }
@@ -67,7 +67,7 @@
             }
           },
           "selector": {
-            "metadata": "_Olcumler.Anomali Sayısı"
+            "metadata": "_Olcumler.İncelenmesi Gereken"
           }
         }
       ],
@@ -77,13 +77,13 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "11D"
+                  "Value": "14D"
                 }
               }
             }
           },
           "selector": {
-            "metadata": "_Olcumler.Anomali Sayısı"
+            "metadata": "_Olcumler.İncelenmesi Gereken"
           }
         }
       ],
@@ -112,7 +112,7 @@
             }
           },
           "selector": {
-            "metadata": "_Olcumler.Anomali Sayısı"
+            "metadata": "_Olcumler.İncelenmesi Gereken"
           }
         }
       ]

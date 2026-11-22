@@ -7,15 +7,15 @@ Değerler Power BI'da Format → General → Properties alanına girilir. Önce 
 | Görsel | Height | Width | Horizontal | Vertical |
 |---|---|---|---|---|
 | Sürüm | 60 | 636 | 1248 | 36 |
-| YAYIN KARARI | 57 | 1500 | 372 | 177 |
-| POI sayısı | 102 | 324 | 360 | 318 |
-| Eklenen POI | 102 | 324 | 756 | 318 |
-| Yüksek önemli hata oranı | 102 | 324 | 1152 | 318 |
-| Anomali sayısı | 102 | 324 | 1548 | 318 |
-| Sürümlere göre POI sayısı ve hata oranı | 522 | 996 | 348 | 522 |
-| POI değişimi (değer) | 72 | 204 | 1668 | 558 |
-| Hata oranı değişimi (değer) | 72 | 204 | 1668 | 726 |
-| Toplu girişli anomali (değer) | 72 | 204 | 1668 | 894 |
+| Yayın kararı | 72 | 1512 | 366 | 144 |
+| POI sayısı | 144 | 348 | 348 | 264 |
+| Eklenen POI | 144 | 348 | 744 | 264 |
+| Yüksek önemli hata oranı | 144 | 348 | 1140 | 264 |
+| İncelenmesi gereken anomali | 144 | 348 | 1536 | 264 |
+| Sürüm trendi | 270 | 744 | 348 | 456 |
+| Geçişlere göre POI değişimi | 270 | 744 | 1140 | 456 |
+| Kural grubuna göre hata oranı | 270 | 744 | 348 | 774 |
+| En çok POI eklenen 10 ilçe | 270 | 744 | 1140 | 774 |
 
 ## Kalite (`kalite.png`)
 
@@ -32,14 +32,14 @@ Değerler Power BI'da Format → General → Properties alanına girilir. Önce 
 | Görsel | Height | Width | Horizontal | Vertical |
 |---|---|---|---|---|
 | Sürüm | 60 | 636 | 1248 | 36 |
-| Eklenen POI | 78 | 324 | 360 | 186 |
-| Silinen POI | 78 | 324 | 756 | 186 |
-| Değişen POI | 78 | 324 | 1152 | 186 |
-| Aylık eklenen POI | 78 | 324 | 1548 | 186 |
-| Geçişlere göre POI değişimi | 306 | 744 | 348 | 366 |
-| En çok eklenen kategoriler | 306 | 348 | 1140 | 366 |
-| En çok silinen kategoriler | 306 | 348 | 1536 | 366 |
-| Adı değişen POI'ler | 270 | 1536 | 348 | 774 |
+| Eklenen POI | 120 | 348 | 348 | 144 |
+| Silinen POI | 120 | 348 | 744 | 144 |
+| Değişen POI | 120 | 348 | 1140 | 144 |
+| Aylık eklenen POI | 120 | 348 | 1536 | 144 |
+| İlçelere göre eklenen ve silinen POI | 348 | 744 | 348 | 312 |
+| Kategoriye göre eklenen ve silinen POI | 348 | 744 | 1140 | 312 |
+| Değişen POI'lerde ne değişti | 336 | 744 | 348 | 708 |
+| Adı değişen POI'ler | 336 | 744 | 1140 | 708 |
 
 ## Anomali (`anomali.png`)
 
