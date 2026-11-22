@@ -1,14 +1,2 @@
-// Welcome to DAX query view! Learn more about DAX queries at https://aka.ms/dax-queries.
-// Right-click on tables, columns, or measures in the data pane to access quick queries, or ask Copilot for help writing DAX.
 EVALUATE
-UNION (
-    ROW ( "tablo", "surum", "satir", COUNTROWS ( surum ) ),
-    ROW ( "tablo", "gecis", "satir", COUNTROWS ( gecis ) ),
-    ROW ( "tablo", "ilce", "satir", COUNTROWS ( ilce ) ),
-    ROW ( "tablo", "kural", "satir", COUNTROWS ( kural ) ),
-    ROW ( "tablo", "kayit_sayisi", "satir", COUNTROWS ( kayit_sayisi ) ),
-    ROW ( "tablo", "hata", "satir", COUNTROWS ( hata ) ),
-    ROW ( "tablo", "poi_degisim", "satir", COUNTROWS ( poi_degisim ) ),
-    ROW ( "tablo", "anomali", "satir", COUNTROWS ( anomali ) ),
-    ROW ( "tablo", "toplu_giris", "satir", COUNTROWS ( toplu_giris ) )
-)
+CALCULATETABLE ( ROW ( "Karar", [Yayın Kararı] ), surum[surum] = "r3" )

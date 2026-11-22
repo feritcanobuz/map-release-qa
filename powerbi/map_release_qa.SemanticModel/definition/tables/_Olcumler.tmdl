@@ -49,8 +49,7 @@ table _Olcumler
 			    IF ( s > 0, CALCULATE ( [Yüksek Önemli Hata Oranı], REMOVEFILTERS ( surum ), surum[sira] = s - 1 ) )
 		formatString: #,0.0
 
-	measure 'POI Değişimi %' =
-			DIVIDE ( [POI Sayısı] - [POI Sayısı (Önceki Sürüm)], [POI Sayısı (Önceki Sürüm)] )
+	measure 'POI Değişimi %' = DIVIDE ( [POI Sayısı] - [POI Sayısı (Önceki Sürüm)], [POI Sayısı (Önceki Sürüm)] )
 		formatString: 0.0%
 
 	measure 'Hata Oranı Değişimi %' =
@@ -60,28 +59,22 @@ table _Olcumler
 			)
 		formatString: 0.0%
 
-	measure 'Eklenen POI' =
-			CALCULATE ( COUNTROWS ( poi_degisim ), poi_degisim[degisim] = "eklendi" )
+	measure 'Eklenen POI' = CALCULATE ( COUNTROWS ( poi_degisim ), poi_degisim[degisim] = "eklendi" )
 		formatString: #,0
 
-	measure 'Silinen POI' =
-			CALCULATE ( COUNTROWS ( poi_degisim ), poi_degisim[degisim] = "silindi" )
+	measure 'Silinen POI' = CALCULATE ( COUNTROWS ( poi_degisim ), poi_degisim[degisim] = "silindi" )
 		formatString: #,0
 
-	measure 'Değişen POI' =
-			CALCULATE ( COUNTROWS ( poi_degisim ), poi_degisim[degisim] = "degisti" )
+	measure 'Değişen POI' = CALCULATE ( COUNTROWS ( poi_degisim ), poi_degisim[degisim] = "degisti" )
 		formatString: #,0
 
-	measure 'Aynı Kalan POI' =
-			CALCULATE ( COUNTROWS ( poi_degisim ), poi_degisim[degisim] = "ayni" )
+	measure 'Aynı Kalan POI' = CALCULATE ( COUNTROWS ( poi_degisim ), poi_degisim[degisim] = "ayni" )
 		formatString: #,0
 
-	measure 'Aylık Eklenen POI' =
-			DIVIDE ( [Eklenen POI], MAX ( gecis[ay] ) )
+	measure 'Aylık Eklenen POI' = DIVIDE ( [Eklenen POI], MAX ( gecis[ay] ) )
 		formatString: #,0
 
-	measure 'Anomali Sayısı' =
-			CALCULATE ( COUNTROWS ( anomali ), anomali[yon] <> "normal" )
+	measure 'Anomali Sayısı' = CALCULATE ( COUNTROWS ( anomali ), anomali[yon] <> "normal" )
 		formatString: #,0
 
 	measure 'İncelenmesi Gereken' =
@@ -92,12 +85,10 @@ table _Olcumler
 			)
 		formatString: #,0
 
-	measure 'En Yüksek Sapma' =
-			MAX ( anomali[z] )
+	measure 'En Yüksek Sapma' = MAX ( anomali[z] )
 		formatString: #,0.0
 
-	measure 'Toplu Girişle Eklenen' =
-			SUM ( toplu_giris[eklenen] )
+	measure 'Toplu Girişle Eklenen' = SUM ( toplu_giris[eklenen] )
 		formatString: #,0
 
 	measure 'Yayın Kararı' =
