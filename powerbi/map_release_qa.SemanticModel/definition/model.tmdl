@@ -11,7 +11,7 @@ annotation __PBI_TimeIntelligenceEnabled = 0
 
 annotation PBI_ProTooling = ["DevMode","DaxQueryView_Desktop"]
 
-annotation PBI_QueryOrder = ["toplu_giris","surum","poi_degisim","kural","kayit_sayisi","hata","ilce","gecis","anomali"]
+annotation PBI_QueryOrder = ["toplu_giris","surum","poi_degisim","kural","kayit_sayisi","hata","ilce","gecis","anomali","_Olcumler"]
 
 ref table toplu_giris
 ref table surum
@@ -22,6 +22,7 @@ ref table hata
 ref table ilce
 ref table gecis
 ref table anomali
+ref table _Olcumler
 
 ref cultureInfo en-US
 

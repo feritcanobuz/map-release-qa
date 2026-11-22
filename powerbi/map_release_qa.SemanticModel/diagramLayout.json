@@ -4,14 +4,14 @@
     {
       "ordinal": 0,
       "scrollPosition": {
-        "x": 0,
-        "y": 0
+        "x": 39.502528713802654,
+        "y": 20.541314931177379
       },
       "nodes": [
         {
           "location": {
             "x": 310.69287846463084,
-            "y": 433.07298577862719
+            "y": 532.34296239065986
           },
           "nodeIndex": "anomali",
           "nodeLineageTag": "8159fcaa-a1fd-48c6-942b-741fec9fecd4",
@@ -24,7 +24,7 @@
         {
           "location": {
             "x": 491.42482071567895,
-            "y": 879.47060526020982
+            "y": 978.7405818722425
           },
           "nodeIndex": "gecis",
           "nodeLineageTag": "f3d5a573-550e-43bc-b2cb-b767efd8a87e",
@@ -37,7 +37,7 @@
         {
           "location": {
             "x": 1295.4139214818724,
-            "y": 358.7924521727582
+            "y": 458.06242878479088
           },
           "nodeIndex": "hata",
           "nodeLineageTag": "49a15be0-e420-4e26-b2bd-e843a73de29a",
@@ -50,7 +50,7 @@
         {
           "location": {
             "x": 697.71701999416337,
-            "y": 417.67075014466951
+            "y": 516.94072675670213
           },
           "nodeIndex": "ilce",
           "nodeLineageTag": "1799c800-7a45-4dcc-ae39-899ca25030a1",
@@ -63,7 +63,7 @@
         {
           "location": {
             "x": 991.45114522899075,
-            "y": 79.415981289626131
+            "y": 178.68595790165881
           },
           "nodeIndex": "kayit_sayisi",
           "nodeLineageTag": "f3628cc3-c5fb-489e-a6a2-d2e5b821cb7c",
@@ -76,7 +76,7 @@
         {
           "location": {
             "x": 1628.4646477441165,
-            "y": 388.70488254381814
+            "y": 487.97485915585082
           },
           "nodeIndex": "kural",
           "nodeLineageTag": "c163100f-8887-49e3-86c2-fcf7c754a7b9",
@@ -89,7 +89,7 @@
         {
           "location": {
             "x": 1426.4097516678437,
-            "y": 696.87636718155886
+            "y": 796.14634379359154
           },
           "nodeIndex": "poi_degisim",
           "nodeLineageTag": "8d35def7-5077-443f-980d-ae1facdc5660",
@@ -102,7 +102,7 @@
         {
           "location": {
             "x": 1113.5050846716285,
-            "y": 899.68196528399642
+            "y": 998.9519418960291
           },
           "nodeIndex": "surum",
           "nodeLineageTag": "f599fa02-33f1-4910-94d1-e1a26702d906",
@@ -115,7 +115,7 @@
         {
           "location": {
             "x": 50,
-            "y": 573.01342145568015
+            "y": 672.28339806771282
           },
           "nodeIndex": "toplu_giris",
           "nodeLineageTag": "75be9276-5e58-4f76-96f3-fe843a3a1fad",
@@ -124,6 +124,19 @@
             "width": 234
           },
           "zIndex": 7
+        },
+        {
+          "location": {
+            "x": 1862.4646477441165,
+            "y": 519.58929795251152
+          },
+          "nodeIndex": "_Olcumler",
+          "nodeLineageTag": "d8e3be6e-592d-4d5f-91fe-981bbf5c4940",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
         }
       ],
       "name": "All tables",

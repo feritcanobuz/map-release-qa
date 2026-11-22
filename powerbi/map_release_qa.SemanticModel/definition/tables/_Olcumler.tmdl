@@ -1,0 +1,127 @@
+table _Olcumler
+	lineageTag: d8e3be6e-592d-4d5f-91fe-981bbf5c4940
+
+	measure 'POI Sayısı' = CALCULATE ( SUM ( kayit_sayisi[n] ), kayit_sayisi[tablo] = "poi" )
+		formatString: #,0
+		lineageTag: d6b2f114-ed53-4da5-b1f2-7db34908ea1c
+
+	measure 'Adres Sayısı' = CALCULATE ( SUM ( kayit_sayisi[n] ), kayit_sayisi[tablo] = "adres" )
+		formatString: #,0
+		lineageTag: 70c809cb-e0d3-43d3-8fff-bb834179fdab
+
+	measure 'Yol Sayısı' = CALCULATE ( SUM ( kayit_sayisi[n] ), kayit_sayisi[tablo] = "yol" )
+		formatString: #,0
+		lineageTag: a268ddc3-f847-4db8-9992-2c3822bd7c8b
+
+	measure 'Hata Sayısı' = COUNTROWS ( hata )
+		formatString: #,0
+		lineageTag: 65ec2a19-279e-4fd1-b35f-45ebfd2abff2
+
+	measure 'Kayıt Sayısı (Kurala Göre)' =
+			
+			VAR tablolar = VALUES ( kural[tablo] )
+			RETURN
+			    CALCULATE ( SUM ( kayit_sayisi[n] ), TREATAS ( tablolar, kayit_sayisi[tablo] ) )
+		formatString: #,0
+		lineageTag: 87af1b10-36ad-4868-ba05-faf6bcb1aba3
+
+	measure 'Hata Oranı (1.000 Kayıtta)' =
+			
+			DIVIDE ( [Hata Sayısı], [Kayıt Sayısı (Kurala Göre)] ) * 1000
+		formatString: #,0.0
+		lineageTag: 6c385173-ee63-4143-9209-eb94922ca1ae
+
+	measure 'Yüksek Önemli Hata Oranı' =
+			
+			CALCULATE ( [Hata Oranı (1.000 Kayıtta)], kural[onem] = "Yüksek" )
+		formatString: #,0.0
+		lineageTag: 4e6cdaff-afc2-4286-81f7-1a9c2b475eb7
+
+	measure 'POI Sayısı (Önceki Sürüm)' =
+			VAR s = SELECTEDVALUE ( surum[sira] )
+			RETURN
+			    IF ( s > 0, CALCULATE ( [POI Sayısı], REMOVEFILTERS ( surum ), surum[sira] = s - 1 ) )
+		formatString: #,0
+
+	measure 'Yüksek Önemli Hata Oranı (Önceki Sürüm)' =
+			VAR s = SELECTEDVALUE ( surum[sira] )
+			RETURN
+			    IF ( s > 0, CALCULATE ( [Yüksek Önemli Hata Oranı], REMOVEFILTERS ( surum ), surum[sira] = s - 1 ) )
+		formatString: #,0.0
+
+	measure 'POI Değişimi %' =
+			DIVIDE ( [POI Sayısı] - [POI Sayısı (Önceki Sürüm)], [POI Sayısı (Önceki Sürüm)] )
+		formatString: 0.0%
+
+	measure 'Hata Oranı Değişimi %' =
+			DIVIDE (
+			    [Yüksek Önemli Hata Oranı] - [Yüksek Önemli Hata Oranı (Önceki Sürüm)],
+			    [Yüksek Önemli Hata Oranı (Önceki Sürüm)]
+			)
+		formatString: 0.0%
+
+	measure 'Eklenen POI' =
+			CALCULATE ( COUNTROWS ( poi_degisim ), poi_degisim[degisim] = "eklendi" )
+		formatString: #,0
+
+	measure 'Silinen POI' =
+			CALCULATE ( COUNTROWS ( poi_degisim ), poi_degisim[degisim] = "silindi" )
+		formatString: #,0
+
+	measure 'Değişen POI' =
+			CALCULATE ( COUNTROWS ( poi_degisim ), poi_degisim[degisim] = "degisti" )
+		formatString: #,0
+
+	measure 'Aynı Kalan POI' =
+			CALCULATE ( COUNTROWS ( poi_degisim ), poi_degisim[degisim] = "ayni" )
+		formatString: #,0
+
+	measure 'Aylık Eklenen POI' =
+			DIVIDE ( [Eklenen POI], MAX ( gecis[ay] ) )
+		formatString: #,0
+
+	measure 'Anomali Sayısı' =
+			CALCULATE ( COUNTROWS ( anomali ), anomali[yon] <> "normal" )
+		formatString: #,0
+
+	measure 'İncelenmesi Gereken' =
+			CALCULATE (
+			    COUNTROWS ( anomali ),
+			    anomali[yon] = "beklenenden fazla",
+			    anomali[toplu_pay] >= 0.5
+			)
+		formatString: #,0
+
+	measure 'En Yüksek Sapma' =
+			MAX ( anomali[z] )
+		formatString: #,0.0
+
+	measure 'Toplu Girişle Eklenen' =
+			SUM ( toplu_giris[eklenen] )
+		formatString: #,0
+
+	measure 'Yayın Kararı' =
+			VAR poi_kaybi = [POI Değişimi %] < -0.02
+			VAR oran_artisi = [Hata Oranı Değişimi %] > 0.05
+			VAR toplu = [İncelenmesi Gereken] > 0
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( [POI Sayısı (Önceki Sürüm)] ), "İlk sürüm, karşılaştırma yapılmadı.",
+			        poi_kaybi, "Bu sürüm bu hâliyle yayınlanmamalı.",
+			        oran_artisi || toplu, "Sürüm, işaretli kayıtlar kontrol edildikten sonra yayınlanabilir.",
+			        "Sürüm yayına hazır."
+			    )
+
+	partition _Olcumler = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type",{"Column1"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_ResultType = Table
+
