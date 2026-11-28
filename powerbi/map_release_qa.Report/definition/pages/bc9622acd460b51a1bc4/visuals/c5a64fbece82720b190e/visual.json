@@ -1,91 +1,92 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
-  "name": "57c22380f967e4d38c5f",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "c5a64fbece82720b190e",
   "position": {
     "x": 348,
-    "y": 708,
-    "z": 510,
-    "height": 336,
+    "y": 312,
+    "z": 801,
+    "height": 732,
     "width": 744,
-    "tabOrder": 510
+    "tabOrder": 801
   },
   "visual": {
-    "visualType": "clusteredColumnChart",
+    "visualType": "azureMap",
     "query": {
       "queryState": {
+        "X": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "poi_degisim"
+                    }
+                  },
+                  "Property": "lon"
+                }
+              },
+              "queryRef": "poi_degisim.lon",
+              "nativeQueryRef": "lon"
+            }
+          ]
+        },
         "Y": {
           "projections": [
             {
               "field": {
-                "Measure": {
+                "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "_Olcumler"
+                      "Entity": "poi_degisim"
                     }
                   },
-                  "Property": "Adı Değişen"
+                  "Property": "lat"
                 }
               },
-              "queryRef": "_Olcumler.Adı Değişen",
-              "nativeQueryRef": "Adı Değişen",
-              "displayName": "Ad"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Olcumler"
-                    }
-                  },
-                  "Property": "Kategorisi Değişen"
-                }
-              },
-              "queryRef": "_Olcumler.Kategorisi Değişen",
-              "nativeQueryRef": "Kategorisi Değişen",
-              "displayName": "Kategori"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Olcumler"
-                    }
-                  },
-                  "Property": "Konumu Değişen (10 m Üstü)"
-                }
-              },
-              "queryRef": "_Olcumler.Konumu Değişen (10 m Üstü)",
-              "nativeQueryRef": "Konumu Değişen (10 m Üstü)",
-              "displayName": "Konum (10 m üstü)"
+              "queryRef": "poi_degisim.lat",
+              "nativeQueryRef": "lat"
             }
           ]
         }
       }
     },
     "objects": {
-      "categoryAxis": [
+      "mapControls": [
         {
           "properties": {
-            "fontSize": {
+            "autoZoom": {
               "expr": {
                 "Literal": {
-                  "Value": "12D"
+                  "Value": "true"
                 }
               }
             },
-            "showAxisTitle": {
+            "zoom": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "10.29D"
+                }
+              }
+            },
+            "centerLatitude": {
+              "expr": {
+                "Literal": {
+                  "Value": "39.92978895065576D"
+                }
+              }
+            },
+            "centerLongitude": {
+              "expr": {
+                "Literal": {
+                  "Value": "32.770780766487746D"
                 }
               }
             }
           }
         }
       ],
-      "valueAxis": [
+      "bubbleLayer": [
         {
           "properties": {
             "show": {
@@ -95,21 +96,7 @@
                 }
               }
             },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "11D"
-                }
-              }
-            },
-            "labelDisplayUnits": {
-              "expr": {
-                "Literal": {
-                  "Value": "1D"
-                }
-              }
-            },
-            "showAxisTitle": {
+            "clusteringEnabled": {
               "expr": {
                 "Literal": {
                   "Value": "false"
@@ -119,7 +106,7 @@
           }
         }
       ],
-      "labels": [
+      "heatMapLayer": [
         {
           "properties": {
             "show": {
@@ -129,17 +116,50 @@
                 }
               }
             },
-            "fontSize": {
+            "heatMapRadius": {
               "expr": {
                 "Literal": {
-                  "Value": "12D"
+                  "Value": "10D"
                 }
               }
             },
-            "labelDisplayUnits": {
+            "mapTransparency": {
               "expr": {
                 "Literal": {
-                  "Value": "1D"
+                  "Value": "10D"
+                }
+              }
+            },
+            "heatMapColorLow": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E4E7EB'"
+                    }
+                  }
+                }
+              }
+            },
+            "heatMapColorCenter": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#7FA3C9'"
+                    }
+                  }
+                }
+              }
+            },
+            "heatMapColorHigh": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1D4E89'"
+                    }
+                  }
                 }
               }
             }
@@ -152,80 +172,10 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "position": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Top'"
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "12D"
+                  "Value": "false"
                 }
               }
             }
-          }
-        }
-      ],
-      "dataPoint": [
-        {
-          "properties": {
-            "fill": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#1D4E89'"
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "_Olcumler.Adı Değişen"
-          }
-        },
-        {
-          "properties": {
-            "fill": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#52606D'"
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "_Olcumler.Kategorisi Değişen"
-          }
-        },
-        {
-          "properties": {
-            "fill": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#9AA5B1'"
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "_Olcumler.Konumu Değişen (10 m Üstü)"
           }
         }
       ]
@@ -243,15 +193,20 @@
             },
             "text": {
               "expr": {
-                "Literal": {
-                  "Value": "'Değişen POI''lerde ne değişti'"
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Olcumler"
+                    }
+                  },
+                  "Property": "Başlık Değişim"
                 }
               }
             },
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "14D"
+                  "Value": "15D"
                 }
               }
             },
@@ -289,7 +244,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Bir POI''de birden fazla alan değişebilir.'"
+                  "Value": "'Eklenen POI''lerin yoğunluğu. Koyu alanda daha çok POI eklendi.'"
                 }
               }
             },
@@ -320,46 +275,57 @@
   "filterConfig": {
     "filters": [
       {
-        "name": "2b69fe46039f933aae34",
+        "name": "eklendi_filtre",
         "field": {
-          "Measure": {
+          "Column": {
             "Expression": {
               "SourceRef": {
-                "Entity": "_Olcumler"
+                "Entity": "poi_degisim"
               }
             },
-            "Property": "Adı Değişen"
+            "Property": "degisim"
           }
         },
-        "type": "Advanced"
-      },
-      {
-        "name": "c4cb44f4c08f5ceb8a57",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Olcumler"
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "a",
+              "Entity": "poi_degisim",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "a"
+                          }
+                        },
+                        "Property": "degisim"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'eklendi'"
+                        }
+                      }
+                    ]
+                  ]
+                }
               }
-            },
-            "Property": "Kategorisi Değişen"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "e68a0b28781ec52515c2",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Olcumler"
-              }
-            },
-            "Property": "Konumu Değişen (10 m Üstü)"
-          }
-        },
-        "type": "Advanced"
+            }
+          ]
+        }
       }
     ]
   }
