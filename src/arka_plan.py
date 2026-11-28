@@ -80,13 +80,11 @@ SAYFALAR = {
         "ust": "DEĞİŞİM",
         "kartlar": [
             SURUM_DILIM,
-            ("Eklenen POI", 224, 88, 248, 96, "kpi"),
-            ("Silinen POI", 488, 88, 248, 96, "kpi"),
-            ("Değişen POI", 752, 88, 248, 96, "kpi"),
-            ("Aylık eklenen POI", 1016, 88, 248, 96, "kpi"),
-            ("İlçelere göre eklenen ve silinen POI", 224, 200, 512, 248, "grafik"),
+            ("Eklenen POI", 224, 88, 336, 96, "kpi"),
+            ("Silinen POI", 576, 88, 336, 96, "kpi"),
+            ("Aylık eklenen POI", 928, 88, 336, 96, "kpi"),
+            ("Eklenen POI yoğunluğu", 224, 200, 512, 504, "grafik"),
             ("Kategoriye göre eklenen ve silinen POI", 752, 200, 512, 248, "grafik"),
-            ("Değişen POI'lerde ne değişti", 224, 464, 512, 240, "grafik"),
             ("Adı değişen POI'ler", 752, 464, 512, 240, "grafik"),
         ],
     },
@@ -95,11 +93,21 @@ SAYFALAR = {
         "ust": "ANOMALİ",
         "kartlar": [
             SURUM_DILIM,
+            ("Z eşiği", 392, 8, 216, 72, "dilim"),
             ("Kategori", 616, 16, 192, 56, "dilim"),
-            ("İlçe ve geçişe göre en yüksek sapma (z)", 224, 88, 512, 368, "kart"),
-            ("Beklenen ve gerçekleşen POI sayısı", 752, 88, 512, 368, "kart"),
-            ("Anomali listesi", 224, 472, 680, 232, "kart"),
-            ("Toplu giriş günleri", 920, 472, 344, 232, "kart"),
+            ("Beklenen POI ve sapma", 224, 88, 512, 368, "grafik"),
+            ("İlçelere göre en yüksek sapma", 752, 88, 512, 368, "grafik"),
+            ("Eşiğin dışındaki ikililer", 224, 472, 680, 232, "grafik"),
+            ("Toplu giriş günleri", 920, 472, 344, 232, "grafik"),
+        ],
+    },
+    "kayit": {
+        "ad": "Kayıt listesi (gizli detay sayfası)",
+        "ust": "KAYIT LİSTESİ",
+        "kartlar": [
+            ("Geri dön", 224, 16, 160, 56, "dilim"),
+            ("Kategori", 824, 16, 440, 56, "dilim"),
+            ("Eklenen kayıtlar", 224, 88, 1040, 616, "grafik"),
         ],
     },
 }
@@ -110,7 +118,7 @@ KONTROLLER = [
     ("Toplu girişli anomali", "Eşik: hiç olmamalı"),
 ]
 
-MENU_SIRA = ["ozet", "kalite", "degisim", "anomali"]
+MENU_SIRA = ["ozet", "kalite", "degisim", "anomali", "kayit"]
 
 
 def k(*v):

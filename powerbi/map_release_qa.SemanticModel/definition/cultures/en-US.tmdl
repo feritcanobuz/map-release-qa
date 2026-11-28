@@ -12,19 +12,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "Sapma (Eşik Üstü)"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "Eşiği aşan": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "table_olcumler.sapma_normal": {
 			      "Definition": {
@@ -33,19 +21,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "Sapma (Normal)"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "Normal": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "table_olcumler.mutlak_sapma_i̇lk_10": {
 			      "Definition": {
@@ -54,19 +30,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "Mutlak Sapma (İlk 10)"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "Mutlak sapma": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "table_olcumler.yüksek_önemli_hata_oranı": {
 			      "Definition": {
@@ -141,19 +105,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "Adı Değişen"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "Ad": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "table_olcumler.kategorisi_değişen": {
 			      "Definition": {
@@ -162,19 +114,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "Kategorisi Değişen"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "Kategori": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "table_olcumler.konumu_değişen_10_m_üstü": {
 			      "Definition": {
@@ -183,19 +123,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "Konumu Değişen (10 m Üstü)"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "Konum (10 m üstü)": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "table_olcumler.eklenen_poi": {
 			      "Definition": {
@@ -246,19 +174,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "İlçede Eklenen"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "Eklenen": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "table_olcumler.i̇lçede_silinen": {
 			      "Definition": {
@@ -267,19 +183,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "İlçede Silinen"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "Silinen": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "table_olcumler.en_yüksek_sapma_anomalili_i̇lçe": {
 			      "Definition": {
@@ -288,19 +192,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "En Yüksek Sapma (Anomalili İlçe)"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "Sapma": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "table_olcumler.beklenen_poi": {
 			      "Definition": {
@@ -333,7 +225,7 @@ cultureInfo en-US
 			      "State": "Generated",
 			      "Terms": [
 			        {
-			          "Gerçekleşen": {
+			          "Yeni": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
@@ -362,6 +254,16 @@ cultureInfo en-US
 			            },
 			            "Weight": 0.9
 			          }
+			        },
+			        {
+			          "En yüksek sapma (z)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
 			        }
 			      ]
 			    },
@@ -375,7 +277,7 @@ cultureInfo en-US
 			      "State": "Generated",
 			      "Terms": [
 			        {
-			          "Toplu pay": {
+			          "Toplu giriş payı": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
@@ -439,6 +341,16 @@ cultureInfo en-US
 			      "Terms": [
 			        {
 			          "Yeni ad": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Ad": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
@@ -519,19 +431,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "yon"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "Yön": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "table_olcumler.i̇lçe_hata_oranı": {
 			      "Definition": {
@@ -586,6 +486,111 @@ cultureInfo en-US
 			      "Terms": [
 			        {
 			          "Önceki sürüm": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_olcumler.önceki_poi": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Olcumler",
+			          "ConceptualProperty": "Önceki POI"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Önceki": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "poi_degisim.osm_link": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "poi_degisim",
+			          "ConceptualProperty": "osm_link"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "OSM linki": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "anomali.hucre": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "anomali",
+			          "ConceptualProperty": "hucre"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "İlçe · kategori": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "toplu_giris.gun": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "toplu_giris",
+			          "ConceptualProperty": "gun"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Gün": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "z_esigi.z_esigi": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Z Esigi",
+			          "ConceptualProperty": "Z Esigi"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Z eşiği": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",

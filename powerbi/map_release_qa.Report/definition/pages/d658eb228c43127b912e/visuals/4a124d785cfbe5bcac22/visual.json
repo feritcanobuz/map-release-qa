@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
-  "name": "846844dec5c59e0996b1",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "name": "4a124d785cfbe5bcac22",
   "position": {
     "x": 348,
     "y": 720,
-    "z": 514,
-    "height": 324,
     "width": 996,
-    "tabOrder": 514
+    "height": 324,
+    "z": 805,
+    "tabOrder": 805
   },
   "visual": {
     "visualType": "tableEx",
@@ -47,18 +47,33 @@
             },
             {
               "field": {
-                "Column": {
+                "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "anomali"
+                      "Entity": "_Olcumler"
                     }
                   },
-                  "Property": "yon"
+                  "Property": "Önceki POI"
                 }
               },
-              "queryRef": "anomali.yon",
-              "nativeQueryRef": "yon",
-              "displayName": "Yön"
+              "queryRef": "_Olcumler.Önceki POI",
+              "nativeQueryRef": "Önceki POI",
+              "displayName": "Önceki"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Olcumler"
+                    }
+                  },
+                  "Property": "Gerçekleşen POI"
+                }
+              },
+              "queryRef": "_Olcumler.Gerçekleşen POI",
+              "nativeQueryRef": "Gerçekleşen POI",
+              "displayName": "Yeni"
             },
             {
               "field": {
@@ -74,21 +89,6 @@
               "queryRef": "_Olcumler.Beklenen POI",
               "nativeQueryRef": "Beklenen POI",
               "displayName": "Beklenen"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Olcumler"
-                    }
-                  },
-                  "Property": "Gerçekleşen POI"
-                }
-              },
-              "queryRef": "_Olcumler.Gerçekleşen POI",
-              "nativeQueryRef": "Gerçekleşen POI",
-              "displayName": "Gerçekleşen"
             },
             {
               "field": {
@@ -118,7 +118,7 @@
               },
               "queryRef": "_Olcumler.Toplu Pay",
               "nativeQueryRef": "Toplu Pay",
-              "displayName": "Toplu pay"
+              "displayName": "Toplu giriş payı"
             }
           ]
         }
@@ -177,7 +177,7 @@
                   "color": {
                     "expr": {
                       "Literal": {
-                        "Value": "'#E8A39B'"
+                        "Value": "'#B7CBE2'"
                       }
                     }
                   }
@@ -188,7 +188,7 @@
                   "color": {
                     "expr": {
                       "Literal": {
-                        "Value": "'#8FB3DE'"
+                        "Value": "'#C0392B'"
                       }
                     }
                   }
@@ -225,6 +225,19 @@
             "metadata": "_Olcumler.Toplu Pay"
           }
         }
+      ],
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
       ]
     },
     "visualContainerObjects": {
@@ -241,7 +254,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Anomali listesi'"
+                  "Value": "'Eşiğin dışındaki ikililer'"
                 }
               }
             },
@@ -286,7 +299,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Toplu pay: eklenen POI''lerin toplu giriş günlerine düşen payı.'"
+                  "Value": "'Satıra tıklayınca yandaki grafik o ilçenin toplu giriş günlerini gösterir.'"
                 }
               }
             },
@@ -317,54 +330,45 @@
   "filterConfig": {
     "filters": [
       {
-        "name": "d178f2d9fb7cad6319b4",
+        "name": "esik_disi",
         "field": {
-          "Column": {
+          "Measure": {
             "Expression": {
               "SourceRef": {
-                "Entity": "anomali"
+                "Entity": "_Olcumler"
               }
             },
-            "Property": "yon"
+            "Property": "Eşik Dışı"
           }
         },
-        "type": "Categorical",
+        "type": "Advanced",
         "filter": {
           "Version": 2,
           "From": [
             {
-              "Name": "a",
-              "Entity": "anomali",
+              "Name": "o",
+              "Entity": "_Olcumler",
               "Type": 0
             }
           ],
           "Where": [
             {
               "Condition": {
-                "Not": {
-                  "Expression": {
-                    "In": {
-                      "Expressions": [
-                        {
-                          "Column": {
-                            "Expression": {
-                              "SourceRef": {
-                                "Source": "a"
-                              }
-                            },
-                            "Property": "yon"
-                          }
+                "Comparison": {
+                  "ComparisonKind": 0,
+                  "Left": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Source": "o"
                         }
-                      ],
-                      "Values": [
-                        [
-                          {
-                            "Literal": {
-                              "Value": "'normal'"
-                            }
-                          }
-                        ]
-                      ]
+                      },
+                      "Property": "Eşik Dışı"
+                    }
+                  },
+                  "Right": {
+                    "Literal": {
+                      "Value": "1L"
                     }
                   }
                 }

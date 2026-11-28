@@ -1,16 +1,16 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
-  "name": "bfe2d2a92f9e3a42412b",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "name": "a3f4a2ce277da5cf617f",
   "position": {
-    "x": 348,
-    "y": 144,
-    "z": 512,
-    "height": 528,
-    "width": 744,
-    "tabOrder": 512
+    "x": 1392,
+    "y": 720,
+    "width": 492,
+    "height": 324,
+    "z": 806,
+    "tabOrder": 806
   },
   "visual": {
-    "visualType": "barChart",
+    "visualType": "clusteredColumnChart",
     "query": {
       "queryState": {
         "Category": {
@@ -20,34 +20,16 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "anomali"
+                      "Entity": "toplu_giris"
                     }
                   },
-                  "Property": "hucre"
+                  "Property": "gun"
                 }
               },
-              "queryRef": "anomali.hucre",
-              "nativeQueryRef": "hucre",
+              "queryRef": "toplu_giris.gun",
+              "nativeQueryRef": "gun",
+              "displayName": "Gün",
               "active": true
-            }
-          ]
-        },
-        "Tooltips": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Olcumler"
-                    }
-                  },
-                  "Property": "Mutlak Sapma (İlk 10)"
-                }
-              },
-              "queryRef": "_Olcumler.Mutlak Sapma (İlk 10)",
-              "nativeQueryRef": "Mutlak Sapma (İlk 10)",
-              "displayName": "Mutlak sapma"
             }
           ]
         },
@@ -55,33 +37,23 @@
           "projections": [
             {
               "field": {
-                "Measure": {
+                "Aggregation": {
                   "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Olcumler"
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "toplu_giris"
+                        }
+                      },
+                      "Property": "eklenen"
                     }
                   },
-                  "Property": "Sapma (Eşik Üstü)"
+                  "Function": 0
                 }
               },
-              "queryRef": "_Olcumler.Sapma (Eşik Üstü)",
-              "nativeQueryRef": "Sapma (Eşik Üstü)",
-              "displayName": "Eşiği aşan"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Olcumler"
-                    }
-                  },
-                  "Property": "Sapma (Normal)"
-                }
-              },
-              "queryRef": "_Olcumler.Sapma (Normal)",
-              "nativeQueryRef": "Sapma (Normal)",
-              "displayName": "Normal"
+              "queryRef": "Sum(toplu_giris.eklenen)",
+              "nativeQueryRef": "eklenen",
+              "displayName": "Eklenen POI"
             }
           ]
         }
@@ -90,16 +62,16 @@
         "sort": [
           {
             "field": {
-              "Measure": {
+              "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "_Olcumler"
+                    "Entity": "toplu_giris"
                   }
                 },
-                "Property": "Mutlak Sapma (İlk 10)"
+                "Property": "gun"
               }
             },
-            "direction": "Descending"
+            "direction": "Ascending"
           }
         ]
       }
@@ -108,10 +80,17 @@
       "categoryAxis": [
         {
           "properties": {
+            "axisType": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Categorical'"
+                }
+              }
+            },
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "12D"
+                  "Value": "10D"
                 }
               }
             },
@@ -119,13 +98,6 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
-                }
-              }
-            },
-            "maxMarginFactor": {
-              "expr": {
-                "Literal": {
-                  "Value": "45D"
                 }
               }
             }
@@ -142,21 +114,7 @@
                 }
               }
             },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "11D"
-                }
-              }
-            },
-            "labelDisplayUnits": {
-              "expr": {
-                "Literal": {
-                  "Value": "1D"
-                }
-              }
-            },
-            "showAxisTitle": {
+            "gridlineShow": {
               "expr": {
                 "Literal": {
                   "Value": "false"
@@ -179,7 +137,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "12D"
+                  "Value": "11D"
                 }
               }
             },
@@ -187,33 +145,6 @@
               "expr": {
                 "Literal": {
                   "Value": "1D"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "legend": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "position": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Top'"
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "12D"
                 }
               }
             }
@@ -228,33 +159,25 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#C0392B'"
+                      "Value": "'#1D4E89'"
                     }
                   }
                 }
               }
             }
-          },
-          "selector": {
-            "metadata": "_Olcumler.Sapma (Eşik Üstü)"
           }
-        },
+        }
+      ],
+      "legend": [
         {
           "properties": {
-            "fill": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#9AA5B1'"
-                    }
-                  }
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }
-          },
-          "selector": {
-            "metadata": "_Olcumler.Sapma (Normal)"
           }
         }
       ]
@@ -273,7 +196,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Beklenenden sapan ilçe ve kategoriler'"
+                  "Value": "'Seçili ilçede toplu giriş günleri'"
                 }
               }
             },
@@ -318,7 +241,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'En büyük 10 sapma (z puanı). Kırmızı çubuklar 3 eşiğini aşıyor.'"
+                  "Value": "'Bir günde çok sayıda eklenen POI. Tablodan ilçe seçince o ilçe kalır.'"
                 }
               }
             },

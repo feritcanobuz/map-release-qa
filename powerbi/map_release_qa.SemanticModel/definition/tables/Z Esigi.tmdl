@@ -20,7 +20,7 @@ table 'Z Esigi'
 
 	partition 'Z Esigi' = calculated
 		mode: import
-		source = GENERATESERIES ( 1.5, 8, 0.05 )
+		source = SELECTCOLUMNS ( GENERATESERIES ( 150, 800, 5 ), "Value", [Value] / 100 )
 
 	annotation PBI_Id = f62844fea3c54ed1b78f00f3dd77d22e
 

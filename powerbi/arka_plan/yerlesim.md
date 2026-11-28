@@ -28,13 +28,11 @@ Değerler Power BI'da Format → General → Properties alanına girilir. Önce 
 | Görsel | Height | Width | Horizontal | Vertical |
 |---|---|---|---|---|
 | Sürüm | 60 | 636 | 1248 | 36 |
-| Eklenen POI | 120 | 348 | 348 | 144 |
-| Silinen POI | 120 | 348 | 744 | 144 |
-| Değişen POI | 120 | 348 | 1140 | 144 |
-| Aylık eklenen POI | 120 | 348 | 1536 | 144 |
-| İlçelere göre eklenen ve silinen POI | 348 | 744 | 348 | 312 |
+| Eklenen POI | 120 | 480 | 348 | 144 |
+| Silinen POI | 120 | 480 | 876 | 144 |
+| Aylık eklenen POI | 120 | 480 | 1404 | 144 |
+| Eklenen POI yoğunluğu | 732 | 744 | 348 | 312 |
 | Kategoriye göre eklenen ve silinen POI | 348 | 744 | 1140 | 312 |
-| Değişen POI'lerde ne değişti | 336 | 744 | 348 | 708 |
 | Adı değişen POI'ler | 336 | 744 | 1140 | 708 |
 
 ## Anomali (`anomali.png`)
@@ -42,11 +40,20 @@ Değerler Power BI'da Format → General → Properties alanına girilir. Önce 
 | Görsel | Height | Width | Horizontal | Vertical |
 |---|---|---|---|---|
 | Sürüm | 60 | 636 | 1248 | 36 |
+| Z eşiği | 84 | 300 | 600 | 24 |
 | Kategori | 60 | 264 | 936 | 36 |
-| İlçe ve geçişe göre en yüksek sapma (z) | 474 | 744 | 348 | 198 |
-| Beklenen ve gerçekleşen POI sayısı | 474 | 744 | 1140 | 198 |
-| Anomali listesi | 270 | 996 | 348 | 774 |
-| Toplu giriş günleri | 270 | 492 | 1392 | 774 |
+| Beklenen POI ve sapma | 528 | 744 | 348 | 144 |
+| İlçelere göre en yüksek sapma | 528 | 744 | 1140 | 144 |
+| Eşiğin dışındaki ikililer | 324 | 996 | 348 | 720 |
+| Toplu giriş günleri | 324 | 492 | 1392 | 720 |
+
+## Kayıt listesi (gizli detay sayfası) (`kayit.png`)
+
+| Görsel | Height | Width | Horizontal | Vertical |
+|---|---|---|---|---|
+| Geri dön | 60 | 216 | 348 | 36 |
+| Kategori | 60 | 636 | 1248 | 36 |
+| Eklenen kayıtlar | 900 | 1536 | 348 | 144 |
 
 ## Sayfa başlığı
 

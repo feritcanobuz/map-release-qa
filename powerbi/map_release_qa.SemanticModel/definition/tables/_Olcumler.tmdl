@@ -331,6 +331,13 @@ table _Olcumler
 	measure 'Başlık Anomali' = FORMAT ( [Anomali (Eşiğe Göre)], "0" ) & " ilçe ve kategori ikilisi beklenenden farklı değişti"
 		lineageTag: f2e34365-c273-4f04-8118-f60192c82a2f
 
+	measure 'Önceki POI' = SUM ( anomali[eski] )
+		formatString: #,0
+		lineageTag: f881cd44-96c1-42d1-96b1-00c9b9f328c3
+
+	measure 'Başlık Kayıt' = SELECTEDVALUE ( ilce[ilce] ) & " ilçesinde " & SELECTEDVALUE ( gecis[etiket] ) & " geçişinde eklenen kayıtlar"
+		lineageTag: 6307e367-1c60-4259-92da-bec31f2ff118
+
 	partition _Olcumler = m
 		mode: import
 		source =
