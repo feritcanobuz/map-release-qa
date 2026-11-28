@@ -157,6 +157,33 @@
             }
           }
         }
+      ],
+      "pages": [
+        {
+          "properties": {
+            "showHiddenPages": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "showPage": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "ef13c5227160a4a3aa2c"
+          }
+        }
       ]
     },
     "drillFilterOtherVisuals": true

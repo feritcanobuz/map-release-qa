@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.3.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.4.0/schema.json",
   "themeCollection": {
     "baseTheme": {
       "name": "Fluent2-CY26SU08",
@@ -85,6 +85,11 @@
           "type": "Image"
         },
         {
+          "name": "kayit_arka_plan.png",
+          "path": "kayit_arka_plan.png",
+          "type": "Image"
+        },
+        {
           "name": "map-release-qa5969838746123499.json",
           "path": "map-release-qa5969838746123499.json",
           "type": "CustomTheme"
@@ -104,5 +109,6 @@
     "allowChangeFilterTypes": true,
     "useEnhancedTooltips": true,
     "useDefaultAggregateDisplayName": true
-  }
+  },
+  "linguisticSchemaSyncVersion": 2
 }
