@@ -5,33 +5,6 @@ cultureInfo en-US
 			  "Version": "2.0.0",
 			  "Language": "en-US",
 			  "Entities": {
-			    "table_olcumler.sapma_eşik_üstü": {
-			      "Definition": {
-			        "Binding": {
-			          "ConceptualEntity": "_Olcumler",
-			          "ConceptualProperty": "Sapma (Eşik Üstü)"
-			        }
-			      },
-			      "State": "Generated"
-			    },
-			    "table_olcumler.sapma_normal": {
-			      "Definition": {
-			        "Binding": {
-			          "ConceptualEntity": "_Olcumler",
-			          "ConceptualProperty": "Sapma (Normal)"
-			        }
-			      },
-			      "State": "Generated"
-			    },
-			    "table_olcumler.mutlak_sapma_i̇lk_10": {
-			      "Definition": {
-			        "Binding": {
-			          "ConceptualEntity": "_Olcumler",
-			          "ConceptualProperty": "Mutlak Sapma (İlk 10)"
-			        }
-			      },
-			      "State": "Generated"
-			    },
 			    "table_olcumler.yüksek_önemli_hata_oranı": {
 			      "Definition": {
 			        "Binding": {
@@ -61,69 +34,6 @@ cultureInfo en-US
 			          }
 			        }
 			      ]
-			    },
-			    "table_olcumler.hata_oranı_düşüşü": {
-			      "Definition": {
-			        "Binding": {
-			          "ConceptualEntity": "_Olcumler",
-			          "ConceptualProperty": "Hata Oranı Düşüşü"
-			        }
-			      },
-			      "State": "Generated"
-			    },
-			    "table_olcumler.hata_oranı_artışı": {
-			      "Definition": {
-			        "Binding": {
-			          "ConceptualEntity": "_Olcumler",
-			          "ConceptualProperty": "Hata Oranı Artışı"
-			        }
-			      },
-			      "State": "Generated"
-			    },
-			    "table_olcumler.poi_net_değişim": {
-			      "Definition": {
-			        "Binding": {
-			          "ConceptualEntity": "_Olcumler",
-			          "ConceptualProperty": "POI Net Değişim"
-			        }
-			      },
-			      "State": "Generated"
-			    },
-			    "table_olcumler.poi_hata_oranı_i̇lk_10_i̇lçe": {
-			      "Definition": {
-			        "Binding": {
-			          "ConceptualEntity": "_Olcumler",
-			          "ConceptualProperty": "POI Hata Oranı (İlk 10 İlçe)"
-			        }
-			      },
-			      "State": "Generated"
-			    },
-			    "table_olcumler.adı_değişen": {
-			      "Definition": {
-			        "Binding": {
-			          "ConceptualEntity": "_Olcumler",
-			          "ConceptualProperty": "Adı Değişen"
-			        }
-			      },
-			      "State": "Generated"
-			    },
-			    "table_olcumler.kategorisi_değişen": {
-			      "Definition": {
-			        "Binding": {
-			          "ConceptualEntity": "_Olcumler",
-			          "ConceptualProperty": "Kategorisi Değişen"
-			        }
-			      },
-			      "State": "Generated"
-			    },
-			    "table_olcumler.konumu_değişen_10_m_üstü": {
-			      "Definition": {
-			        "Binding": {
-			          "ConceptualEntity": "_Olcumler",
-			          "ConceptualProperty": "Konumu Değişen (10 m Üstü)"
-			        }
-			      },
-			      "State": "Generated"
 			    },
 			    "table_olcumler.eklenen_poi": {
 			      "Definition": {
@@ -166,33 +76,6 @@ cultureInfo en-US
 			          }
 			        }
 			      ]
-			    },
-			    "table_olcumler.i̇lçede_eklenen": {
-			      "Definition": {
-			        "Binding": {
-			          "ConceptualEntity": "_Olcumler",
-			          "ConceptualProperty": "İlçede Eklenen"
-			        }
-			      },
-			      "State": "Generated"
-			    },
-			    "table_olcumler.i̇lçede_silinen": {
-			      "Definition": {
-			        "Binding": {
-			          "ConceptualEntity": "_Olcumler",
-			          "ConceptualProperty": "İlçede Silinen"
-			        }
-			      },
-			      "State": "Generated"
-			    },
-			    "table_olcumler.en_yüksek_sapma_anomalili_i̇lçe": {
-			      "Definition": {
-			        "Binding": {
-			          "ConceptualEntity": "_Olcumler",
-			          "ConceptualProperty": "En Yüksek Sapma (Anomalili İlçe)"
-			        }
-			      },
-			      "State": "Generated"
 			    },
 			    "table_olcumler.beklenen_poi": {
 			      "Definition": {
