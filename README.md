@@ -13,14 +13,11 @@ Bu proje bu kontrolü otomatik yapan bir veri hattıdır. Ankara ilinin OpenStre
 
 ## Nasıl çalışır
 
-```
-Geofabrik OSM (.pbf)
-  → osmium: Ankara sınırına göre kesme
-  → osm2pgsql: POI, adres ve yol tabloları (her sürüm ayrı şemada: r0 - r3)
-  → SQL: 12 kalite kuralı ve sürümler arası kayıt düzeyinde fark
-  → Python: anomali skoru ve toplu giriş tespiti
-  → Çıktılar: HTML sürüm notu ve Power BI raporu
-```
+1. OSM verisi Geofabrik'ten indirilir ve osmium ile Ankara sınırına göre kesilir.
+2. osm2pgsql ile PostGIS'e yüklenir. POI, adres ve yol tabloları her sürüm için ayrı şemada tutulur (r0 - r3).
+3. SQL ile 12 kalite kuralı çalıştırılır ve ardışık sürümler kayıt düzeyinde karşılaştırılır.
+4. Python ile anomali skoru hesaplanır ve toplu girişler bulunur.
+5. Sonuçlar HTML sürüm notuna ve Power BI raporuna aktarılır.
 
 Her sürüm için üç yayın kontrolü yapılır:
 
@@ -34,8 +31,8 @@ Her sürüm için üç yayın kontrolü yapılır:
 
 R3 ilk iki kontrolden geçer: POI sayısı %4,9 artar, yüksek önemli hata oranı 1.000 kayıtta 222,2'den 207,9'a düşer. Üçüncü kontrolde 4 anomali çıkar. Karar: **Sürüm, işaretli kayıtlar kontrol edildikten sonra yayınlanabilir.**
 
-- Etimesgut'taki dükkân artışı üç geçişin üçünde de anomali olarak çıkar. R1 → R2 geçişinde beklenen yaklaşık 480 iken sayı 1.146'ya çıkar. Eklenen 697 dükkânın %93'ü toplu giriş günlerine düşer, sadece 17 Haziran 2026'da 165 kayıt girilmiştir. Artış gerçek bir değişimden değil, toplu bir haritalama çalışmasından gelir.
-- Yenimahalle'de aynı durum R0 → R1 geçişinde görülür. Eklenen dükkânların %74'ü toplu giriş günlerine düşer.
+- Etimesgut'taki dükkân artışı üç geçişin üçünde de anomali olarak çıkar. R1-R2 geçişinde beklenen yaklaşık 480 iken sayı 1.146'ya çıkar. Eklenen 697 dükkânın %93'ü toplu giriş günlerine düşer, sadece 17 Haziran 2026'da 165 kayıt girilmiştir. Artış gerçek bir değişimden değil, toplu bir haritalama çalışmasından gelir.
+- Yenimahalle'de aynı durum R0-R1 geçişinde görülür. Eklenen dükkânların %74'ü toplu giriş günlerine düşer.
 - Güdül'de dükkân sayısı 3'ten 20'ye çıkar ama kayıtların hiçbiri toplu giriş gününe düşmez. Bu artış zamana yayılmış gönüllü katkısıdır, şüpheli sayılmaz.
 - POI hata oranı en yüksek ilçe Çamlıdere'dir.
 
@@ -53,35 +50,39 @@ Yayın kararını verecek kişi içindir. `src/surum_raporu.py` her sürüm içi
 
 Sorunun kaynağını arayacak analist içindir. Rapor beş sayfadan oluşur. Her sayfa bir soruyu cevaplar ve bir sonraki sorunun yolunu açar.
 
-| Sayfa | Soru |
-|---|---|
-| Sürüm özeti | Bu sürüm yayınlanabilir mi? |
-| Kalite | Hatalar hangi ilçede ve hangi kuralda? |
-| Değişim | Harita nerede büyüdü? |
-| Anomali | Bu büyümenin hangisi şüpheli? |
-| Kayıt listesi | Şüpheli kayıtlar hangileri? (gizli detay sayfası) |
+#### 1. Sürüm özeti: Bu sürüm yayınlanabilir mi?
 
-<table>
-<tr>
-<td><img src="docs/img/01_ozet.png" alt="Sürüm özeti"></td>
-<td><img src="docs/img/02_kalite.png" alt="Kalite"></td>
-</tr>
-<tr>
-<td><img src="docs/img/03_degisim.png" alt="Değişim"></td>
-<td><img src="docs/img/04_anomali.png" alt="Anomali"></td>
-</tr>
-</table>
+![Sürüm özeti](docs/img/01_ozet.png)
 
-- **Kalite:** İlçe haritası 1.000 kayıttaki hata sayısını gösterir. POI sayısı 50'nin altındaki ilçeler, oran yanıltıcı olacağı için boyanmaz. Önceki sürüme göre kötüleşen kural kırmızı görünür. Bir kurala tıklanınca hataların konumu haritada görünür.
-- **Değişim:** Geçişlerin süresi farklı olduğu için (12, 8 ve 2 ay) eklenen POI sayısı aylığa çevrilir.
-- **Anomali:** Z eşiği kaydırıcıyla değiştirilebilir, sayfa anında yeniden hesaplanır.
-- **Kayıt listesi:** Anomali haritasında bir ilçeye sağ tıklanıp **Drill through** seçilince o ilçede eklenen kayıtlar açılır. Her kaydın OpenStreetMap bağlantısı vardır.
+Üç yayın kontrolü eşiklerle karşılaştırılır ve tek cümlelik bir karar yazılır. Eşiği aşan kontrol kırmızı görünür.
+
+#### 2. Kalite: Hatalar nerede?
+
+![Kalite](docs/img/02_kalite.png)
+
+İlçe haritası 1.000 kayıttaki hata sayısını gösterir. POI sayısı 50'nin altındaki ilçeler, oran yanıltıcı olacağı için boyanmaz. Önceki sürüme göre kötüleşen kural kırmızı görünür. Bir kurala tıklanınca hataların konumu haritada görünür.
+
+#### 3. Değişim: Harita nerede büyüdü?
+
+![Değişim](docs/img/03_degisim.png)
+
+Isı haritası eklenen POI'lerin yoğunlaştığı yerleri gösterir. Geçişlerin süresi farklı olduğu için (12, 8 ve 2 ay) eklenen POI sayısı aylığa çevrilir. Tablo adı değişen POI'lerin eski ve yeni adını listeler.
+
+#### 4. Anomali: Bu büyümenin hangisi şüpheli?
+
+![Anomali](docs/img/04_anomali.png)
+
+Eşiğin dışındaki ilçe ve kategori ikilileri kırmızı görünür. Z eşiği kaydırıcıyla değiştirilebilir, sayfa anında yeniden hesaplanır. Tablo her anomalide eklenen kayıtların ne kadarının toplu giriş günlerine düştüğünü gösterir.
+
+#### 5. Kayıt listesi: Şüpheli kayıtlar hangileri?
+
+Gizli bir detay sayfasıdır. Anomali haritasında bir ilçeye sağ tıklanıp **Drill through** seçilince o ilçede eklenen kayıtlar açılır. Her kaydın OpenStreetMap bağlantısı vardır, kayıt tek tek kontrol edilebilir.
 
 Teknik notlar:
 
 - Rapor PBIP biçiminde saklanır. Model TMDL, rapor PBIR dosyalarıdır, böylece her değişiklik git'te satır satır görünür.
 - Veri PostGIS'teki `bi` şemasından Import moduyla okunur. Power BI PostGIS geometrisini okuyamadığı için konumlar enlem ve boylam sütunlarına ayrılır.
-- Model yıldız şemasıdır. Tek bir sürüm seçimi, `gecis → surum` ilişkisi sayesinde geçiş tablolarını da filtreler.
+- Model yıldız şemasıdır. `gecis` tablosu `surum` tablosuna bağlıdır, böylece tek bir sürüm seçimi geçiş tablolarını da filtreler.
 - Sayfa başlıkları ölçülerle yazılır ve bulguyu söyler, örneğin "POI hata oranı en yüksek Çamlıdere ilçesinde".
 - Kırmızı sadece eşik aşıldığında, lacivert ana veri için kullanılır. Geri kalan her şey gridir.
 - Kurulum ayrıntıları [docs/powerbi.md](docs/powerbi.md) dosyasındadır.
