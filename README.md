@@ -1,8 +1,8 @@
 # map-release-qa
 
-Harita verisinin yeni sürümünü yayından önce kontrol eden bir veri hattı ve Power BI raporu.
+Bir harita sürümü yayına çıkmadan önce şu sorulara cevap verilmelidir: Veri kaybı var mı? Kalite iyileşti mi, kötüleşti mi? Haritadaki büyüme gerçek mi, yoksa toplu girilmiş şüpheli kayıtlardan mı geliyor?
 
-Ankara ilinin OpenStreetMap verisi dört farklı tarihte alındı ve her biri bir harita sürümü gibi ele alındı (R0 - R3). Her sürüm için kalite kuralları çalıştırılır, önceki sürümle kayıt düzeyinde karşılaştırma yapılır, olağan dışı büyüme istatistiksel olarak işaretlenir. Sonuçlar Power BI raporunda tek bir soruyla başlar: **Bu sürüm yayınlanabilir mi?**
+Bu proje bu kontrolü otomatik yapan bir veri hattıdır. Ankara ilinin OpenStreetMap verisi dört farklı tarihte alınmış ve her biri bir harita sürümü gibi ele alınmıştır.
 
 | Sürüm | Tarih | Önceki sürümden fark |
 |---|---|---|
@@ -11,15 +11,18 @@ Ankara ilinin OpenStreetMap verisi dört farklı tarihte alındı ve her biri bi
 | R2 | 2026-09-01 | 8 ay |
 | R3 | 2026-11-01 | 2 ay |
 
-## Rapor
+## Nasıl çalışır
 
-Rapor beş sayfadan oluşur. Her sayfa bir soruyu cevaplar ve bir sonraki sorunun yolunu açar.
+```
+Geofabrik OSM (.pbf)
+  → osmium: Ankara sınırına göre kesme
+  → osm2pgsql: POI, adres ve yol tabloları (her sürüm ayrı şemada: r0 - r3)
+  → SQL: 12 kalite kuralı ve sürümler arası kayıt düzeyinde fark
+  → Python: anomali skoru ve toplu giriş tespiti
+  → Çıktılar: HTML sürüm notu ve Power BI raporu
+```
 
-### 1. Sürüm özeti: Bu sürüm yayınlanabilir mi?
-
-![Sürüm özeti](docs/img/01_ozet.png)
-
-Üç yayın kontrolü eşiklerle karşılaştırılır ve tek cümlelik bir karar yazılır.
+Her sürüm için üç yayın kontrolü yapılır:
 
 | Kontrol | Eşik |
 |---|---|
@@ -27,59 +30,67 @@ Rapor beş sayfadan oluşur. Her sayfa bir soruyu cevaplar ve bir sonraki sorunu
 | Yüksek önemli hata oranı değişimi | En fazla %5 artış |
 | Toplu girişe bağlı anomali | Hiç olmamalı |
 
-R3 ilk iki kontrolden geçer, üçüncüsünde 4 anomali çıkar. Karar "İşaretli kayıtlar kontrol edildikten sonra yayınlanabilir" olur.
+## R3 sonucu
 
-### 2. Kalite: Hatalar nerede?
+R3 ilk iki kontrolden geçer: POI sayısı %4,9 artar, yüksek önemli hata oranı 1.000 kayıtta 222,2'den 207,9'a düşer. Üçüncü kontrolde 4 anomali çıkar. Karar: **Sürüm, işaretli kayıtlar kontrol edildikten sonra yayınlanabilir.**
 
-![Kalite](docs/img/02_kalite.png)
-
-- İlçe haritası 1.000 kayıttaki hata sayısını gösterir. POI sayısı 50'nin altındaki ilçeler oran yanıltıcı olacağı için boyanmaz.
-- Kural grafiği hangi kuralın en çok hata ürettiğini gösterir. Önceki sürüme göre kötüleşen kural kırmızı görünür.
-- Bir kurala tıklanınca o kuralın hatalarının haritadaki konumu görünür.
-
-### 3. Değişim: Harita nerede büyüdü?
-
-![Değişim](docs/img/03_degisim.png)
-
-- Isı haritası eklenen POI'lerin yoğunlaştığı yerleri gösterir.
-- Geçişlerin süresi farklı olduğu için (12, 8 ve 2 ay) eklenen POI sayısı aylığa çevrilerek karşılaştırılır.
-- Kelebek grafik eklenen ve silinen POI'leri kategoriye göre yan yana gösterir.
-- Tablo adı değişen POI'lerin eski ve yeni adını listeler.
-
-### 4. Anomali: Bu büyümenin hangisi şüpheli?
-
-![Anomali](docs/img/04_anomali.png)
-
-- Her ilçe ve kategori ikilisi için beklenen POI sayısı hesaplanır, gerçekleşenin sapması z skoruyla ölçülür.
-- Eşiğin dışındaki ikililer kırmızı görünür. Eşik kaydırıcıyla değiştirilebilir, sayfa anında yeniden hesaplanır.
-- Tablo her anomali için eklenen kayıtların ne kadarının toplu giriş günlerine düştüğünü gösterir.
-
-### 5. Kayıt listesi: Şüpheli kayıtlar hangileri?
-
-Gizli bir detay sayfasıdır. Anomali haritasında bir ilçeye sağ tıklanıp **Drill through** seçilince o ilçede o geçişte eklenen kayıtlar listelenir. Her kaydın OpenStreetMap bağlantısı vardır, kayıt tek tek açılıp kontrol edilebilir.
-
-## Bulgular
-
-- Etimesgut'taki dükkân artışı üç geçişin üçünde de anomali olarak çıkar. R1 → R2 geçişinde beklenen yaklaşık 480 iken sayı 1.146'ya çıkar. Eklenen 697 dükkânın %93'ü toplu giriş günlerine düşer, sadece 17 Haziran 2026'da 165 kayıt girilmiştir. Artışın büyük kısmı gerçek bir değişimden değil, toplu bir haritalama çalışmasından gelir.
+- Etimesgut'taki dükkân artışı üç geçişin üçünde de anomali olarak çıkar. R1 → R2 geçişinde beklenen yaklaşık 480 iken sayı 1.146'ya çıkar. Eklenen 697 dükkânın %93'ü toplu giriş günlerine düşer, sadece 17 Haziran 2026'da 165 kayıt girilmiştir. Artış gerçek bir değişimden değil, toplu bir haritalama çalışmasından gelir.
 - Yenimahalle'de aynı durum R0 → R1 geçişinde görülür. Eklenen dükkânların %74'ü toplu giriş günlerine düşer.
-- Güdül'de dükkân sayısı 3'ten 20'ye çıkar ama kayıtların hiçbiri toplu giriş gününe düşmez. Bu artış zamana yayılmış gönüllü katkısını gösterir, şüpheli sayılmaz.
+- Güdül'de dükkân sayısı 3'ten 20'ye çıkar ama kayıtların hiçbiri toplu giriş gününe düşmez. Bu artış zamana yayılmış gönüllü katkısıdır, şüpheli sayılmaz.
 - POI hata oranı en yüksek ilçe Çamlıdere'dir.
 
-## Veri hattı
+## Çıktılar
 
-```
-Geofabrik OSM (.pbf)
-  → osmium: Ankara sınırına göre kesme
-  → osm2pgsql: POI, adres ve yol tabloları (her sürüm ayrı şema: r0 - r3)
-  → SQL: kalite kuralları (qc), sürüm farkı (fark)
-  → Python: anomali skoru ve toplu giriş tespiti
-  → SQL: Power BI görünümleri (bi)
-  → Power BI raporu ve HTML sürüm notu
-```
+Sonuçlar iki farklı okuyucu için iki biçimde sunulur.
+
+### Sürüm notu (HTML)
+
+Yayın kararını verecek kişi içindir. `src/surum_raporu.py` her sürüm için tek dosyalık bir HTML üretir. Not, en önemli bulguyla başlar, kararı ve gerekçesini yazar, incelenmesi gereken kayıtları listeler. Açmak için Power BI gerekmez, e-postayla gönderilebilir. Örnekler `reports/` klasöründedir.
+
+<img src="docs/img/00_surum_notu.png" width="600" alt="R3 sürüm notu">
+
+### Power BI raporu
+
+Sorunun kaynağını arayacak analist içindir. Rapor beş sayfadan oluşur. Her sayfa bir soruyu cevaplar ve bir sonraki sorunun yolunu açar.
+
+| Sayfa | Soru |
+|---|---|
+| Sürüm özeti | Bu sürüm yayınlanabilir mi? |
+| Kalite | Hatalar hangi ilçede ve hangi kuralda? |
+| Değişim | Harita nerede büyüdü? |
+| Anomali | Bu büyümenin hangisi şüpheli? |
+| Kayıt listesi | Şüpheli kayıtlar hangileri? (gizli detay sayfası) |
+
+<table>
+<tr>
+<td><img src="docs/img/01_ozet.png" alt="Sürüm özeti"></td>
+<td><img src="docs/img/02_kalite.png" alt="Kalite"></td>
+</tr>
+<tr>
+<td><img src="docs/img/03_degisim.png" alt="Değişim"></td>
+<td><img src="docs/img/04_anomali.png" alt="Anomali"></td>
+</tr>
+</table>
+
+- **Kalite:** İlçe haritası 1.000 kayıttaki hata sayısını gösterir. POI sayısı 50'nin altındaki ilçeler, oran yanıltıcı olacağı için boyanmaz. Önceki sürüme göre kötüleşen kural kırmızı görünür. Bir kurala tıklanınca hataların konumu haritada görünür.
+- **Değişim:** Geçişlerin süresi farklı olduğu için (12, 8 ve 2 ay) eklenen POI sayısı aylığa çevrilir.
+- **Anomali:** Z eşiği kaydırıcıyla değiştirilebilir, sayfa anında yeniden hesaplanır.
+- **Kayıt listesi:** Anomali haritasında bir ilçeye sağ tıklanıp **Drill through** seçilince o ilçede eklenen kayıtlar açılır. Her kaydın OpenStreetMap bağlantısı vardır.
+
+Teknik notlar:
+
+- Rapor PBIP biçiminde saklanır. Model TMDL, rapor PBIR dosyalarıdır, böylece her değişiklik git'te satır satır görünür.
+- Veri PostGIS'teki `bi` şemasından Import moduyla okunur. Power BI PostGIS geometrisini okuyamadığı için konumlar enlem ve boylam sütunlarına ayrılır.
+- Model yıldız şemasıdır. Tek bir sürüm seçimi, `gecis → surum` ilişkisi sayesinde geçiş tablolarını da filtreler.
+- Sayfa başlıkları ölçülerle yazılır ve bulguyu söyler, örneğin "POI hata oranı en yüksek Çamlıdere ilçesinde".
+- Kırmızı sadece eşik aşıldığında, lacivert ana veri için kullanılır. Geri kalan her şey gridir.
+- Kurulum ayrıntıları [docs/powerbi.md](docs/powerbi.md) dosyasındadır.
+
+## Yöntem
 
 ### Kalite kuralları
 
-12 kural dört grupta toplanır. Her hata kuralın baktığı tablonun kayıt sayısına bölünür, böylece büyük ve küçük sürümler eşit şartlarda karşılaştırılır.
+12 kural dört grupta toplanır. Her kuralın hata sayısı, baktığı kayıt türünün sayısına bölünür. Böylece büyük ve küçük sürümler eşit şartlarda karşılaştırılır.
 
 | Kod | Grup | Kural | Önem |
 |---|---|---|---|
@@ -96,23 +107,16 @@ Geofabrik OSM (.pbf)
 | K01 | Konum | POI en yakın yoldan 150 m uzakta | Orta |
 | K02 | Konum | Adresteki ilçe ile noktanın bulunduğu ilçe farklı | Yüksek |
 
-### Anomali yöntemi
+### Anomali tespiti
+
+Analiz birimi ilçe ve ana kategori ikilisidir (dükkân, hizmet ve tesis, ofis, turizm, zanaat, sağlık).
 
 - **Beklenen değer:** Eski sayı, o kategorinin ilçelerdeki medyan büyüme oranıyla çarpılır. Toplam oran yerine medyan kullanılır, çünkü Etimesgut gibi aykırı ilçeler toplam oranı şişirir.
 - **Sapma skoru:** Poisson standart artığı kullanılır: z = (gerçekleşen - beklenen) / √beklenen. Böylece küçük ve büyük ilçelerdeki farklar aynı ölçekte değerlendirilir.
 - **Eşik:** Tahminle değil, dağılımdan seçilir. Tukey'in çok uç değer sınırı (Q3 + 3·IQR) üst eşiği 2,95, alt eşiği -2,44 verir.
-- **Toplu giriş:** Kayıtlar düzenlenme gününe göre sayılır. Aynı kural tek günde en az 20 kaydı olan uç günleri toplu giriş olarak işaretler.
+- **Toplu giriş:** Eklenen kayıtlar düzenlenme gününe göre sayılır. Aynı Tukey sınırını aşan ve en az 20 kaydı olan günler toplu giriş sayılır. Bir anomalide eklenen kayıtların yarısından fazlası bu günlere düşüyorsa ikili incelenmeli olarak işaretlenir.
 
-## Power BI
-
-- Rapor PBIP biçiminde saklanır. Model TMDL, rapor PBIR dosyalarıdır, böylece her değişiklik git'te satır satır görünür.
-- Veri PostGIS'teki `bi` şemasından Import moduyla okunur. Power BI PostGIS geometrisini okuyamadığı için konumlar enlem ve boylam sütunlarına ayrılır.
-- Model yıldız şemasıdır. `gecis → surum` ilişkisi sayesinde tek bir sürüm seçimi geçiş tablolarını da filtreler. R3 seçilince değişim ve anomali sayfaları R2 → R3 geçişini gösterir.
-- Sayfa başlıkları ölçülerle yazılır ve bulguyu söyler, örneğin "POI hata oranı en yüksek Çamlıdere ilçesinde".
-- Renk kuralı tektir: kırmızı sadece eşik aşıldığında, lacivert ana veri için, gri geri kalan her şey için kullanılır.
-- Sayfa arka planları `src/arka_plan.py` ile üretilir. Görsellerde yazı yoktur, bütün metinler Power BI içindedir.
-
-Kurulum ayrıntıları ve tablo açıklamaları [docs/powerbi.md](docs/powerbi.md) dosyasındadır.
+Ayrıntılı analiz [notebooks/03_anomali.ipynb](notebooks/03_anomali.ipynb) dosyasındadır.
 
 ## Çalıştırma
 
@@ -121,10 +125,10 @@ conda env create -f environment.yml
 conda activate mapqa
 ```
 
-1. PostGIS'i Docker'da başlatın ve `sql/00_setup.sql` ile `sql/01_semalar.sql` dosyalarını çalıştırın.
-2. `notebooks/01_veri_hazirlama.ipynb` ile verileri indirip Ankara'ya göre kesin, `src/osm_tablolar.lua` ile osm2pgsql üzerinden yükleyin.
+1. PostGIS'i Docker'da başlatın, `sql/00_setup.sql` ve `sql/01_semalar.sql` dosyalarını çalıştırın.
+2. `notebooks/01_veri_hazirlama.ipynb` ile verileri indirip Ankara'ya göre kesin, `src/osm_tablolar.lua` stiliyle osm2pgsql üzerinden yükleyin.
 3. `sql/` klasöründeki dosyaları numara sırasıyla çalıştırın. `notebooks/02_ilce_sinirlari.ipynb` dosyası `03` dosyasından sonra, `notebooks/03_anomali.ipynb` dosyası `09` ile `10` arasında çalıştırılır.
-4. HTML sürüm notu için `python src/surum_raporu.py --surum r3` komutunu çalıştırın.
+4. Sürüm notu için `python src/surum_raporu.py --surum r3` komutunu çalıştırın.
 5. `powerbi/map_release_qa.pbip` dosyasını Power BI Desktop ile açın.
 
 ## Klasörler
@@ -133,7 +137,8 @@ conda activate mapqa
 |---|---|
 | `sql/` | Şemalar, kalite kuralları, sürüm farkı ve Power BI görünümleri |
 | `notebooks/` | Veri hazırlama, ilçe sınırları ve anomali analizi |
-| `src/` | osm2pgsql stili, sürüm notu ve arka plan üreticisi |
+| `src/` | osm2pgsql stili, sürüm notu üreticisi ve Power BI arka plan üreticisi |
+| `reports/` | Üretilmiş sürüm notları |
 | `powerbi/` | PBIP raporu, tema ve ilçe sınırları (TopoJSON) |
-| `docs/` | Power BI kurulum belgesi ve rapor görselleri |
+| `docs/` | Power BI kurulum belgesi ve görseller |
 | `data/` | Ham ve işlenmiş veri (repoya dahil değil) |
