@@ -132,14 +132,43 @@ conda activate mapqa
 4. Sürüm notu için `python src/surum_raporu.py --surum r3` komutunu çalıştırın.
 5. `powerbi/map_release_qa.pbip` dosyasını Power BI Desktop ile açın.
 
-## Klasörler
+## Proje yapısı
 
-| Klasör | İçerik |
-|---|---|
-| `sql/` | Şemalar, kalite kuralları, sürüm farkı ve Power BI görünümleri |
-| `notebooks/` | Veri hazırlama, ilçe sınırları ve anomali analizi |
-| `src/` | osm2pgsql stili, sürüm notu üreticisi ve Power BI arka plan üreticisi |
-| `reports/` | Üretilmiş sürüm notları |
-| `powerbi/` | PBIP raporu, tema ve ilçe sınırları (TopoJSON) |
-| `docs/` | Power BI kurulum belgesi ve görseller |
-| `data/` | Ham ve işlenmiş veri (repoya dahil değil) |
+```
+map-release-qa/
+├── sql/
+│   ├── 00_setup.sql                   # PostGIS ve hstore eklentileri
+│   ├── 01_semalar.sql                 # Her sürüm için ayrı şema (r0 - r3)
+│   ├── 02_yukleme_kontrol.sql         # Yüklenen kayıt sayılarının kontrolü
+│   ├── 03_qc_semalar.sql              # Kural, hata ve ilçe sınırı tabloları
+│   ├── 04_birlesik_gorunumler.sql     # Dört sürümü tek görünümde birleştirme
+│   ├── 05_qc_eksiklik.sql             # E01 - E04 kuralları
+│   ├── 06_qc_tekrar.sql               # T01 - T02 kuralları
+│   ├── 07_qc_tutarsizlik.sql          # U01 - U04 kuralları
+│   ├── 08_qc_konum.sql                # K01 - K02 kuralları
+│   ├── 09_surum_farki.sql             # Ardışık sürümler arasında POI farkı
+│   └── 10_bi_gorunumler.sql           # Power BI'ın okuduğu bi şeması
+├── notebooks/
+│   ├── 01_veri_hazirlama.ipynb        # OSM verisinin indirilmesi ve Ankara'ya göre kesilmesi
+│   ├── 02_ilce_sinirlari.ipynb        # 25 ilçe sınırının yüklenmesi
+│   └── 03_anomali.ipynb               # Beklenen değer, sapma skoru ve toplu giriş tespiti
+├── src/
+│   ├── osm_tablolar.lua               # osm2pgsql stili (POI, adres, yol)
+│   ├── surum_raporu.py                # HTML sürüm notu üreticisi
+│   ├── sablon/surum_notu.html         # Sürüm notu şablonu
+│   └── arka_plan.py                   # Power BI sayfa arka planları
+├── reports/                           # Üretilmiş sürüm notları (R1, R2, R3)
+├── powerbi/
+│   ├── map_release_qa.pbip            # Power BI projesi
+│   ├── map_release_qa.SemanticModel/  # Model (TMDL)
+│   ├── map_release_qa.Report/         # Rapor sayfaları (PBIR)
+│   ├── arka_plan/                     # Sayfa arka planları
+│   ├── tema.json                      # Renk teması
+│   └── ankara_ilceler.topojson        # İlçe haritası için sınırlar
+├── data/
+│   └── boundary/                      # Ankara il ve ilçe sınırları (ham veri repoda yok)
+├── docs/
+│   ├── powerbi.md                     # Power BI kurulum belgesi
+│   └── img/                           # README görselleri
+└── environment.yml                    # Conda ortamı
+```
